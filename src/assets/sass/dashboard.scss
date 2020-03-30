@@ -1,0 +1,500 @@
+*, figure, .table, legend{margin:0px; padding:0px;}
+a, img{@extend .m-p-0;border:none;text-decoration:none;outline:none; color:inherit;}
+hr{display:inline-block;width:100%;}
+p{font-size:14px;margin: 0;padding: 0; }
+p+p{margin-top:10px;}
+h1, h2, h3, h4, h5, h6{font-weight:500;@extend .m-p-0;}
+h1{font-size: $font-size-level6;
+	@include breakpoint(mobile) {font-size: $font-size-level6 - 4px;}
+}
+h2{font-size: $font-size-level5;
+	@include breakpoint(mobile) {font-size: $font-size-level5 - 4px;}
+}
+h3{font-size: $font-size-level4;
+	@include breakpoint(mobile) {font-size: $font-size-level4 - 4px;}
+}
+h4{font-size: $font-size-level3;}
+h5{font-size: $font-size-level2;}
+h6{font-size: $font-size-level1;}
+textarea{resize: none;}
+ul li ul, ol li ol, ol li ul, ul li ol, ul, ol{@extend .m-p-0;list-style:none;}
+body{color: $secondary-color; background: $white-color;font-family: 'Roboto', sans-serif;font-weight:400;}
+img{max-width:100%;}
+a:hover, a:focus, a:active{outline:0;color:$secondary-color;text-decoration:none;}
+
+html, body{height: 100%; }
+body {word-break: break-word;}
+button, input, .form-control{outline: none;box-shadow: none;box-shadow: none;}
+.db-main-outer{background:$light-bg-color; min-height: 100%; width: 100%; position: relative;}
+
+
+:host ::ng-deep .db-header{padding-right: 15px;top:0; position:fixed;left: 0; right: 0; width: 100%; height: 60px; background: $primary-color;padding-left: 260px;z-index: 99;
+	.db-logo{position: absolute;height: 100%;width: 100%; left: 0; top: 0; background:darken( $primary-color, 5% ); padding:15px 5px;max-width: 260px; text-align: center;
+		.small-mobile-logo{display: none;}
+	}
+	.db-hdr-right{position: relative; padding-left:65px; display: inline-block; width: 100%; text-align: right;
+		.navbar{border:none;min-height: auto;margin-bottom: 0; border:none; float: none;width: 100%;
+			.navbar-nav{float: none;margin: 0;
+			li{float: none; display: inline-block;color:$white-color;margin: 8px 0 0 15px;vertical-align: middle;
+				a{background: none;color:inherit;padding: 0;}
+				.dropdown-menu{left: inherit;right: 0;width: 210px;top: 42px;
+					li{width: 100%;margin: 0;}
+					a{cursor: pointer; color: $secondary-color; white-space: normal;padding: 4px;}
+				}
+			}
+			.hdr-noti-drop{
+				.badge{@include border-radius(50%);top: -9px;position: relative;right: -14px;width: 20px;height: 20px;padding: 4px 3px;background:$badge-color;}
+				i{font-size: $font-size-level4 - 4px;}
+
+					@include breakpoint(mobile){
+					.dropdown-menu{left: inherit;right: -60px; position: absolute; background: #fff; width: 210px;top: 42px;border:1px solid $border-color2;}
+					}					
+}
+			.hdr-user-drop{
+				p{position: relative;@extend .text-ellip;padding:8px 15px 0 47px;max-width: 150px; min-width: 75px;min-height: 40px;}
+				figure{width: 40px; height: 40px;@include border-radius(50%);display: inline-block;position: absolute;left: 0;top: 0;overflow: hidden;
+					img{min-height: 100%; min-width: 100%;}
+				}
+				.caret{position: absolute;right: 0;top:17px;}
+				.dropdown-menu{top: 51px;width: 170px;}
+				@include breakpoint(mobile){
+					.dropdown-menu{left: inherit;right:0px; position: absolute; background: #fff; width: 170px;top: 52px;border:1px solid $border-color2;}
+					}	
+			}
+			}
+		}
+	}
+	.db-side-toggle{cursor: pointer; position: absolute; color: $white-color;font-size: $font-size-body + 7px;top:14px; left: 20px;}
+	@include breakpoint(mobile){position: relative;padding-left: 60px;
+		.db-logo{max-width: 60px;
+			.small-mobile-logo{display: inline-block;}
+			.big-desktop-logo{display: none;}
+		}
+		.db-hdr-right{padding-left: 35px;}
+	}
+}
+:host ::ng-deep .dbfooter{position: absolute;width: 100%; background:$primary-color;bottom: 0; z-index: 99; padding: 10px 0; text-align: center;color:$white-color;
+	p{font-size: $font-size-body - 2px;}
+	@include breakpoint(tablet){position: static;}
+ }
+
+
+:host ::ng-deep .db-sidebar{@include transition(0.4s); overflow: hidden;padding-bottom:98px;border-right: 1px solid $border-color2; width: 100%; max-width: 260px; position: fixed;left: 0;top: 60px;height: 100%;background: $white-color;
+	.navbar{margin-bottom: 0;padding-bottom: 90px;
+		@include breakpoint(tablet){padding-bottom: 0;}
+	}
+	.navbar-nav{width: 100%;
+		li{width: 100%;border-bottom: 1px solid $border-color2;
+
+			a{border-left:4px solid transparent;cursor:pointer; position: relative;padding-left: 50px; @extend .text-ellip;
+				i{position:absolute;left: 25px;top:50%;transform: translateY(-50%); -webkit-transform: translateY(-50%);text-align: center;line-height: 20px; color: #757575;width: 20px; height: 20px;}
+				img{-webkit-filter: grayscale(100%); filter: grayscale(100%);margin-left: -3px;}
+			&:hover{background:none;color: $primary-color}
+			&:hover img{-webkit-filter: grayscale(0); filter: grayscale(0);}
+			&:hover i{color: $primary-color;}
+			&:focus{background: none;}
+		}
+
+		
+	&.open{
+		a, a:hover{background: $light-bg-color;border-left: 4px solid $primary-color; color: $primary-color}
+		ul{
+			li{
+				a{border-left: 4px solid transparent;color: $secondary-color;
+					&:hover{color:$primary-color;}
+				}
+			}
+		}
+		}
+		
+
+
+		ul.dropdown-menu{ padding-left:34px; position: relative;width: 100%; border:none;box-shadow: none; background: $light-bg-color;
+			li {border:none;
+				a{padding: 5px 0 5px 20px;border:none;position: relative;
+					&::before{position:absolute;content: "";z-index: 55; opacity: 0; left:1px;@include transition(0.3s); top:10px;width:10px;@include border-radius(50%); background: $primary-color; height:10px;}
+					&:hover::before{opacity: 1;}
+					&:hover{border:none;}
+				}
+				&.active a{color:$primary-color;}
+				&.active a::before{opacity: 1;}
+			}
+			&::before{z-index: 5; top:0;width: 1px; height:100%;background:$border-color2; content: "";position: absolute;left: 39px;}
+		}
+	}
+}
+&:hover{overflow: auto;}
+@include breakpoint(tablet) {top:-60px; position: relative;max-width: 100%;padding-bottom: 0;height: 0;}
+}
+
+:host ::ng-deep .db-main-content-area{min-height: 520px; padding:90px 30px 67px 290px;width: 100%; @include transition(0.4s);
+	@include breakpoint(tablet) {padding:90px 30px 30px 30px;height: auto;}
+	@include breakpoint(mobile){padding:15px;}
+}
+ :host ::ng-deep .sidebar-closed{
+ 	.db-main-content-area{padding-left: 30px;}
+ 	.db-sidebar{left: -260px;}
+ 	@include breakpoint(tablet){
+ 		.db-sidebar{height:auto;max-height:inherit;top: 60px;left: 0;}
+ 	}
+ 	@include breakpoint(mobile){
+ 		.db-sidebar{top: 0px;}
+ 		.db-main-content-area{padding-left: 15px;}
+ 	}
+ }
+
+:host ::ng-deep .dbmemberplan-bx{position: relative; padding: 25px 25px 48px 25px; min-height: 725px; text-align: center;
+	h3{font-size: $font-size-level1 + 2px;border-bottom: 1px solid $border-color2;padding-bottom: 25px; margin-bottom: 15px;}
+	h2{color: $primary-color;font-size:$font-size-level6 + 8px;margin-top:0px;}
+	.pro-btn1{width: 100%;padding: 10px 5px;}
+	small{font-size: $font-size-body;position: relative;top: -5px;display: inline-block; margin-bottom: 5px;}
+	.dbmember-ftr{ margin-top: 20px;padding-top: 15px; border-top:1px solid $border-color2;
+		h6{font-size: $font-size-body;}
+		ul{margin-top: 0px;text-align: left;}
+		li{margin-top: 6px;position: relative; padding-left: 25px;
+		&::before{position:absolute; content: "\f00C";color:$green-color;font-size:$font-size-level1; position: absolute;left: 0;font-family:fontawesome;}
+		&.nt-avail{color: $light-pera-color;
+			&::before{display:none;}
+		}
+		}
+	}
+	.blog-bx-bot-btn{position: absolute;left: 0;bottom: 0; border-top: 1px solid #ccc; font-size: 0;display: inline-block; width: 100%;
+		ul{display: inline-block; width: 100%;}
+		li {font-size:$font-size-body + 4px;float: left;vertical-align: middle;width: 33.31%;padding: 6px;text-align: center;cursor: pointer;
+			&:hover{background: $light-bg-color;}
+			&.active{color: $green-color;}
+		}
+		@include breakpoint(mobile){float: left;}
+		&.blog-bx-bot-btn2{
+			li{width: 50%;}
+		}
+	}
+	
+	@include breakpoint(mobile){min-height: inherit;}
+}
+:host ::ng-deep .blog-bx-admin{height: 457px;}
+:host ::ng-deep .blog-bx-active-in-btn{position: relative;left: 0;bottom: 0; border-top: 1px solid #ccc; font-size: 0;display: inline-block; width: 100%;
+	ul{display: inline-block; width: 100%;}
+	li {font-size:$font-size-body;float: left;vertical-align: middle;width:33.3%;padding: 6px;text-align: center;cursor: pointer;
+		&:hover{background: $light-bg-color;}
+		&.active{color: $green-color;}
+		&.do-inactive{
+			i{color:$red-bg-color;}
+		}
+		&.do-active{
+			i{color:$green-color;}
+		}
+	}
+	@include breakpoint(mobile){float: left;}
+}
+
+
+:host ::ng-deep .db-add-blog-bx.blog-bx{background: none;border:2px dashed $light-pera-color; color: $light-pera-color;
+	h4{color: $light-pera-color}
+	.add-blog-plus{border:2px solid $light-pera-color;
+	&::after, &::before{background:$light-pera-color;}
+	}
+}
+
+:host ::ng-deep .db-add-blog-sec{border-top:1px solid $border-color2;padding-top: 35px; margin-top: 35px;
+	.db-blog-textarea{
+		textarea.mat-input-element{height: 300px;font-size: $font-size-body;}
+	&.abt-textarea{
+		textarea.mat-input-element{height: 500px;}
+	}	
+	}
+}
+
+:host ::ng-deep .db-blog-textarea2{
+	textarea.mat-input-element{height: 200px;font-size: $font-size-body;}
+}
+
+:host ::ng-deep .two-btn-group{
+	.pro-btn1+.pro-btn1{margin-left: 10px;}
+}
+
+
+
+/*Admin*/
+:host ::ng-deep .admin-top-hdd{margin-bottom: 20px;}
+:host ::ng-deep .add-manage-user-hdr-right{text-align: right;
+	.pro-btn1{
+		i{margin-right: 10px;}
+		&+.pro-btn1{margin-left: 10px;}
+		@include breakpoint(mobile){padding: 7px 5px;}
+	}
+	@include breakpoint(mobile){text-align: left;margin-top: 5px;}
+}
+:host ::ng-deep .admn-search-bx{position: relative;@include border-radius(4px);overflow: hidden;
+	.form-control{border:1px solid $border-color2; background: $light-bg-color;}
+	.ad-search-sbmit-btn{@include border-radius(0 4px 4px 0); overflow: hidden; position: absolute;top: 0; right: 0; height: 100%;background: $primary-color; width: 40px; text-align: center;
+		input{opacity: 0;height: 100%;}
+		&::after{position:absolute; content: "\f002";margin-top: -12.5px; top:50%; font-size: $font-size-level1;right: 0; left: 0; font-family: fontawesome; color: $white-color;}
+	}
+}
+:host ::ng-deep .pro-table-outer{
+	.tble-dp{width: 40px; height: 40px; @include border-radius(50%);overflow:hidden;
+		img{min-width: 100%; min-height: 100%;}
+	}
+	thead{background: $light-bg-color;
+		th{border:none;padding:12px 10px;}
+	}
+	.action-btn{display: inline-block;text-align: center; background: $light-bg-color;padding: 5px; font-size: $font-size-body + 2px; cursor: pointer;height: 30px; width: 30px;}
+}
+
+:host ::ng-deep .admin-accord{
+	.panel{padding: 0;
+		.panel-title{
+			a{padding: 15px 35px 15px 15px;font-size: $font-size-level1;
+				&::after{right:10px;}
+			}
+		}
+		.panel-body{padding: 15px;border-top:1px solid $border-color2;}
+	}
+	.add-accord-body-hdr{border-bottom: 2px solid $primary-color;padding-bottom: 5px;}
+	.adm-tag-listing{max-height: 380px; overflow-y:auto;
+		li{margin-top: 10px;width: 100%;min-height: 30px;position: relative;padding-right: 70px;}
+	}
+	.tag-action-right{position: absolute;right: 0;top: 0;
+		.tag-act-bx{font-size: $font-size-body + 4px;cursor: pointer;padding:3px; @include border-radius(2px);width: 30px; height: 30px;text-align: center;background: $light-bg-color; display: inline-block;
+			&+.tag-act-bx{margin-left: 5px;}
+		}
+	}
+}
+
+:host ::ng-deep .add-more-tags-admin{position: relative;padding-right: 120px;
+	.pro-btn1{position: absolute;right: 0;top: 0;height: 42px;}
+}
+:host ::ng-deep .db-help-content{margin-bottom: 40px;}
+:host ::ng-deep .db-blog-bx{height: 471px;
+ .blog-bx-bot-btn{border-top: 1px solid #ccc; font-size: 0;display: inline-block; width: 100%;
+	ul{display: inline-block; width: 100%;}
+	li {font-size:$font-size-body + 4px;float: left;vertical-align: middle;width: 33.31%;padding: 6px;text-align: center;cursor: pointer;
+		&:hover{background: $light-bg-color;}
+		&.active{color: $green-color;}
+	}
+	&.blog-bx-two-bot-btn{
+		li{width:50%;}
+	}
+	@include breakpoint(mobile){float: left;}
+}
+@include breakpoint(tablet){height: 400px;}
+@include breakpoint(mobile){height: auto;}
+}
+
+ 
+/*Admin Dashboard*/
+:host ::ng-deep .db-colored-bx{cursor: pointer; background:darken( $primary-color, 5% );padding: 25px;color: $white-color;text-align: center; @include border-radius(4px);
+	&.db-member-number{
+		i{font-size: $font-size-level6 + 10px; margin-bottom: 10px;}
+	}
+}
+:host ::ng-deep .db-border-bx{@extend .white-bx-shadow;background: $white-color; @include border-radius(4px);border-top:2px solid $primary-color;
+	.db-border-bx-hdr{padding:25px 15px 20px 15px;
+	&.db-border-bx-hdr-icon{position: relative;
+		i{position: absolute;right: 20px;cursor: pointer; top:27px;font-size: $font-size-body + 4px; color: $light-pera-color;}
+	}
+}
+	.ad-payment-listing{
+		li{border-top: 1px solid $border-color2; white-space: nowrap;padding: 21px 105px 21px 65px; position: relative; min-height: 40px; display:inline-block; vertical-align: middle;width: 100%; font-size: 0;
+			.paymnt-name, figure, span, strong, i{display: inline-block;white-space: nowrap;text-overflow: ellipsis;overflow:hidden;font-size: $font-size-body; vertical-align: middle;}
+			.paymnt-name{width: 100%;
+				h6{@extend.text-ellip;font-size: $font-size-body;font-weight:400;}
+			}
+			i{position: absolute;right: 72px; font-size: $font-size-level1; color: $light-pera-color; }
+			strong{position:absolute;right: 15px; top: 20px;font-size: $font-size-body+2px;}
+		&:last-child{border-bottom: 1px solid $border-color2;}
+		}
+		figure{top: 50%;margin-top: -20px; width: 40px; height: 40px; position: absolute;left: 15px; overflow:hidden;@include border-radius(50%);
+			img{min-width: 100%; min-height: 100%;}
+		}
+	}
+	.view-more-link{margin-top:10px; display: inline-block;width: 100%;
+		button{text-decoration: underline;color: $primary-color;}
+	}
+	.db-border-body{padding:0 15px 15px 15px;}
+}
+
+:host ::ng-deep .db-blg-bx-small{@include transition(0.3s); cursor: pointer; padding: 15px;border:1px solid $border-color2; @include border-radius(4px);
+	.db-blg-bx-hdr{position: relative;min-height: 10px;
+		figure{top: 50%;margin-top: -20px; width: 40px; height: 40px; position: absolute;left: 0px; overflow:hidden;@include border-radius(50%);
+			img{min-width: 100%; min-height: 100%;}
+		}
+	}
+	h6{font-size: $font-size-body + 2px;white-space: normal;word-wrap: break-word;}
+	&:hover{border:1px solid $primary-color;}
+	&.db-blg-bx-small2{
+		.db-blg-bx-hdr{@extend .text-ellip; margin-bottom: 8px; min-height: 50px; border-bottom: 1px solid $border-color2;padding-left: 50px;padding-top: 14px;}
+	}
+}
+
+:host ::ng-deep .db-mem-plan-list{
+	.db-mem-pln-bx{background:$primary-color;display: inline-block;cursor: pointer; width: 100%; padding:11px 15px; color: $white-color;@include border-radius(4px);
+		strong{float: right; font-size: $font-size-level6 - 6px;font-weight: 500;}
+		span{display: inline-block;margin-top:13px;}
+	&.db-mem-pln-bx2{background:darken( $primary-color, 8% );}
+	&.db-mem-pln-bx3{background:darken( $primary-color, 16% );}
+	&:first-child{margin-top: 0;}
+	figure{position:  absolute;width:  18px;top: -4px;left: -4px;}
+	}
+	&.db-mem-plan-list2{
+		.db-mem-pln-bx{background: $light-bg-color; color: $secondary-color; @include transition(0.3s);
+		&:hover, &.active-mem-pln{background: $primary-color; color: $white-color; transform:scale(1.05); -webkit-transform:scale(1.05);}
+		}
+	}
+
+}
+:host ::ng-deep .db-main-annouce-listing{
+	.db-main-annouce-listing-ul{display: inline-block; width: 100%;}
+	.db-main-annouce-listing-li{border-top:1px solid $border-color2;padding:15px;border-left:3px solid $primary-color; margin-bottom: 10px;
+		h6{color: $primary-color; margin-bottom: 10px;}
+	&:last-child{border-bottom: 1px solid $border-color2; margin-bottom: 0;}
+	}
+}
+
+:host ::ng-deep .db-bx-mid-txt{cursor: pointer; height: 120px;@include border-radius(4px);position: relative;padding: 20px 40px 20px 20px;background: $primary-color;
+	.db-bx-mid-txt-in{height: 100%; display: table;vertical-align: middle;
+		figure{display: table-cell;vertical-align: middle;width: 36%;text-align: center;}
+		.db-bx-mid-txt-right{vertical-align: middle;width: 64%; display: table-cell; font-size: $font-size-level1; color:$white-color;}
+	}
+	&::after{content: "\f105"; font-family: fontawesome;position: absolute; font-size: $font-size-level6;top: 50%; margin-top: -25px;right: 25px;color: $white-color;}
+	&.purple-color{background: $purple-color;}
+}
+:host ::ng-deep .purple-color{background: $purple-color;}
+
+:host ::ng-deep .db-profile-dp-bx{
+	p{color: $light-pera-color;margin-top: 8px;}
+	figure{@include border-radius(50%);width:105px;margin-bottom:15px;overflow:hidden; height: 105px; border:2px solid $primary-color;display: inline-block; 
+		img{min-height: 100%; min-width: 100%;}
+	}
+}
+
+:host ::ng-deep .db-profile-details{padding-top: 25px;padding-bottom: 25px;border-top: 1px solid $border-color2;border-bottom: 1px solid $border-color2;
+	h6{color: $primary-color; font-size: $font-size-body + 2px;}
+	li{margin-top: 15px;
+		label{color: $light-pera-color; font-size: $font-size-body - 2px;font-weight: 400; }
+	}
+}
+
+:host ::ng-deep .pro-iframe-bxshadow{
+	iframe{border:none;@include box-shadow(0px, 0px, 8px, lighten($secondary-color, 50%));}
+}
+
+:host ::ng-deep .prov-db-dp-sec{
+	.verified-sendto-btn-outer{right: 298px;
+	@include breakpoint(belowdesktop){right: 118px;}
+	@include breakpoint(mobile){right: 58px;}
+	@include breakpoint(mobilemini){text-align: center;}
+	}
+
+}
+
+:host ::ng-deep .membership-tble-outer{
+	table{text-align: center; min-width: 990px;
+		th{width: 78px;padding: 12px 5px;text-align: center; font-size: $font-size-body - 1px;
+		&.subs-code-td, &.questionr-td{width: 109px;}
+		}
+		td{
+			h6{color: $primary-color;}
+			.fa-check{color: $green-color;}
+		}
+	}
+}
+:host ::ng-deep .upload-file-bx {color: $white-color; background: $primary-color; @include border-radius(4px); position: relative; overflow: hidden; max-width: 130px; width: 100%; height: 42px; 
+	input{position: absolute; width: 170%;opacity: 0; left: -90px; top: 0; height: 100%; z-index: 5;    cursor: pointer;}
+	span{text-align: center; width: 100%; display: inline-block;  padding: 11px 0;}
+}
+:host ::ng-deep .super-permiss-outer{border-top:1px solid $border-color2;margin-top: 10px;padding-top: 10px;
+	.super-per-page-listing{display: inline-block;width: 100%;
+		li{width: 50%; float: left;padding-right: 20px;margin-top: 8px;	}
+	}
+	&.super-permiss-outer2{border-top:none;}
+}
+
+:host ::ng-deep .pro-table-outer{
+	.mat-cell{
+		i{font-size: 16px; cursor: pointer; padding: 3px; border-radius: 2px; width: 24px; height: 24px; text-align: center; background: #f5f5fa; display: inline-block;}
+	}
+}
+
+:host ::ng-deep .add-ann-listing-outer{
+	.add-ann-listing-outer-li{padding: 10px 40px 10px 10px; display: inline-block;width: 100%; min-height: 95px; position: relative;box-shadow:0px 0px 2px #7f7f7f;margin:10px 0 0 0;border-radius:2px;
+		.admin-annouce-edit-del-btn{position: absolute;right: 0; top: 15px;max-width: 40px; text-align: right;
+			span{cursor: pointer; text-align:center; display: inline-block;width: 30px; height: 30px;padding: 3px 0;@include border-radius(4px);background:$light-bg-color;margin-bottom: 5px;}
+		}
+		h6{font-size: $font-size-body + 2px; margin-bottom: 5px; color: $primary-color;}
+		
+	}
+}
+
+
+:host ::ng-deep .fr-box.fr-basic .fr-element{min-height: 200px; max-height: inherit;}
+
+:host ::ng-deep .admn-feat-therapist {padding-bottom: 50px; min-height: 368px;
+	.blog-bx-active-in-btn{position: absolute;width:100%; bottom: 0;
+		ul{
+			li{width: 50%;
+				&:hover{color: $primary-color;}
+			}
+		}
+	}
+}
+
+:host ::ng-deep .white-bx-shadow{
+	.mat-elevation-z8{box-shadow: none;}
+}
+:host ::ng-deep .mat-cell, :host ::ng-deep .mat-header-cell{text-align: center;}
+
+:host ::ng-deep .curnt-plan {font-weight: 500;color: #66d06f;font-size: 20px;
+	img{margin-right: 15px;}
+}
+
+:host ::ng-deep .blog-bx-body.blog-bdy-act{
+	h6{padding-right: 62px; position: relative}
+	span{
+		&.inact-blg{@include border-radius(10px); font-weight: 400; position: absolute; right: 0; top: 0; font-size:$font-size-body - 1px; padding: 3px 5px;background:$border-color; color: $secondary-color;}
+		&.act-blg{@include border-radius(10px); font-weight: 400; position: absolute; right: 0; top: 0; font-size:$font-size-body - 1px; padding: 3px 5px;background: $green-color; color: $white-color;}
+	}
+	ol li span, ul li span{position: static;padding: 0;font-weight: inherit;font-size: inherit;color: inherit;}
+}
+
+:host ::ng-deep .db-membrpln-outer{
+	.panel-body{
+		.db-border-body + .db-border-body {margin-top: 10px;}
+	}
+}
+
+:host ::ng-deep .save-can-btn{
+	.mat-button.pro-btn1+.mat-button.pro-btn1{margin-left:8px; }
+}
+
+:host ::ng-deep .db-second-height-text{
+	.mat-form-field textarea.mat-input-element{height: 300px}
+}
+
+:host ::ng-deep .pro-first-slider.pro-admin-carousel.pro-admin-carousel2 .search-result-bx{height: 343px;}
+
+:host ::ng-deep .example-container .mat-table .mat-cell {
+    text-align: left;padding:5px; 
+}
+				
+:host ::ng-deep .img-crop-after{display: none;}
+
+:host ::ng-deep .db-blg-art-body .db-blg-bx-small+.db-blg-bx-small {margin-top: 10px;}
+
+
+:host ::ng-deep .pdf-uploader{display: inline-block;width: 100%;
+	.fileUploader {float: left;display: inline-block;width: 100%;}
+}
+
+
+:host ::ng-deep .week-bx{
+	 input {display: inline-block;width: 44px;border-radius: 2px;padding:0 2px;text-align: center; border: 1px solid #ccc;height: 28px;}
+}
+
+:host ::ng-deep .pera-hei{min-height: 100px;}
+// :host ::ng-deep .pera-graph.fr-view.custom_text span{position: relative !important; top:auto !important; left:auto !important; }
+
+/deep/ .btn-group-margin{
+	.mat-button.pro-btn1{margin: 5px 4px 0 0;}
+}

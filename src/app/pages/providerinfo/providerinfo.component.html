@@ -1,0 +1,731 @@
+<app-header></app-header>
+<!-- <app-header *ngIf="this.routers != '/providerinfo/Barry-Allan'"></app-header> -->
+<div class="frontend-content-area">
+		<div class="desktop-back-btn hidden-xs hidden-sm">
+		<button mat-button class="GoBack pro-btn1" [routerLink]="['/searchresult']">
+			<i class="fa fa-arrow-left"></i> Go to Search</button>
+		</div>
+<section class="light-bg-color provider-info-page" id="printCurrentPage" *ngIf="ProviderInfo">
+	<section class="prov-dp-sec prov-db-dp-sec text-center" [ngStyle]="{'background':bannerColour!=null?bannerColour:'url(provider-info-bg.7d2a0b418871f3fad0c4.jpg)'}">
+		<div class="container">
+
+				<div class="mobile-back-btn hidden-md hidden-lg">
+						<button mat-button class="GoBack pro-btn1" [routerLink]="['/searchresult']">
+							<i class="fa fa-arrow-left"></i> Go to Search</button>
+						</div>
+			
+			<div class="profile-dp-in">
+				<figure class="old-img" *ngIf="!IsLargeImage">
+					<img src="{{ProviderInfo.PhotoPath}}" alt="" />
+				</figure>
+				<figure class="new-img" *ngIf="IsLargeImage">
+					<img src="{{ProviderInfo.PhotoPath}}" alt="" />
+				</figure>
+				<h4>{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}} {{ProviderInfo.Postnominalletters}}</h4>
+				<!-- <h4>{{ProviderInfo.URL}}</h4> -->
+				<!-- <p>{{ProviderInfo.DegreeName}}</p> -->
+			</div>
+			<div class="verified-sendto-btn-outer">
+				<div class="verified-btn-outer">
+					<button mat-button class="pro-btn1" (click)="openverified()">
+					<i>
+					<img src="assets/img/verified-icon.png" alt="" />
+					</i> Verified</button>
+				</div>
+				<div class="send-to-frnd-btn mt-1">
+					<button mat-button class="pro-btn1" (click)="openSendToFriendDiag()">
+					<i>
+					<img src="assets/img/share-icon.png" alt="" />
+					</i> Send to Friend</button>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="inner-page light-bg-color">
+		<div class="container">
+			<div class="book-appoint-sec">
+				<div class="row">
+					<ul class="appoint-social">
+						<li class="appoint-fb">
+							<a href="https://www.facebook.com/" target="blank">
+								<i class="fa fa-facebook"></i>
+							</a>
+						</li>
+						<li class="appoint-twt">
+							<a href="https://www.twitter.com/" target="blank">
+								<i class="fa fa-twitter"></i>
+							</a>
+						</li>
+						<li class="appoint-link">
+							<a href="https://www.linkedin.com/" target="blank">
+								<i class="fa fa-linkedin"></i>
+							</a>
+						</li>
+					</ul>
+					<div class="col-xs-12 col-sm-12 col-md-5 book-appoint-sec-left">
+						<!-- <p><i class="fa fa-map-marker"></i>5319 SW Westgate Dr. , Ste. 113, PORTLAND or 97221</p> -->
+						<p>
+						<i class="fa fa-map-marker"></i>{{ProviderInfo.Address1}}, {{ProviderInfo.City1}}, {{ProviderInfo.StateName}}, {{ProviderInfo.Zip1}}</p>
+						<p *ngIf="ProviderInfo.PublicEmail"><i class="fa fa-envelope" aria-hidden="true"></i>
+							<a href="mailto:{{ProviderInfo.PublicEmail}}" style="color:#2daae1;"> {{ProviderInfo.PublicEmail}}</a>
+						</p>
+					</div>
+					<div class="col-xs-12 col-sm-12 col-md-5 col-md-offset-2 book-appoint-sec-right">
+						<ul class="web-addr">
+							<li *ngIf='ProviderInfo.WebsiteLink!=""'>
+								<i class="fa fa-link"></i> 
+								<a class="maillink" href="{{ProviderInfo.WebsiteLink}}" target="blank"> 
+									{{ProviderInfo.WebsiteLink}} 
+								</a>
+							</li>
+							<li><i class="fa fa-mobile"></i>{{ProviderInfo.PhoneNumber1}}</li>
+						</ul>
+					</div>
+					<button class="pro-btn1" mat-button [routerLink]="['/bookappointment']" *ngIf='flag==true'>Book Appointment</button>
+					<!-- <button class="pro-btn1" mat-button [routerLink]="['/SimplyBookAppointment']" *ngIf='flag==true'>Book Appointment</button> -->
+					<!-- <button class="pro-btn1" mat-button (click)="SimplyBookAppointment()" *ngIf='flag==true'>Book Appointment</button> -->
+				</div>
+			</div>
+			<div class="provider-info-page-content">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-6">
+
+						<!-- <div class="pro-cont-bx white-bx-shadow mt-3"  *ngIf="IsAvailable==1"> -->
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+								<div class="pro-comn-hdr">
+									<h6>Availability</h6>
+								</div>
+								<div class="pro-cont-body p-a-15">
+									I have a {{NoOfWeeks}} week waiting list.
+							
+								</div>
+							</div>
+
+							<div class="pro-cont-bx white-bx-shadow mt-3" *ngIf='telehealthvalue'>
+									<div class="pro-comn-hdr">
+										<h6>Telehealth</h6>
+									</div>
+									<div class="pro-cont-body p-a-15">
+											<div class="" *ngFor="let item of Telehealth">{{item.MasterName}}</div>
+										</div>
+							</div>
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+									<div class="pro-comn-hdr">
+										<h6>Provider license</h6>
+									</div>
+									<div class="pro-cont-body p-a-15">
+										<p>{{ProviderInfo.LicensedAs}}</p>
+									</div>
+							</div>
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+									<div class="pro-comn-hdr">
+										<h6>Population Served</h6>
+									</div>
+									<div class="pro-cont-body p-a-15">
+											<ul class="dots-listing" *ngFor="let item of TypeOfAgeCatg">
+											<li>	{{item.MasterName}}</li>
+											</ul>
+									</div>
+							</div>
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+									<div class="pro-comn-hdr">
+										<h6>Scheduling</h6>
+									</div>
+									<div class="pro-cont-body p-a-15">
+											<ul class="dots-listing" *ngFor="let item of CurrentLoginSchedulling">
+												<li class="days-name-hdd"> {{item.MasterName}}</li>
+											</ul>
+									</div>
+							</div>
+						<div class="pro-cont-bx white-bx-shadow mt-3">
+							<div class="pro-comn-hdr">
+								<h6>Office Days & Hours</h6>
+							</div>
+							<div class="pro-cont-body p-a-15">
+								<div class="offc-hrs-days-show-listing offc-hrs-days-show-listing-front">
+									<ul class="dots-listing" *ngFor="let item of CurrentLoginAvailiabilityDays">
+										<li class="days-name-hdd"><h6>{{item.Days}}</h6></li>
+										<ul class="dots-listing" *ngFor="let element of CurrentLoginAvailiabilityHours">
+											<div *ngIf="item.DaysId == element.DaysId">
+												<li>{{element.Hours}}</li>
+											</div>
+										</ul>
+									</ul>
+								</div>
+							</div>
+						</div>
+						<div class="pro-cont-bx white-bx-shadow mt-3">
+							<div class="pro-comn-hdr">
+								<h6>About</h6>
+							</div>
+							<div class="pro-cont-body p-a-15 fr-view">
+								<p [innerHTML]="ProviderInfo.About|safeHtml"></p>
+							</div>
+						</div>
+						<div class="pro-cont-bx white-bx-shadow mt-3">
+							<div class="pro-comn-hdr">
+								<h6>Location</h6>
+							</div>
+							<div class="pro-cont-body">
+								   <div class="form-group loc-search-input">
+        <input placeholder="Put address of your office for Google Map location here" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" class="form-control" #searchmap [formControl]="searchMapControl">
+      </div>
+								<div class="loaction-map">
+									<agm-map [latitude]="lat" [longitude]="lng">
+									<agm-marker [latitude]="lat" [longitude]="lng">
+                                    <agm-info-window>
+                                    <strong>{{label}}</strong>
+                                    </agm-info-window>
+
+									</agm-marker>
+								</agm-map>
+							</div>
+							<ul class="locat-det-listing">
+								<li>
+								<i class="fa fa-map-marker"></i>{{ProviderInfo.Address1}}, {{ProviderInfo.City1}}, {{ProviderInfo.StateName}}, {{ProviderInfo.Zip1}}</li>
+								<li *ngIf='ProviderInfo.WebsiteLink!=""'>
+									<!-- <i class="fa fa-link"></i> <a class="maillink" href="{{ProviderInfo.WebsiteLink}}"> {{ProviderInfo.WebsiteLink}} </a></li> -->
+									<!-- <i class="fa fa-link"></i> <a class="maillink" href="javascript:void(0);" (click)="Url(ProviderInfo.WebsiteLink,$event)"> {{ProviderInfo.WebsiteLink}} </a></li> -->
+									<i class="fa fa-link"></i><a class="maillink" href="{{ProviderInfo.WebsiteLink}}" target="blank">
+										{{ProviderInfo.WebsiteLink}}</a></li>
+									<li *ngIf="ProviderInfo.PhoneNumber1!=null">
+								<i class="fa fa-mobile"></i>{{ProviderInfo.PhoneNumber1}}</li>
+								<li *ngIf="ProviderInfo.PublicEmail"><i class="fa fa-envelope" aria-hidden="true"></i>
+								<a href="mailto:{{ProviderInfo.PublicEmail}}" style="color:#2daae1;"> {{ProviderInfo.PublicEmail}}</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="pro-cont-bx white-bx-shadow mt-3">
+						<div class="pro-comn-hdr">
+							<h6>Finances & fee-for-service</h6>
+						</div>
+						<div class="pro-cont-body p-a-15 education-bdy">
+							<ul class="dots-listing">
+								<li *ngIf="MinAvgFee!=0">Avg Cost (per session): ${{MinAvgFee}}-${{MaxAvgFee}}</li>
+								<!-- <li>Avg Cost (per session):
+								<span *ngFor="let item of CheckedCashOnly">
+								<p>{{item.MasterName}}</p>
+								</span>
+								</li> -->
+							<!-- <li>Sliding Scale: Yes</li> -->
+							<li *ngIf="SlidingScale==true">I offer a sliding scale Fee-For-Service:Yes</li>
+							<li *ngIf="SlidingScale==false">I offer a sliding scale Fee-For-Service:No</li>
+							<!-- <li>Accepts Insurance: Yes</li> -->
+							<li *ngIf="OutOfNetworkFA==true">I offer out-of-network financial arrangements: Yes</li>
+							<li *ngIf="OutOfNetworkFA==false">I offer out-of-network financial arrangements: No</li>
+							</ul>
+							<p>
+							<!-- <strong>Accepted Payment Methods:</strong> American Express, Cash, Check, Discover Mastercard, Paypal, Visa</p> -->
+							<strong>Accepted Payment Methods:</strong><div class="service-btn-bx" *ngFor="let item of CurrentCards">{{item.MasterName}}</div>
+						</div>
+					</div>
+					<div class="pro-cont-bx white-bx-shadow mt-3">
+						<div class="pro-comn-hdr">
+							<!-- <h6>Insurance that I am an In-Network Provider</h6> -->
+							<h6>I am an In-Network Provider for these Insurance plans:</h6>
+						</div>
+						<div class="pro-cont-body p-a-15 education-bdy">
+							<ul class="dots-listing" *ngFor="let item of Insurance">
+								<li>{{item.MasterName}}</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6">
+					<div class="pro-cont-bx white-bx-shadow mt-3" *ngIf="currentProviderVideo!=null">
+						<div class="pro-comn-hdr">
+							<h6>Video</h6>
+						</div>
+						<div class="pro-cont-body p-a-15">
+
+				 <!-- <video controls class="videoScreenWidth" #videoPlayer *ngIf="currentProviderVideo!=null" controls>
+					<source src="{{currentProviderVideo}}" type="video/mp4" />
+				</video> -->
+				<div [innerHTML]="currentProviderVideo"></div>
+							<!--<div class="service-btn-bx" *ngFor="let item of Problems">{{item.MasterName}}</div>-->
+						</div>
+					</div>
+					<div class="pro-cont-bx white-bx-shadow mt-3">
+						<div class="pro-comn-hdr">
+							<h6>Skills & Methods</h6>
+						</div>
+						<div class="pro-cont-body p-a-15">
+							<ul class="dots-listing" *ngFor="let item of Skills">
+								<li>{{item.MasterName}}</li>
+							</ul>
+						</div>
+					</div>
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+								<div class="pro-comn-hdr">
+									<h6>Services</h6>
+								</div>
+								<div class="pro-cont-body p-a-15">
+									<div class="service-btn-bx" *ngFor="let item of Problems">{{item.MasterName}}</div>
+								</div>
+							</div>
+					
+
+					<div class="pro-cont-bx white-bx-shadow mt-3">
+							<div class="pro-comn-hdr">
+								<h6>Education</h6>
+							</div>
+							<div class="pro-cont-body p-a-15 education-bdy" *ngFor='let item of EduInfo'>
+									<ul class="locat-det-listing" *ngIf='item.DegreeName!=""'>
+										<li>
+	
+											<i class="fa fa-graduation-cap"></i> <span>{{item.DegreeName}}</span><span *ngIf='item.InstituteName!=""'>, {{item.InstituteName}}</span>
+											<!-- <strong>{{item.StartYear}} - {{item.EndYear}}</strong> -->
+										</li>
+	
+									</ul>
+									<p *ngIf='item.QualificationCategoryName!=""'>{{item.QualificationCategoryName}}</p>
+							</div>
+						</div>
+
+						<div class="pro-cont-bx white-bx-shadow mt-3" *ngIf='ProviderInfo.PastRole!=""'>
+								<div class="pro-comn-hdr">
+									<h6>Experience</h6>
+								</div>
+								<div class="pro-cont-body p-a-15 education-bdy" *ngFor='let item of ExpInfo'>
+										
+										<ul class="locat-det-listing">
+											<li>
+												<i class="fa fa-suitcase"></i> {{item.PastRole}}
+												<!-- , {{item.PastMedicalOrganisation}} -->
+												<!-- <strong>{{item.StartYear}} - {{item.EndYear}}</strong> -->
+											</li>
+		
+										</ul>
+										<p>{{item.Description}}</p>
+								</div>
+							</div>
+							<div class="pro-cont-bx white-bx-shadow mt-3">
+									<div class="pro-comn-hdr">
+										<h6>Handouts</h6>
+									</div>
+									<div class="pro-cont-body p-a-15 pdf-scroll">
+											<!-- <ul class="pdf-listing">
+											
+												<li>
+													<span><img src="/assets/img/pdf-icon.png" alt="" /> {{Pdfname}}</span>
+													<div class="right-pdf-icon" *ngIf="currentProviderPdf!=null">
+														<a href="{{currentProviderPdf}}" target="_blank"><i class="fa fa-download"></i></a>
+													</div>
+												</li>
+											</ul> -->
+											<ul class="pdf-listing" *ngFor="let item of Pdfs">
+												<li>
+													<span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.Pdfname}}</span>
+													<div class="right-pdf-icon" *ngIf="item.Pdf!=null">
+														<a href="{{item.Pdf}}" target="_blank"><i class="fa fa-download"></i></a>
+													</div>
+												</li>
+											</ul>
+									</div>
+								</div>
+
+				</div>
+				
+			</div>
+		</div>
+		<div class="prov-blog mt-4">
+			<div class="border-bot-hdd">
+				<h5>{{ProviderInfo.FirstName}} {{ProviderInfo.LastName}} Blogs</h5>
+			</div>
+			<div class="row">
+				<div class="col-sm-4" *ngFor="let item of BlogsListResult| paginate: { itemsPerPage: 3, currentPage: p}">
+					<!-- <div class="blog-bx blog-bx-read-more-share-btn"> -->
+					<div [ngClass]="item.emptyImage==true?'blog-bx blog-bx-read-more-share-btn cstom-hgt-block':'blog-bx blog-bx-read-more-share-btn'">
+						<div class="blog-bx-hdr">
+							<div class="blog-bx-hdr-name">
+								<div class="blog-name-left">
+									<figure>
+											<a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+									</figure>
+									<p>{{item.Name}}</p>
+								</div>
+								<div class="blog-name-right">
+									<!-- <p>{{item.degreename}}</p> -->
+								</div>
+							</div>
+							<small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+						</div>
+						<div class="blog-bx-body">
+							<h6>{{item.Title}}</h6>
+							<!-- <p [innerHTML]="item.Description | slice:0:100"></p> -->
+							<div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+							<figure>
+								<img src="{{item.ImagePath}}" alt="" />
+							</figure>
+						</div>
+						<div class="blog-bx-ftr">
+							<button (click)="Share(item.Id)">
+							<i class="fa fa-share-alt"></i>Share</button>
+							<button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read more..</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-sx-12 col-sm-12 pro-pagi-outer text-center mt-3">
+				<!-- <pagination-controls (pageChange)="p = $event"></pagination-controls> -->
+			</div>
+		</div>
+		<div class="print-btn">
+			<button mat-button class="pro-btn1" (click)="printpage()">Print</button>
+		</div>
+	</div>
+</div>
+</section>
+</section>
+
+<!-- <app-send-to-friend-dialog #sendToFriend>
+	<div class="sendfrnd-dailog text-center">
+		<i class="popup-cls fa fa-close" (click)="ClosesendToFriend()"></i>
+		<h4>Enter your friend's email</h4>
+<form [formGroup]="sendToForm">
+<mat-form-field class="example-full-width">
+<input matInput placeholder="Enter email" value="" name="email" formControlName="email">
+</mat-form-field>
+<button class="pro-btn1" mat-button (click)="SendEmail()">Send</button>
+</form>
+</div>
+</app-send-to-friend-dialog> -->
+<app-shareblogform #sendToFriend>
+</app-shareblogform>
+<app-shareblogform #TemplateShare>
+</app-shareblogform>
+<dialog-content-example #verfiedInfoDialog>
+<div class="iframe-dailog-hdd">
+	<i class="popup-cls fa fa-close" (click)="CloseVerified()"></i>
+<h2 mat-dialog-title>Verified Info</h2>
+</div>
+<div class="verfied-dai-txt">
+<p>When you see this seal, it means Private Practice Cloud has verified:</p>
+<ul class="dots-listing">
+<li>The professionals’ license is listed within the state in which they practice.</li>
+<li>The professional is not under any license restrictions preventing them from practicing.</li>
+</ul>
+<p>The information available in Private Practice Cloud is a listing of provider information. The information is provided entirely
+by participating counselor, therapists and health care professionals. Private Practice Cloud verifies the information of therapist
+and counselors listed in the directory randomly.</p>
+<p>If you find any of the information in Private Practice Cloud to be inaccurate in any way, please contact us</p>
+<p>Anyone using this directory accepts full responsibility for their communications with any therapist you contact. This
+is not a HPAA compliant system and Private Practice Cloud does not provided licensed healthcare services. Private Practice Cloud
+provides anonymous screening and does not request or save protected health information. Private Practice Cloud shall in no
+event be liable to anyone using our services for any decision or action taken by you based on information provided our
+Directory.
+</p>
+<p>The Private Practice Cloud directory is not intended as a tool for verifying the abilities and history of any counselor or therapists
+in this directory. A listing in Private Practice Cloud is not a recommendation or endorsement. Featured therapists are interviewed
+by staff. Private Practice Cloud does not intend to imply nor warrant that our directory is entirely accurate or complete.
+Private Practice Cloud disclaims all warranties, either expressed or implied, including but not limited to the implied warranties
+of merchantability and fitness for particular purpose.</p>
+</div>
+</dialog-content-example>
+<app-footer></app-footer>
+<!-- <app-footer *ngIf="this.routers != '/providerinfo/Barry-Allan'" ></app-footer> -->
+<!-- PRINTPAGE -->
+<div style="display:none" id="printinfopage" *ngIf="ProviderInfo">
+<table cellpadding="0" style="margin:0 auto;padding:0;border: none;font-family: arial; width:100%;">
+<tr>
+<td>
+	<table cellpadding="2" style="border: none;font-family: arial; width: 100%;background: #2daae1;">
+		<tr>
+			<td>
+				<table cellpadding="0" style="border: none;font-family: arial; margin: 0 auto; width: 98%;background: #2daae1;">
+					<tr>
+						<td>
+							<img src="assets/img/logo-white.png" alt="" />
+						</td>
+						<td align="right">
+							<h5 style="font-size:14px;font-weight: 400; margin:0;padding:0px;border: none;font-family: arial;color: #fff; ">Providers Information</h5>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</td>
+</tr>
+<tr>
+<td>
+	<table cellpadding="0" style="border: none;font-family: arial; width: 100%; margin: 0 auto;">
+		<tr>
+			<td height="10">&nbsp;</td>
+		</tr>
+		<tr>
+			<td>
+				<!-- <img src="assets/img/print-image-1.jpg" alt="" /> -->
+				<img src="{{ProviderInfo.PhotoPath}}" alt="" />
+			</td>
+			<td align="left">
+				<table cellpadding="0" style="border: none;font-family: arial; width: 100%; ">
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Name : </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Phone : </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.PhoneNumber1}}</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Website : </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.WebsiteLink}}</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Address 1: </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.Address1}}, {{ProviderInfo.City1}}, {{ProviderInfo.StateName}}, {{ProviderInfo.Zip1}}</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Address 2: </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.Address2}} {{ProviderInfo.City2}} {{ProviderInfo.State2}} {{ProviderInfo.Zip2}}</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color: #363636; font-weight: 600;">Email : </p>
+						</td>
+						<td>
+							<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;">{{ProviderInfo.Email}}</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+
+	<tr>
+		<td>
+			<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom: 15px;">About</h4>
+			<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636;" [innerHTML]="ProviderInfo.About"></p>
+		</td>
+	</tr>
+</table>
+
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+
+<table cellpadding="0" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+
+<tr>
+	<td>
+		<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom: 15px;">Provider license</h4>
+		<p style="font-size:14px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636;" >{{ProviderInfo.LicensedAs}}</p>
+	</td>
+</tr>
+	</table>
+
+
+
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="2" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+<tr>
+	<td height="10">&nbsp;</td>
+</tr>
+<tr>
+	<td>
+		<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom: 15px;">Service</h4>
+		<p style="display: inline-block; margin-right: 5px">
+			<a href="#" target="_blank" *ngFor="let item of Problems" style="padding:0;margin:0;font-family: arial; width: 100%;font-size: 16px; background-color:#f5f5fa;border-radius:30px;color:#363636;display:inline-block;line-height:44px;text-align:center;text-decoration:none;width:210px;-webkit-text-size-adjust:none;mso-hide:all; display: inline-block;">{{item.MasterName}}</a>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td height="10">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+<tr>
+<td>
+	<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom: 15px;">Skills & Methods</h4>
+	<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+		<li *ngFor="let item of Skills" style="height:50px; float: left;vertical-align: top;width: 23%; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+			<span style="font-size:13px;color:#363636; ">{{item.MasterName}}</span>
+		</li>
+	</ul>
+</td>
+</tr>
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+<tr>
+<td>
+<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom:15px;">Education</h4>
+<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+	<li style="float: left; width: 100%; vertical-align: top; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+		<span style="font-size:13px;color:#363636" *ngIf='ProviderInfo.InstituteName!=""'>{{ProviderInfo.InstituteName}} -
+			<strong *ngIf='ProviderInfo.DegreeName!=""'>{{ProviderInfo.DegreeName}}</strong>
+			<!-- <strong>{{ProviderInfo.StartYearEducation}} - {{ProviderInfo.EndYearEducation}}</strong> -->
+		</span>
+	</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="2" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+<tr>
+<td>
+<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom:15px;">Experience</h4>
+
+<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+<li style="float: left; width: 100%; vertical-align: top; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+	<span style="font-size:13px;color:#363636"> {{ProviderInfo.PastRole}}
+		<!-- , {{ProviderInfo.PastMedicalOrganisation}} -->
+		<!-- <strong>{{ProviderInfo.StartYear}} - {{ProviderInfo.EndYear}}</strong> -->
+	</span>
+</li>
+</ul>
+
+<p style=" font-size:14px;margin:8px 0 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom: 20px;color:#404040;">{{ProviderInfo.Description}}</p>
+</td>
+</tr>
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+</td>
+</tr>
+<tr>
+<td>
+<table cellpadding="2" style="border: none;font-family: arial; width: 98%; margin: 0 auto;">
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+<tr>
+<td>
+<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom:15px;">Population Served</h4>
+<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+<li *ngFor="let item of TypeOfAgeCatg" style="float: left; width: 23%; vertical-align: top; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+<span style="font-size:13px;color:#363636">{{item.MasterName}}</span>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+		<td>
+		<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+		</td>
+		</tr>
+<tr>
+		<td>	
+		<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom:15px;">Scheduling</h4>
+		<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+		<li  *ngFor="let item of CurrentLoginSchedulling" style="float: left; width: 23%; vertical-align: top; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+		<span style="font-size:13px;color:#363636">{{item.MasterName}}</span>
+		</li>
+		</ul>
+		</td>
+</tr>
+<tr>
+		<td>
+		<table cellpadding="0" style="border: none;font-family: arial; width: 100%;border-top:1px solid #ccc;"></table>
+		</td>
+		</tr>
+<tr>
+<td>
+<h4 style="font-size:18px;margin:0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#363636; margin-bottom:15px;">Insurance that I am an In-Network Provider</h4>
+<ul style="width:100%;display: inline-block; font-size:14px;margin:0;padding:0px;line-height:1.5;padding-left: 20px; font-weight:400;border: none;font-family: arial;color:#363636;">
+<li *ngFor="let item of Insurance" style="float: left; width: 23%; vertical-align: top; font-size:14px;margin:8px 2% 0 0;padding:0px;line-height:1.5;font-weight:400;border: none;font-family: arial;color:#2daae1;font-size:21px;">
+<span style="font-size:13px;color:#363636">{{item.MasterName}}</span>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td height="10">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</div>

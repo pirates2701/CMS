@@ -1,0 +1,9 @@
+<div class="db-main-outer" [ngClass]="{'sidebar-closed': show }">
+<app-dbheader (showToggle)="showToggle($event)"></app-dbheader>
+<app-dbsidebar></app-dbsidebar>
+<div class="db-main-content-area"> 
+	<router-outlet></router-outlet>
+</div>
+<app-dbfooter></app-dbfooter>
+</div>
+<ng4-loading-spinner> </ng4-loading-spinner>

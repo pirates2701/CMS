@@ -1,0 +1,11 @@
+<mcc-color-picker class="colorPicker" [overlay]="false" colorPickerSelectorHeight="150" (change)="changeColor = $event"
+  (selected)="changeColor = $event" [hideUsedColors]="true">
+  <mcc-color-picker-collection class="color-picker-collection" [colors]="colors">
+  </mcc-color-picker-collection>
+</mcc-color-picker>
+
+<div class="show-color" [style.background]="changeColor !== 'none' ? changeColor : 'rgba(0, 0, 0, 0.5)'">
+
+</div>
+<button class="pro-btn1" (click)="SaveSelectedColor()" mat-button>Save and Install</button>
+<button class="pro-btn1" (click)="ResetSelectedColor()" mat-button>Restore Default Image</button>

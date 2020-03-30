@@ -1,0 +1,39 @@
+<header class="db-header">
+  <div class="db-logo">
+    <img class="big-desktop-logo" src="assets/img/logo-white.png" alt="" />
+    <img class="small-mobile-logo" src="assets/img/logo-white-mobile.png" alt="" />
+  </div>
+  <div class="db-hdr-right">
+    <div class="db-side-toggle" (click)="menuclose()">
+      <i class="fa fa-bars"></i>
+    </div>
+    <nav class="navbar">
+      <div id="navbar">
+        <ul class="nav navbar-nav">
+  
+
+          <li class="dropdown hdr-user-drop">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              <p>
+                <!-- <figure>
+                  <img src="assets/img/blog-dp-2.jpg" alt="" />
+                </figure>  -->
+                {{Name}}
+                <span class="caret"></span>
+              </p>
+
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a [routerLink]="['/superadmin/admineditprofile']">Profile</a>
+              </li>
+              <li>
+                <a (click)="logoutAdmin()">Log Out</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

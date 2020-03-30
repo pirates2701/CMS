@@ -1,0 +1,45 @@
+<div class="container-fluid">
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="border-hdd"><h2>Notices</h2></div>
+				
+
+				<div class="white-bx-shadow p-a-15">
+					<div class="add-ann-listing-outer">
+				<ul class="add-ann-listing">
+						<li *ngFor="let item of AnnouncementDataResult" class="add-ann-listing-outer-li read">
+						<!-- <li *ngFor="let item of AnnouncementDataResult" class="add-ann-listing-outer-li {{read}}"> -->
+						<!-- <li *ngFor="let item of AnnouncementDataResult" [ngClass]="item.ShowColumn === 1 ? 'add-ann-listing-outer-li {{read}}': 'add-ann-listing-outer-li'"> -->
+							<div>
+								<h6>{{item.Title}}</h6>
+								<!-- <p>{{item.Content}}</p> -->
+								<p class="fr-view fr-view-hgt" [innerHTML]="item.Content | safeHtml"></p>
+								<p>
+									<button class="read-more-link" (click)="readmoreAnnouncements(item.Id,item.IsAddLink)">Read more..</button>
+								</p>
+							</div>
+						</li>
+						<!-- <li>
+								<div>
+									<h6>Today we are going to Dehradun.</h6>
+									<p>We have some dummy work over there and dummy website always made for dummy conetent and dummy text with the flyer site and website as well.</p>
+									
+								</div>
+							</li>
+							<li>
+									<div>
+										<h6>Today we are going to shimla.</h6>
+										<p>We have some dummy work over there and dummy website always made for dummy conetent and dummy text with the flyer site and website as well.</p>
+										
+									</div>
+								</li> -->
+					</ul>
+					
+				</div>
+				</div>
+
+
+		</div>
+		</div>
+	</div>
+

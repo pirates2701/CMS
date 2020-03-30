@@ -1,0 +1,32 @@
+<form [formGroup]="insuranceForm">
+  <div class="row ">
+    <div class="col-sm-12 ">
+      <div class="save-btn-admin text-right mt-3">
+        <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+        <button mat-button class="pro-btn1" (click)="updateInsurance()">Save</button>
+      </div>
+
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>Select Insurance</h6>
+        </div>
+        <div class="pro-cont-body p-a-15">
+          <!-- <mat-form-field>
+            <mat-select id="dropdronInsurence" #mySelect placeholder="Insurance" name="insurance" formControlName="insurance" multiple>
+              <mat-option *ngFor="let ins of Insurance " [value]="ins.MasterCode">
+                {{ins.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+
+          <div class="new-cust-dropdown">
+            <ng-multiselect-dropdown [placeholder]="'Select Insurance'" [data]="insuranceAllList" [(ngModel)]="insuranceSelectedItemList"
+              formControlName="insurance" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</form>

@@ -1,0 +1,88 @@
+<ng-template #shareBlogTemplate>
+  
+			<div class="login-dailog-logo text-center dlg-cls-ui">
+				<i class="popup-cls fa fa-close" (click)="ClosePopup()"></i>
+				<img src="assets/img/logo.png" alt="" />
+			</div>
+
+
+      <form [formGroup]="shareBlogform" #formDirective="ngForm" (ngSubmit)="onShareBlog(shareBlogform.value,formDirective) && shareBlogform.valid">
+			<mat-dialog-actions>
+				
+				<div class="login-dailog-body">
+
+					<div class="border-hdd hdd-color-black">
+						<h2 *ngIf="sendtofriend!=true">Share Blog</h2>
+						<h2 *ngIf="sendtofriend">Send to Friend</h2>
+					</div>
+					
+						<div class="lgn-input-bx">
+						
+
+			         <div class="row">
+                     <div class="col-sm-6">
+                       <mat-form-field>
+                         <input matInput placeholder="Their Name" formControlName="TheirName" maxlength="20" name="theirName" required>
+                        </mat-form-field>
+                      </div>
+                       <div class="col-sm-6">
+                              <mat-form-field class="example-full-width">
+                             <input matInput placeholder="Their Email" formControlName="TheirEmail" maxlength="100" name="theirEmail" required>
+                         </mat-form-field>
+                        </div>
+              
+                        </div>
+
+                         <div class="row">
+							 <div class="col-sm-6">
+				           <mat-form-field class="example-full-width">
+                             <input matInput placeholder="Your Name" formControlName="SenderName" maxlength="50" name="SenderName" required> 
+                           </mat-form-field>
+							 </div>
+
+							 <div class="col-sm-6">
+								      <mat-form-field class="example-full-width">
+								<input matInput placeholder="Your Email"  maxlength="100" formControlName="ShareBlogEmail"  required>
+							</mat-form-field>
+				          
+							 </div>
+							</div>
+							<div class="row">
+								<div class="col-sm-12">
+								  <mat-checkbox name="robot"  formControlName="IsRobot" >I am not a Robot</mat-checkbox>
+								</div>
+
+							</div>
+
+							<div class="row">
+                            <div class="col-sm-12">
+                              <mat-form-field>
+                                <textarea matInput placeholder="Message" name="message" maxlength="2500" formControlName="Message" required></textarea>
+                              </mat-form-field>
+                            </div>
+                               </div>
+
+							
+							
+						
+						</div>
+			
+						<div class="row">
+						<div class="save-btn-admin save-can-btn text-right col-sm-6">
+							<div class="row">
+								<div class="col-sm-6">
+                <button type="button" class="pro-btn1" mat-button (click)="ClosePopup()" >Cancel</button>
+								</div>
+								<div class="col-sm-6">
+								<button type="submit" class="pro-btn1" mat-button [disabled]="!shareBlogform.valid"  >Send</button>
+								</div>
+							</div>
+                        </div>
+						</div>
+						
+				</div>
+			
+			</mat-dialog-actions>
+			</form>
+	
+</ng-template>

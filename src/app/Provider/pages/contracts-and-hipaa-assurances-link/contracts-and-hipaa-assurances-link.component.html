@@ -1,0 +1,24 @@
+<!-- <p>
+    Thank you.  Your Contracts and HIPAA Assurances data has been updated.
+</p> -->
+<app-proheader></app-proheader>
+
+<body>
+  <div class="tankyou-msg" *ngIf="pageFlag=='False'">
+    <div class="tm-inner">
+      <img src="assets/img/img-1.png" alt="" />
+      <h2>Thankyou</h2>
+      <p>Your Legal, Ethical and Payer Notices data has been updated.</p>
+    </div>
+  </div>
+  <div class="tankyou-msg" *ngIf="pageFlag=='True'">
+    <div class="tm-inner">
+      <img src="assets/img/img-2.png" alt="" />
+      <h3>This message has already been acknowledged.</h3>
+    </div>
+  </div>
+  <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script> -->
+</body>
+<app-profooter></app-profooter>

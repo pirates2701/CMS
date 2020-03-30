@@ -1,0 +1,233 @@
+<div class="admin-db-page">
+	<div class="row">
+
+		<div *ngIf="Back">
+			<div class="col-sm-12 text-left mb-1">
+				<button (click)="GoBacktoAdmin()" class="pro-btn1" mat-button>
+					<i class="fa fa-arrow-left"></i>
+					Back
+				</button>
+			</div>
+		</div>
+
+		<div class="col-sm-4">
+			<div class="db-border-bx db-reminder-bx" *ngIf="!HasAnyPlan">
+
+				<div class="db-border-bx-hdr db-border-bx-hdr-icon">
+					<h5>Reminder:</h5>
+					<!-- <i><img src="assets/img/db-profile-hdd-icon.png" alt="" [routerLink]="['/dbmodule/dbbasicinfo']" /></i> -->
+				</div>
+
+				<div class="db-border-body">
+					<div class="db-profile-dp-bx text-center">
+						<h6>You have not yet selected a Membership Plan. Please click on [Membership Plans] in your dashboard and start
+							your monthly Membership Subscription.</h6>
+						<p><a [routerLink]="['/dbmodule/dbmembershipplan']">View Membership Plans</a></p>
+					</div>
+				</div>
+			</div>
+
+			<!-- <div class="db-border-bx db-reminder-bx" *ngIf="MembershipPlanResult.planavailable"> -->
+			<div class="db-border-bx db-edit-bx-1">
+				<div class="db-border-bx-hdr db-border-bx-hdr-icon">
+					<h5>My Edit </h5>
+					<i><img src="assets/img/db-profile-hdd-icon.png" alt="" [routerLink]="['/dbmodule/dbbasicinfo']" /></i>
+				</div>
+				<div class="db-border-body">
+					<div class="db-profile-dp-bx text-center" *ngIf="providerbasicinformation">
+						<figure><img src="{{this.providerbasicinformation.ImagePath}}" alt="" /></figure>
+						<h6>{{this.providerbasicinformation.FirstName}} {{this.providerbasicinformation.LastName}}</h6>
+						<!-- <p>MBBS, MD - Orthopedic</p> -->
+					</div>
+				</div>
+
+
+
+				<div class="db-profile-details-ftr">
+					<div class="db-border-body">
+						<div class="btn-full mt-2">
+							<button mat-button class="pro-btn1" [routerLink]="['/dbmodule/dbviewmypage']"> View Full Profile </button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="db-border-bx mt-3">
+				<div class="db-border-bx-hdr">
+					<h5>Need Help?</h5>
+				</div>
+
+				<div class="db-border-body">
+					<div class="btn-full">
+						<button mat-button class="pro-btn1 btn-right-arrow" (click)='OpenHelpPage(99)'>Help Desk</button>
+					</div>
+				</div>
+			</div>
+
+
+
+
+			<div class="db-border-bx mt-3">
+				<div class="db-border-bx-hdr">
+					<h5>Availability</h5>
+				</div>
+
+				<div class="db-border-body">
+					<div class="week-bx">
+						<!-- <mat-checkbox [(ngModel)]="Checked" (change)="GetcheckboxValue($event)"></mat-checkbox>
+						I have a <input matInput [disabled]="!Checked" [textMask]="{mask: mask}" [(ngModel)]="NoOfWeeks" name="websiteLink"
+						 numberOnly> week waiting list.
+						<i *ngIf="Checked" class="fa fa-floppy-o icon-pointer" aria-hidden="true" (click)="SaveProviderWeeklyAvailability()"></i> -->
+						<!-- <h6>Select No. of week waiting list</h6> -->
+						<p>My waiting list is
+							<mat-form-field style="width:105px">
+								<!-- <mat-select [(value)]="WeekSelected" [(ngModel)]="NoOfWeeks"> -->
+								<mat-select [(ngModel)]="NoOfWeeks" [(value)]="WeekSelected">
+									<mat-option value="0">0</mat-option>
+									<mat-option value="1">1</mat-option>
+									<mat-option value="2">2</mat-option>
+									<mat-option value="3">3</mat-option>
+									<mat-option value="4">4</mat-option>
+									<mat-option value="5">5</mat-option>
+									<mat-option value="6">6</mat-option>
+									<mat-option value="7">7</mat-option>
+									<mat-option value="8">8</mat-option>
+									<mat-option value="9">9</mat-option>
+									<mat-option value="10">10</mat-option>
+									<mat-option value="11">more than 10</mat-option>
+								</mat-select>
+							</mat-form-field>
+							weeks long.</p>
+						<button mat-button class="pro-btn1" (click)='SaveProviderWeeklyAvailability()'>Save</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="db-border-bx mt-3">
+				<div class="db-border-bx-hdr">
+					<h5>Hide My Profile</h5>
+				</div>
+
+				<div class="db-border-body">
+					<div class="week-bx">
+						<ul>
+							<mat-checkbox [(ngModel)]="HideChecked" (change)="GetHidecheckboxValue($event)"></mat-checkbox>
+							Hide my provider information page from searching
+						</ul>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<div class="col-sm-4">
+
+			<div class="db-bx-mid-txt mo-mt-3" [routerLink]="['/dbmodule/dbehr']">
+				<!-- <div class="db-bx-mid-txt mo-mt-3"> -->
+				<div class="db-bx-mid-txt-in">
+					<figure><img src="assets/img/db-electronic-icon.png" alt="" /></figure>
+					<div class="db-bx-mid-txt-right">Electronic Health Record</div>
+				</div>
+			</div>
+
+			<div class="db-border-bx mt-3">
+				<div class="db-border-bx-hdr">
+					<h5>Blog & Articles</h5>
+				</div>
+
+				<div class="db-border-body db-blg-art-body">
+
+					<div class="db-blg-bx-small db-blg-bx-small2" *ngFor="let item of BlogListResult" [routerLink]="['/dbmodule/dbblogfulldetail']">
+						<div class="db-blg-bx-hdr">
+							<figure><img src="{{item.providerImage}}" alt="" /></figure>
+							<span>{{item.Name}}</span>
+						</div>
+						<h6>{{item.Title}}</h6>
+					</div>
+
+
+					<div class="text-center view-more-link">
+						<button mat-button [routerLink]="['/dbmodule/dbblogarticle']">View More</button>
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="db-border-bx mt-3">
+				<div class="db-border-bx-hdr">
+					<h5>Membership Plans</h5>
+				</div>
+
+				<div class="db-border-body">
+					<div class="db-mem-plan-list db-mem-plan-list2">
+						<div class="db-mem-pln-bx mt-2" [routerLink]="['/dbmodule/dbmembershipplan']" *ngFor="let item of MembershipPlanResult|slice:0:3"
+						 [ngClass]="(item.planavailable===true)?'active-mem-pln':''">
+							<!-- <span *ngIf="item.planavailable"><img src="assets/img/star-icon.png" alt="" />Current Plan</span> -->
+							<figure *ngIf="item.planavailable"><img src="assets/img/star-icon.png" alt="" /></figure>
+							<span>{{item.PlanType}}</span>
+							<strong>{{item.PlanPrize}}</strong>
+						</div>
+
+					</div>
+				</div>
+				<div class="text-center view-more-link mb-1">
+					<button mat-button [routerLink]="['/dbmodule/dbmembershipplan']">View More</button>
+				</div>
+				<!-- <p><a [routerLink]="['/dbmodule/dbmembershipplan']">View More</a></p> -->
+			</div>
+
+		</div>
+		<div class="col-sm-4">
+
+			<!-- <div class="db-bx-mid-txt purple-color mo-mt-3" [routerLink]="['/dbmodule/dbAppointment']">
+				<div class="db-bx-mid-txt-in">
+					<figure><img src="assets/img/db-accutiy-icon.png" alt="" /></figure>
+					<div class="db-bx-mid-txt-right">Acuity Appointment</div>
+				</div>
+			</div> -->
+
+			<div class="db-border-bx mrgn-tp">
+				<div class="db-border-bx-hdr">
+					<h5>Notices</h5>
+				</div> 
+				<div class="db-main-annouce-listing">
+					<ul class="db-main-annouce-listing-ul">
+						<li *ngFor="let item of AnnouncementDataResult" class="db-main-annouce-listing-li fr-view"> 
+							<h6>{{item.Title}}</h6>
+							<!-- <p>{{item.Content}}</p> -->
+							<p class=" fr-view-hgt" [innerHTML]="item.Content | safeHtml"></p>
+							<!-- <button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button> -->
+						</li>
+						<!-- <li><a href="">
+								<h6>Updated Features</h6>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempor erat lacus...</p></a>
+							</li>
+							<li><a href="">
+								<h6>Updated Features</h6>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempor erat lacus...</p></a>
+							</li>
+							<li><a href="">
+								<h6>Updated Features</h6>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempor erat lacus...</p></a>
+							</li>
+							<li><a href="">
+								<h6>Updated Features</h6>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempor erat lacus...</p></a>
+							</li>
+							<li><a href="">
+								<h6>Updated Features</h6>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempor erat lacus...</p></a>
+							</li> -->
+					</ul>
+				</div>
+				<div class="text-center view-more-link mb-1">
+					<button mat-button [routerLink]="['/dbmodule/dbannouncement']">View More</button>
+				</div>
+			</div>
+
+
+
+		</div>
+	</div>
+</div>

@@ -1,0 +1,95 @@
+<section class="admin-annoucement-page">
+	<div class="admin-top-hdd">
+		<h4>Notices</h4>
+	</div>
+	<div class="white-bx-shadow p-a-15">
+		<div class="row ">
+			<div class="col-sm-12">
+
+				<form [formGroup]="annoucementForm">
+					<div class="add-more-admin-annoucements">
+						<div class="white-bg-input">
+							<mat-form-field class="example-full-width">
+								<input matInput placeholder="Add Notices" formControlName="addAnnouncement">
+							</mat-form-field>
+						</div>
+						<div class="white-bg-input mt-1">
+							<!-- <mat-form-field>
+								<textarea matInput placeholder="About" name="about" maxlength="250" formControlName="about"></textarea>
+							</mat-form-field> -->
+							<mat-form-field>
+								<textarea matInput [froalaEditor]="options" name="about" formControlName="about" ></textarea>
+							</mat-form-field>
+						</div>
+						<div class="mt-1 btn-group-margin">
+							<button mat-button class="pro-btn1" (click)="addAnnouncement(false,false)" *ngIf='ShowAdd'>Post</button>
+							<button mat-button class="pro-btn1" (click)="addAnnouncement(true,false)" *ngIf='ShowAdd'>Post & Email</button>
+							<button mat-button class="pro-btn1" (click)="addAnnouncement(true,true)" *ngIf='ShowAdd'>Post, Add Link, Email</button>
+							<button class="btn btn-danger" type="submit" (click)="updateAnnouncement()" *ngIf='ShowUpdate'>Update</button>
+							<button mat-button class="pro-btn1" type="button" (click)="clear()" >Cancel</button>
+						</div>
+					</div>
+				</form>
+
+				<div class="add-ann-listing-outer">
+				<ul class="add-ann-listing mt-3">
+					<li *ngFor="let title of announcementList" class="add-ann-listing-outer-li">
+						<div>
+							<h6>{{title.title}}</h6>
+							<!-- <p>{{title.content}}</p> -->
+							<!-- <p class="fr-view" [innerHTML]="title.content | safeHtml"></p> -->
+							<p class="fr-view fr-view-hgt" [innerHTML]="title.content">
+								
+							</p>
+							
+							<div class="admin-annouce-edit-del-btn">
+							<span (click)="editAnnouncement(title.id)">
+								<i  class="fa fa-pencil"></i>
+							</span>
+							<span (click)="deleteAnnouncement(title.id)">
+								<i  class="fa fa-trash"></i>
+							</span>
+							
+						</div>
+						<p>
+							<button class="read-more-link" (click)="readmoreAnnouncements(title.id)">Read more..</button>
+						</p>
+						</div>
+					</li>
+				</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<smallDialogComponent #DeletePopUpAnnouncement>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<h4>Delete Notices</h4>
+	</div>
+	<div class="pro-del-popup">
+		<h6>Are you sure ?</h6>
+		<div class="upload-form-top">
+			<button class="btn btn-danger" (click)="Yes()">Yes</button>
+			<button class="btn btn-primary" (click)="No()">No</button>
+		</div>
+	</div>
+</smallDialogComponent>
+<smallDialogComponent #EditPopUpAnnouncement>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<h4>Edit Notices</h4>
+	</div>
+	<form [formGroup]="editForm">
+		<div class="pro-del-popup">
+			<mat-form-field class="example-full-width">
+				<input matInput placeholder="Title" formControlName="title">
+			</mat-form-field>
+			<mat-form-field class="example-full-width">
+				<textarea matInput placeholder="Content" formControlName="content"></textarea>
+			</mat-form-field>
+			<div class="upload-form-top">
+				<button class="btn btn-danger" type="submit" (click)="updateAnnouncement()">Update</button>
+				<button class="btn btn-primary" (click)="No()">Close</button>
+			</div>
+		</div>
+	</form>
+</smallDialogComponent>

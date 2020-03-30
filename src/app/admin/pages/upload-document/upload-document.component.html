@@ -1,0 +1,129 @@
+<div class="white-bx-shadow">
+	<div class="pro-comn-hdr">
+		<h6>Add Static Pages</h6>
+	</div>
+	<div class="pro-cont-body p-a-15">
+		<div class="row">
+			<div class="col-sm-12">
+				<mat-form-field>
+					<mat-select  [(ngModel)]="PageName" placeholder="Select Page" (change)="Getdata()">
+						<mat-option value="1" >Finding a Therapist or Counselor</mat-option>
+						<mat-option value="2">No-Cost Screening</mat-option>
+						<mat-option value="3">Book Initial Appointment Now</mat-option>
+						<mat-option value="100">Urgent Appointments</mat-option>
+						<mat-option value="4">Terms Of Use</mat-option>
+						<mat-option value="5">Website Policy</mat-option>
+						<mat-option value="6">Good Stuff About Us</mat-option>
+						<mat-option value="7">HIPAA</mat-option>
+						<mat-option value="8">Health Plan Provider Contracts</mat-option>
+						<mat-option value="9">Supervision</mat-option>
+						<mat-option value="10">Peer Consultation</mat-option>
+						<mat-option value="11">Training Opportunity</mat-option>
+						<mat-option value="12">Promote referrals</mat-option>
+						<mat-option value="13">Market Practices</mat-option>
+						<mat-option value="14">Topic List Serves</mat-option>
+						<mat-option value="15">Mission</mat-option>
+						<mat-option value="16">What We Are</mat-option>
+						<mat-option value="17">Training CE</mat-option>
+						<mat-option value="18">Board Meetings</mat-option>
+						<mat-option value="19">Board Members</mat-option>
+						<mat-option value="101">Membership Plan Instruction</mat-option>
+						<mat-option value="20">Article_Problems_Anxiety</mat-option>
+						<mat-option value="21">Article_Problems_Depression</mat-option>
+						<mat-option value="22">Article_Problems_Bipolar</mat-option>
+						<mat-option value="23">Article_Problems_Interpersonal Sensitivity</mat-option>
+						<mat-option value="24">Article_Problems_environmental Sensitivity</mat-option>
+						<mat-option value="25">Article_Problems_changes in behavior</mat-option>
+						<mat-option value="26">Article_Problems_changes personality</mat-option>
+						<mat-option value="27">Article_Problems_personality disorders</mat-option>
+						<mat-option value="28">Article_Problems_post-traumatic stress disorder (PTSD)</mat-option>
+						<mat-option value="29">Article_Problems_social anxiety disorder</mat-option>
+						<mat-option value="30">Article_Problems_social withdrawal</mat-option>
+						<mat-option value="31">Article_Problems_addiction</mat-option>
+						<mat-option value="32">Article_Problems_substance abuse</mat-option>
+						<mat-option value="33">Article_Problems_hypochondria</mat-option>
+						<mat-option value="34">Article_Problems_aging</mat-option>
+						<mat-option value="35">Article_Problems_abuse</mat-option>
+						<mat-option value="36">Article_Health Insurance_talking to you Healthplan</mat-option>
+						<mat-option value="37">Article_Health Insurance_understanding benefits</mat-option>
+						<mat-option value="38">Article_Health Insurance_what’s covered</mat-option>
+						<mat-option value="39">Article_Health Insurance_privacy, confidentiality & security</mat-option>
+						<mat-option value="40">Article_Health Insurance_protected health information</mat-option>
+						<mat-option value="41">Article_Finding the right help_the talking cure</mat-option>
+						<mat-option value="42">Article_Finding the right help_psychiatric medications</mat-option>
+						<mat-option value="43">Article_Finding the right help_physical health</mat-option>
+						<mat-option value="44">Article_Finding the right help_healthy behavior</mat-option>
+						<mat-option value="45">Article_Treatment approaches_psychotherapy</mat-option>
+						<mat-option value="46">Article_Treatment approaches_counseling</mat-option>
+						<mat-option value="47">Article_Treatment approaches_EMDR</mat-option>
+						<mat-option value="48">Article_Treatment approaches_family therapy</mat-option>
+						<mat-option value="49">Article_Treatment approaches_group therapy</mat-option>
+						<mat-option value="50">Article_Treatment approaches_hypnotherapy</mat-option>
+						<mat-option value="51">Article_Treatment approaches_biofeedback</mat-option>
+						<mat-option value="52">Article_Treatment approaches_psychoeducation</mat-option>
+						<mat-option value="53">Article_Treatment approaches_support groups</mat-option>
+						<mat-option value="54">Article_Treatment approaches_psychiatric medications</mat-option>
+						<mat-option value="55">Article_Treatment approaches_cranial electrotherapy stimulation (CES)</mat-option>
+						<mat-option value="56">Article_Diagnosis_debate</mat-option>
+						<mat-option value="57">Article_Diagnosis_usefulness</mat-option>
+						<mat-option value="58">Article_Diagnosis_harm</mat-option>
+						<mat-option value="59">Article_Personal Growth_positive psychology</mat-option>
+						<mat-option value="60">Article_Personal Growth_happiness</mat-option>
+						<mat-option value="61">Article_Personal Growth_well-being</mat-option>
+						<mat-option value="62">Article_Personal Growth_analysis</mat-option>
+						<mat-option value="63">Article_Personal Growth_coaching</mat-option>
+						<mat-option value="64">Article_Family Parenting_communication</mat-option>
+						<mat-option value="65">Article_Family Parenting_house rules</mat-option>
+						<mat-option value="66">Article_Family Parenting_when to get help</mat-option>
+						<mat-option value="67">Article_Family Parenting_abuse</mat-option>
+						<mat-option value="68">Article_Relationships_relationship success</mat-option>
+						<mat-option value="69">Article_Relationships_communication</mat-option>
+						<mat-option value="70">Article_Relationships_romantic love</mat-option>
+						<mat-option value="71">Article_Relationships_difference between men and women</mat-option>
+						<mat-option value="72">Article_Relationships_transgender</mat-option>
+						<mat-option value="73">Article_Talking to_talking to your physician</mat-option>
+						<mat-option value="74">Article_Talking to_talking to your therapist</mat-option>
+						<mat-option value="75">Article_Talking to_talking to a friend</mat-option>
+						<mat-option value="76">Article_Talking to_talking to a family member</mat-option>
+						<mat-option value="77">Article_Talking to_transgender</mat-option>
+						<mat-option value="78">Article_Crisis and emergency_police/911</mat-option>
+						<mat-option value="79">Article_Crisis and emergency_crisis services</mat-option>
+						<mat-option value="80">Article_Crisis and emergency_crisis hotline</mat-option>
+						<mat-option value="81">Article_Crisis and emergency_psychiatric hospitals</mat-option>
+						<mat-option value="82">Article_Crisis and emergency_residential treatment</mat-option>
+						<mat-option value="83">Article_Adolescent crisis intervention_wilderness programs</mat-option>
+						<mat-option value="84">Article_Adolescent crisis intervention_adventure programs</mat-option>
+						<mat-option value="85">Article_Adolescent crisis intervention_outdoor education</mat-option>
+						<mat-option value="86">Article_Adolescent crisis intervention_boarding schools</mat-option>
+						<mat-option value="87">Article_Adolescent crisis intervention_military schools</mat-option>
+						<mat-option value="88">Article_Adolescent crisis intervention_boot camps</mat-option>
+						<mat-option value="89">Article_Adolescent crisis intervention_residential treatment</mat-option>
+						<mat-option value="90">Article_Adolescent crisis intervention_residential treatment boarding schools</mat-option>
+						<mat-option value="91">Article_Adolescent crisis intervention_psychiatric hospitals</mat-option>
+						<mat-option value="92">Article_Evaluation and assessment_neuropsychological</mat-option>
+						<mat-option value="93">Article_Evaluation and assessment_psychological</mat-option>
+						<mat-option value="94">Article_Evaluation and assessment_educational</mat-option>
+						<mat-option value="95">Article_Evaluation and assessment_forensic</mat-option>
+						<mat-option value="96">Article_Evaluation and assessment_substance use</mat-option>
+						<mat-option value="97">Article_Evaluation and assessment_child custody</mat-option>
+						<mat-option value="98">Article_Evaluation and assessment_competency</mat-option>
+						<mat-option value="99">Provider Help</mat-option>
+						<mat-option value="102">Article_Problems_Obsessive Personality Disorder</mat-option>
+						<mat-option value="103">MUS Help</mat-option>
+						<mat-option value="104">Blog Help</mat-option>
+					<!-- if add anything start with value 104 -->
+					</mat-select>
+				</mat-form-field>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-sm-12">
+				<textarea [froalaEditor]="options" [(ngModel)]="PageContent"></textarea>
+				<div class="mt-2">
+					<button mat-button class="pro-btn1" (click)="save()">Submit</button>
+					<button mat-button class="pro-btn1" (click)="Clear()">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

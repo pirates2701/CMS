@@ -1,0 +1,71 @@
+<aside class="db-sidebar">
+	<nav class="navbar">
+		<div id="navbar" >
+			<ul class="nav navbar-nav">
+				<li>
+					<a [routerLink]="['/dbmodule/dbmain']"><i class=""><img src="assets/img/sidebar-db-icon.png" alt="" /></i> Provider Dashboard</a>
+				</li>
+				<li>
+					<a [routerLink]="['/dbmodule/dbehr']"><i class="fa fa-plus"></i> EHR</a>
+				</li>
+				<!-- <li>
+					<a [routerLink]="['/dbmodule/dbAppointment']" ><i class=""><img src="assets/img/sidebar-icon-2.png" alt="" /></i> Appointments</a>
+				</li> -->
+				<li>
+					<a [routerLink]="['/dbmodule/dbviewmypage']" ><i class="fa fa-sticky-note"></i> View your page</a>
+				</li>
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-user"></i>Edit your page
+						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu" aria-labelledby="dLabel">
+						<li><a [routerLink]="['/dbmodule/dbusernamepassword']" (click)='remainopen($event)'>Username,Password & Email</a></li>
+						<li><a [routerLink]="['/dbmodule/dbbasicinfo']" (click)='remainopen($event)'>Basic Info</a></li>
+						<li><a [routerLink]="['/dbmodule/dbAddress']" (click)='remainopen($event)'>Address</a></li>
+						<li><a [routerLink]="['/dbmodule/dbPhotoVideo']" (click)='remainopen($event)'>Photo & Video</a></li>
+						<li><a [routerLink]="['/dbmodule/dbuploadpdf']" (click)='remainopen($event)'>Upload pdf</a></li>
+						<li><a [routerLink]="['/dbmodule/dbEducation']" (click)='remainopen($event)'>Education & Experience</a></li>
+						<li><a [routerLink]="['/dbmodule/dbProblemSkillInsurance']" (click)='remainopen($event)'>People, problems and skills</a></li>
+						<li><a [routerLink]="['/dbmodule/dbinsurance']" (click)='remainopen($event)'>Insurance</a></li>
+						<li><a [routerLink]="['/dbmodule/dbAvailUrgency']" (click)='remainopen($event)'>Availability & Urgency</a></li>
+						<li><a [routerLink]="['/dbmodule/dbFinances']" (click)='remainopen($event)'>Finances and Fee-for-Service</a></li>
+						<li><a [routerLink]="['/dbmodule/dbbannerbackgroundcolour']" (click)='remainopen($event)'>Banner Background Color</a></li>
+					    <!-- <li><a [routerLink]="['/dbmodule/dbResetPassword']" (click)='remainopen($event)'>Settings & Password</a></li> -->
+					</ul>
+				</li>
+
+				<li>
+					<a [routerLink]="['/dbmodule/dbblogarticle']"><i class=""><img src="assets/img/sidebar-icon-5.png" alt="" /></i> My Blog</a>
+				</li>
+				
+				<!-- <li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i><img src="assets/img/sidebar-icon-2.png" alt="" /></i> Appointments
+						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu"> 
+						<li><a>Start Comprehensive Questionnaire</a></li>
+						<li><a>Start ACE Questionnaire</a></li>
+					</ul>
+				</li> -->
+				<li>
+					<a [routerLink]="['/dbmodule/dbmembershipplan']" ><i class=""><img src="assets/img/sidebar-icon-3.png" alt="" /></i> Membership Plans</a>
+				</li>
+				<li>
+					<a [routerLink]="['/dbmodule/dbannouncement']"><i class=""><img src="assets/img/sidebar-db-icon-annoucement.png" alt="" /></i> Notices</a>
+				</li>
+				<li>
+					<a [routerLink]="['/dbmodule/DbContractsAndHipaaassurances']"><i class="glyphicon glyphicon-list-alt"></i> Legal, Ethical and Payer Notices</a>
+				</li>
+				
+				<li>
+					<a (click)='OpenHelpPage(99)' ><i class="fa fa-question"></i> Help</a>
+				</li>
+				
+				<li>
+					<a (click)='musdashboard()' *ngIf="isMusLink"><i class="fa fa-question"></i> Multiple Use WebSites (MUS)</a>
+				</li>
+				
+			</ul>
+		</div>
+	</nav>
+</aside>

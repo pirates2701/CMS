@@ -1,0 +1,109 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow mt-3">
+      <div class="pro-comn-hdr">
+        <h6>Photo And Video</h6>
+      </div>
+
+      <div class="userProfileBlock">
+        <div class="row">
+        <div class="col-md-4">
+          <figure>
+            <img src="{{currentProviderImage}}" alt="" class="img-fluid img-responsive" />
+          </figure>
+
+          <image-cropper [imageChangedEvent]="imageChangedEvent" [resizeToWidth]="400" format="jpeg" (imageCropped)="imageCropped($event)"
+            (imageLoaded)="imageLoaded()" [aspectRatio]="4 / 5" (loadImageFailed)="imageLoadFailed()" style="max-height: 600px" [style.display]="cropperReady ? null : 'none'" >
+  </image-cropper>
+
+<div class="fileUploader">
+  <input type="file" (change)="fileChangeEvent($event)" />
+  <div class="wrapper">
+    <span>Upload a photo</span>
+  </div>
+</div>
+
+
+</div>
+<!--<figure *ngIf="currentProviderImage==null">
+        <img src="{{currentProviderImage}}" alt="" />
+      </figure>-->
+
+
+<!--<video >
+       
+          <source src="http://localhost:55303/Docs/ec078492-ffd7-424f-aca6-4a5f9025cb95.mp4" type="video/mp4" />
+        </video>-->
+
+<div class="col-md-8">
+  	<form [formGroup]="videoForm">
+    <div class="wrapper">
+        <span>Add one or multiple videos using a link to your video or embed code from YouTube or Vimeo</span>
+    </div>
+  <div class="video">
+      <!-- <video controls (click)="toggleVideo()" #videoPlayer *ngIf="currentProviderVideo==null" controls>
+      <source src="null" type="video/mp4" />
+    </video>
+    <video controls (click)="toggleVideo()" #videoPlayer *ngIf="currentProviderVideo!=null" controls>
+      <source src="{{currentProviderVideo}}" type="video/mp4" />
+    </video> -->
+    <div>
+        <mat-form-field>
+          <textarea matInput [froalaEditor]="options" formControlName="DbVideoFroala" name="DbVideoFroala">Upload Video</textarea>
+        </mat-form-field>
+      
+      </div>
+    <!-- <div [innerHTML]="currentProviderVideo"></div> -->
+  </div>
+</form>
+  <!-- <div class="fileUploader">
+    <input type="file" id="filePicker" (change)="handleVideoSelect($event)">
+    <div class="wrapper">
+      <span>Upload a video</span>
+    </div>
+  </div> -->
+</div></div>
+
+<!-- <div class="row">
+  <div class="col-sm-12 mt-2">
+    <div class="pdf-uploader">
+<div class="fileUploader">
+  <input type="file" (change)="fileChangeEventPdf($event)" />
+  <div class="wrapper">
+    <span>Upload a pdf</span>
+  </div>
+</div>
+</div>
+  </div>
+</div> -->
+</div>
+
+
+<div class="pro-cont-body p-a-15">
+  <div class="row">
+    <!-- <div class="drag-pic-bx">
+            <div class="col-sm-9 col-md-7 col-lg-6">
+              <img-cropper [image]="data1" [settings]="cropperSettings1" (onCrop)="cropped($event)">
+              </img-cropper>
+            </div>
+            <div class="col-sm-3 col-md-5 col-lg-6 upload-pic-done">
+              <span class="result" *ngIf="data1.image">
+                <img [src]="data1.image" [width]="cropperSettings1.croppedWidth" [height]="cropperSettings1.croppedHeight">
+              </span>
+            </div>
+          </div> -->
+
+    <!-- <img [src]="croppedImage" /> -->
+    <!-- <input type="file" (change)="onFileChange($event)" />							 -->
+     
+      <!-- <div [innerHtml]="iframe_html"></div> -->
+  </div>
+
+  <div class="save-btn-admin text-right mt-3">
+    <!-- <button class="pro-btn1" mat-button (click)="SaveProviderImageVideo()" [disabled]="!Valid">Save</button> -->
+    <button class="pro-btn1" mat-button (click)="SaveProviderImageVideo()">Save</button>
+  </div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,55 @@
+<div class="dbmemberplan-page">
+	<div class="admin-top-hdd">
+		<h4>Help Selecting, Joining and Changing Credit Cards or Membership Plans</h4>
+	</div>
+	<div class=" mt-1">
+	<button [routerLink]="['/admin/addmembershipplan']" mat-button class="pro-btn1"><i class="fa fa-plus"></i>Add Plan</button>
+	<button [routerLink]="['/admin/AddStripeCoupons']" mat-button class="pro-btn1 mrgn-tp"><i class="fa fa-plus"></i>Create Stripe Coupon</button>
+</div>
+	<div class="dbmemberplan-in">
+		<div class="">
+
+			<div class="row mt-3" *ngFor="let item1 of MembershipPlanResult">
+			
+				<div class="col-sm-4  "  *ngFor="let item of item1">
+					<div class="dbmemberplan-bx white-bx-shadow">
+					<h3>{{item.PlanType}}</h3>
+					<h2>{{item.PlanPrize}}</h2>
+					<!-- <small>{{item.PlanSpanOfTime}} months</small> -->
+					<small>Monthly Subscription</small>
+					<p>{{item.PlanDescription}}</p>
+					<p class="show-coupon-p">Show Coupon<mat-checkbox [(ngModel)]="item.ShowHideStripeCoupon" (change)="GetcheckboxValue($event)" id={{item.Id}}></mat-checkbox></p>
+					<div class="dbmember-ftr">
+						<!-- {{item.PlanIncludes|json}} -->
+					<ul *ngFor="let includes of item.PlanIncludes">
+							<li>{{includes}}</li>
+						</ul>
+					</div>
+					<div class="blog-bx-bot-btn blog-bx-bot-btn2">
+						<ul>
+							<li (click)=EditPlan(item.Id)><i class="fa fa-edit"></i></li>
+							<li (click)=OpenDeleteFullPlanDialog(item.Id)><i class="fa fa-trash"></i></li>
+						</ul>
+					</div>
+				</div>
+				</div>
+			</div>
+
+			
+		</div>
+		<div *ngIf="!PageLength" class="text-center mt-2"> No Plan Found</div>
+	</div>
+</div>
+<smallDialogComponent #DeletePlanPopUp>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+	  <h4>Delete Plan</h4>
+	</div>
+	<div class="pro-del-popup">
+		<h5>Deleting a plan is serious action that cannot be undone.</h5>
+		<h6>Are you sure you want to delete this plan ?</h6>
+	  <div class="upload-form-top">
+		<button class="btn btn-danger" (click)="YesPlan()">Yes</button>
+		<button class="btn btn-primary" (click)="NoPlan()">No</button>
+	  </div>
+	</div>
+	</smallDialogComponent>

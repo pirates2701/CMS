@@ -1,0 +1,27 @@
+<app-header></app-header>
+
+	<section class="practices-block">
+		<div class="container">
+			<h1>Groups Practices</h1>
+			<div class="row">
+				<div class="col-md-6" *ngFor="let gr of GroupResult">
+					<div class="g-block fr-view fr-element">
+						<h3>{{gr.GroupName}}</h3>
+						<a href="{{gr.GroupLink}}" target="blank">{{gr.GroupLink}}</a>
+						<hr />
+						<b>Description</b>
+						<!-- <p [innerHTML]="gr.GroupDescription|slice:0:350"></p> -->
+						<p [innerHTML]="gr.GroupDescription"></p>
+						<!-- <a class="read-txt" href="#">read more</a> -->
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</section>
+	<!-- <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script> -->
+
+
+<app-footer></app-footer>

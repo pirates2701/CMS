@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow">
+      <div class="pro-comn-hdr">
+        <h6>Upload Header Image</h6>
+      </div>
+      <div class="userProfileBlock userProfileBlock-img">
+        <!-- <div class="upload-img-dt">
+          <p>Maximum Width of image is 1024px</p>
+          <p>Maximum Height of image is 250px </p>
+        </div> -->
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <form [formGroup]="headerForm">
+              <div class="video">
+                <div>
+                  <mat-form-field>
+                    <textarea matInput [froalaEditor]="options" formControlName="DbImageFroala"
+                      name="DbImageFroala">Upload Image</textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+            </form>
+            <div>
+          <!-- <mat-slide-toggle value=1 (change)="setWidth($event)" [(ngModel)]="fullWidth" >Full Width</mat-slide-toggle>
+            <mat-slide-toggle value=1 (change)="setHeight($event)" [(ngModel)]="fullHeight" >Full Height</mat-slide-toggle> -->
+            </div>
+            <div class="pull-right">
+                <mat-slide-toggle [(ngModel)]="isImgDisplay" name ="isImgDisplay">Display Image</mat-slide-toggle>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="pro-cont-body p-a-15">
+        <div class="save-btn-admin text-right mt-1">
+          <button class="pro-btn1" mat-button (click)="uploadImage()">Save</button>
+          <button mat-button class="pro-btn1" [routerLink]="['/mus-module/viewpage']">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

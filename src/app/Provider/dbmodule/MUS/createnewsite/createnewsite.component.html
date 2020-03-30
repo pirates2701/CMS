@@ -1,0 +1,27 @@
+<form [formGroup]="createNewSiteForm">
+  <div class="form-container">
+    <div class="modal-body create-new-site-popup">
+      <div class="lgn-popup-body">
+        <div class="pop-hdd">
+          <h3>Create New Site</h3>
+          <span class="cls-btn-db" (click)="closePopup()"><i class="fa fa-close"></i></span>
+        </div>
+        <div class="create-new-site-popup-inside">
+          <!-- <mat-form-field>
+            <input matInput placeholder="Site Name" name="siteName" maxlength="100" formControlName="siteName">
+          </mat-form-field> -->
+          <div>
+            <mat-form-field>
+              <input matInput placeholder="Enter the domain that will be used for this website. e.g. DomainName.com" name="domainName" maxlength="100" formControlName="domainName">
+            </mat-form-field>
+          </div>
+          <div class="create-new-site-popup-inside-btn">
+            <button type="submit" class="pro-btn1" mat-button *ngIf="siteId === undefined" (click)="clickOnSave()">Save</button>
+            <button type="submit" class="pro-btn1" mat-button *ngIf="siteId !== undefined" (click)="clickOnUpdate()">Update</button>
+            <button mat-button class="pro-btn1" type="button" (click)="closePopup()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

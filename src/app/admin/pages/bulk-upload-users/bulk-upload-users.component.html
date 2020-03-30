@@ -1,0 +1,150 @@
+<div class="add-manage-user-page">
+	<div class="admin-top-hdd">
+		<h4>Users</h4>
+	</div>
+	<div class="white-bx-shadow p-a-15">
+		<div class="add-manage-user-hdr">
+			<div class="row">
+				<div class="col-sm-12 add-manage-user-hdr-right">
+					<button mat-button class="pro-btn1" (click)="openFileUpload()">
+					<i class="fa fa-upload"></i>CSV Upload user</button>
+					<button  mat-button class="pro-btn1" (click)="downloadtemplate()">
+							<i class="fa fa-download" ></i>Download CSV Format</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- region uploaded file grid  -->
+<div class="white-bx-shadow p-a-15 mt-3">
+		<div class="row">
+		<div class="col-sm-5">
+	<mat-form-field>
+	<input matInput (keyup)="applyFilteruploaded($event.target.value)" placeholder="Filter">
+	</mat-form-field>
+	</div></div>
+	<div class="example-container mat-elevation-z8 pro-table-outer mt-2">
+		<mat-table #table [dataSource]="UploadeddataSource" matSort>
+		<ng-container matColumnDef="FileName">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> FileName </mat-header-cell>
+		<mat-cell *matCellDef="let element"> {{element.FileName}} </mat-cell>
+		</ng-container>
+		<ng-container matColumnDef="ErrorLogFile">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> Action </mat-header-cell>
+		<mat-cell *matCellDef="let element">
+		<i _ngcontent-c15="" class="fa fa-download" placeholder="download Errorlogfile" (click)="DownloadErrorFile(element.ErrorLogFile)"></i>
+		<!-- <i _ngcontent-c15="" class="fa fa-pencil" (click)="EditProvider(element.Id)"></i>-->
+		<i _ngcontent-c15="" class="fa fa-trash" (click)="DeleteUploaded(element.Id)"></i> 
+		</mat-cell>
+		</ng-container>
+		<mat-header-row *matHeaderRowDef="displayedColumnsUploaded"></mat-header-row>
+		<mat-row *matRowDef="let row; columns: displayedColumnsUploaded;"></mat-row>
+		</mat-table>
+		<div class="text-center mt-2" *ngIf="!UploadCSVFilelength">No Data Found</div>
+		<mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" [showFirstLastButtons]="true">
+		</mat-paginator>
+	</div>
+	</div>
+
+<!-- end region -->
+<!-- region provider list grid  -->
+<div class="white-bx-shadow p-a-15 mt-3">
+		<div class="row">
+		<div class="col-sm-5">
+				<div class="admin-top-hdd">
+						<h4>InActive Users</h4>
+				</div>
+	<mat-form-field>
+	<input matInput (keyup)="applyFilterprovider($event.target.value)" placeholder="Filter">
+	</mat-form-field>
+	</div></div>
+	<div class="example-container mat-elevation-z8 pro-table-outer mt-2">
+		<mat-table #table [dataSource]="ProviderdataSource" matSort>
+		<!-- <ng-container matColumnDef="AdminImage">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> </mat-header-cell>
+		<mat-cell *matCellDef="let element">
+		<figure class="tble-dp">
+			<img src="{{element.AdminImage}}" alt="" />
+		</figure>
+		</mat-cell>
+		</ng-container> -->
+		<ng-container matColumnDef="GroupId">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> GroupId </mat-header-cell>
+				<mat-cell *matCellDef="let element"> {{element.GroupId}} </mat-cell>
+				</ng-container>
+		<ng-container matColumnDef="Name">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
+		<mat-cell *matCellDef="let element"> {{element.Name}} </mat-cell>
+		</ng-container>
+		<ng-container matColumnDef="Email">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> Email </mat-header-cell>
+		<mat-cell *matCellDef="let element"> {{element.Email}} </mat-cell>
+		</ng-container>
+		<ng-container matColumnDef="Action">
+		<mat-header-cell *matHeaderCellDef mat-sort-header> Action </mat-header-cell>
+		<mat-cell *matCellDef="let element">
+		<i _ngcontent-c15="" class="fa fa-check" (click)="ActiveProvider(element.Id)"></i>
+		<!-- <i _ngcontent-c15="" class="fa fa-pencil" (click)="EditProvider(element.Id)"></i>-->
+		<i _ngcontent-c15="" class="fa fa-trash" (click)="DeleteProvider(element.Id)"></i> 
+		</mat-cell>
+		</ng-container>
+		<mat-header-row *matHeaderRowDef="displayedColumnsProvider"></mat-header-row>
+		<mat-row *matRowDef="let row; columns: displayedColumnsProvider;"></mat-row>
+		</mat-table>
+		<div class="text-center mt-2" *ngIf="!Providerspagelength">No Data Found</div>
+		<mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" [showFirstLastButtons]="true">
+		</mat-paginator>
+	</div>
+	</div>
+
+<!-- end region -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<smallDialogComponent #OpenCSV>
+<div class="login-dailog-logo text-center dlg-cls-ui">
+	<h3>UPLOAD FILE</h3>
+</div>
+<div class="pro-del-popup">
+	<div class="upload-form-top">
+		<input type="file" style="display: inline-block;" (change)="incomingfile($event)" placeholder="Upload file" accept=".xlsx">
+		<div class="mt-2"  (click)="Upload()">
+			<button class="btn btn-primary">Upload</button>
+		</div>
+	</div>
+</div>
+</smallDialogComponent>
+<smallDialogComponent #DeletePopUp>
+		<div class="login-dailog-logo text-center dlg-cls-ui">
+			<h4>Delete File</h4>
+		</div>
+		<div class="pro-del-popup">
+			<h6>Are you sure you want to delete this file ?</h6>
+			<div class="upload-form-top">
+				<button class="btn btn-danger" (click)="Yes()">Yes</button>
+				<button class="btn btn-primary" (click)="No()">No</button>
+			</div>
+		</div>
+		</smallDialogComponent>
+		<smallDialogComponent #DeleteProviderPopUp>
+				<div class="login-dailog-logo text-center dlg-cls-ui">
+					<h4>Delete Provider</h4>
+				</div>
+				<div class="pro-del-popup">
+					<h6>Are you sure you want to delete this provider ?</h6>
+					<div class="upload-form-top">
+						<button class="btn btn-danger" (click)="Yesprovider()">Yes</button>
+						<button class="btn btn-primary" (click)="NoProvider()">No</button>
+					</div>
+				</div>

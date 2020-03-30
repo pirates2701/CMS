@@ -1,0 +1,22 @@
+.db-reminder-bx-important{background-color: #ff8a80;color: white;top: 10px !important; border-top:none;position: relative;width: 97%;margin: 0 auto;}
+.db-reminder-bx-important .db-border-bx-hdr{ padding:14px 15px 10px 15px;}
+.db-reminder-bx-important h6{font-weight: 400;font-size: 15px;}
+.mus-db-outer .mus-action-body{ max-width: 220px;}
+.icon-description{ margin-top: 25px; background-color: aliceblue;padding: 15px;box-shadow: 0px 0px 15px 2px #e2e2e2;}
+.icon-description i.fa{font-size: 19px;margin-right: 10px;}
+.icon-description p{ display: inline-block; margin-right: 25px;;}
+.icon-description .mat-checkbox-disabled{ margin-right:10px;}
+.mat-header-cell:last-child{ text-align: left;}
+.modal-title{ display: inline-block;}
+.modal-dialog-centered .modal-header{background-color: #2daae1;color: #fff;border-top-left-radius: 5px;border-top-right-radius: 5px;}
+.modal-dialog-centered .close{ opacity: 1;}
+.modal-dialog-centered .close span{ color:#fff;}
+
+@media (min-width: 768px){
+.modal-dialog {width: 600px;margin: 160px auto;}
+}
+@media all and (max-width:600px){
+.example-container.pro-table-outer{ overflow: auto;}
+.mat-table{ width:600px;}
+.col-xs-6.text-right{ width: 100%; margin-bottom: 15px;}
+}

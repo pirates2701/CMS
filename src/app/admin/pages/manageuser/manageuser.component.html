@@ -1,0 +1,94 @@
+<div class="add-manage-user-page">
+	<div class="admin-top-hdd">
+		<h4>Users</h4>
+	</div>
+</div>
+<smallDialogComponent #OpenCSV>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<h3>UPLOAD FILE</h3>
+	</div>
+	<div class="pro-del-popup">
+		<div class="upload-form-top">
+			<input type="file" style="display: inline-block;" (change)="incomingfile($event)" placeholder="Upload file" accept=".xlsx">
+			<div class="mt-2">
+				<button class="btn btn-primary" (click)="Upload()">Upload</button>
+			</div>
+		</div>
+	</div>
+</smallDialogComponent>
+<smallDialogComponent #DeletePopUp>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<h4>Delete Provider</h4>
+	</div>
+	<div class="pro-del-popup">
+		<h6>Are you sure you want to delete this provider ?</h6>
+		<div class="upload-form-top">
+			<button class="btn btn-danger" (click)="Yes()">Yes</button>
+			<button class="btn btn-primary" (click)="No()">No</button>
+		</div>
+	</div>
+</smallDialogComponent>
+<div class="white-bx-shadow p-a-15 mt-3">
+	<div class="row">
+		<div class="col-sm-5">
+			<mat-form-field>
+				<input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+			</mat-form-field>
+		</div>
+		<div class="col-sm-7 text-right">
+		<button (click)="OpenAddUser()" mat-button class="pro-btn1">
+			<i class="fa fa-plus"></i>Add user</button>
+		</div>
+	</div>
+	<div class="example-container mat-elevation-z8 pro-table-outer pro-table-outer-no-padd mt-2 pro-table-scroller">
+		<mat-table #table [dataSource]="dataSource" matSort>
+			<ng-container matColumnDef="AdminImage">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> </mat-header-cell>
+				<mat-cell *matCellDef="let element">
+					<figure class="tble-dp">
+						<img src="{{element.AdminImage}}" alt="" />
+					</figure>
+				</mat-cell>
+			</ng-container>
+			<ng-container matColumnDef="Name">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
+				<mat-cell *matCellDef="let element"> {{element.Name}} </mat-cell>
+			</ng-container>
+			<ng-container matColumnDef="Email">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> Email </mat-header-cell>
+				<mat-cell *matCellDef="let element"> {{element.Email}} </mat-cell>
+			</ng-container>
+			<ng-container matColumnDef="AnnouncementsEmail">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> Notices Email </mat-header-cell>
+				<mat-cell *matCellDef="let element"> 
+					<mat-slide-toggle [(ngModel)]="element.IsAnnouncementEmail" (change)="enableDisableAnnouncementEmail($event, element.Id)"></mat-slide-toggle>
+				</mat-cell>
+			</ng-container>
+			<ng-container matColumnDef="Mus">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> MUS </mat-header-cell>
+				<mat-cell *matCellDef="let element"> 
+					<mat-slide-toggle [(ngModel)]="element.IsMusLink" (change)="enableDisableMusLink($event, element.Id)"></mat-slide-toggle>
+				</mat-cell>
+			</ng-container>
+			<ng-container matColumnDef="Action">
+				<mat-header-cell *matHeaderCellDef mat-sort-header> Action </mat-header-cell>
+				<mat-cell *matCellDef="let element">
+					<i _ngcontent-c15="" class="fa fa-times" title="Deactivate" (click)="InActiveProvider(element.Id)"></i>
+					<i _ngcontent-c15="" class="fa fa-pencil" title="Edit" (click)="EditProvider(element.Id)"></i>
+					<i _ngcontent-c15="" class="fa fa-key" title="Change Password" (click)="ChangeProviderPassword(element.AspNetUserId,element.Name,element.Id)"></i>
+					<i _ngcontent-c15="" class="fa fa-trash"  title="Delete" (click)="DeleteProvider(element.Id)"></i>
+					<i _ngcontent-c15="" *ngIf="ShowDashboard" title="Dashboard" class="fa fa-chevron-circle-right" (click)="OpenProviderDashBoard(element.Id)"></i>
+					<i _ngcontent-c15="" class="fa fa-calendar" title="Appointment Code" (click)="AddAppointmentCodeInjection(element.Id,element.Name)"></i>
+				</mat-cell>
+			</ng-container>
+			<mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+			<mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+		</mat-table>
+		<div *ngIf="!pagelength" class="text-center mt-2">
+			No Data Found
+		</div>
+		<mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" [showFirstLastButtons]="true">
+		</mat-paginator>
+	</div>
+</div>

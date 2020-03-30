@@ -1,0 +1,110 @@
+$primary-color: #2daae1;
+$white-color: #fff;
+$black-color: #000;
+$secondary-color: #404040;
+$light-pera-color: #9a9a9a;
+$light-bg-color:#f5f5fa;
+$border-color:#ebebeb;
+$footer-bg-color:#ebebed;
+$border-color2:#e1e1e1;
+$green-color: #5ac990;
+$red-bg-color: #f26d7d;
+
+$font-family-primary: 'Roboto', sans-serif;
+
+$font-size-body: 14px;
+$font-size-level1: 18px;
+$font-size-level2: 20px;
+$font-size-level3: 24px;
+$font-size-level4: 26px;
+$font-size-level5: 30px;
+$font-size-level6: 36px;
+
+/*Mixin*/
+@mixin transform($transforms) {
+     -moz-transform: $transforms;
+       -o-transform: $transforms;
+      -ms-transform: $transforms;
+  -webkit-transform: $transforms;
+          transform: $transforms;
+}
+
+@mixin translate ($x, $y) {
+   @include transform(translate($x, $y));
+}
+
+@mixin transition($what: all, $time: 0s, $how: ease-in-out) {
+    -webkit-transition: $what $time $how;
+    -moz-transition:    $what $time $how;
+    -ms-transition:     $what $time $how;
+    -o-transition:      $what $time $how;
+    transition:         $what $time $how;
+}
+
+@mixin box-shadow($top, $left, $blur, $color, $inset: false) {
+  @if $inset {
+    -webkit-box-shadow:inset $top $left $blur $color;
+    -moz-box-shadow:inset $top $left $blur $color;
+    box-shadow:inset $top $left $blur $color;
+  } @else {
+    -webkit-box-shadow: $top $left $blur $color;
+    -moz-box-shadow: $top $left $blur $color;
+    box-shadow: $top $left $blur $color;
+  }
+}
+
+@mixin border-radius($radius) {
+  -moz-border-radius: $radius;
+  -webkit-border-radius: $radius;
+  -ms-border-radius: $radius;
+  border-radius: $radius;
+}
+
+@mixin breakpoint($point) {
+   @if $point == desktop {
+     @media (max-width: 1200px) { @content ; }
+  }
+
+  @else if $point == belowdesktop {
+     @media (max-width: 1199px) { @content ; }
+  }
+    @else if $point == tablet {
+     @media (max-width: 991px) { @content ; }
+  }
+
+  @else if $point == mobile {
+     @media (max-width: 767px)  { @content ; }
+
+  }
+  @else if $point == mobilemini {
+     @media (max-width: 575px)  { @content ; }
+
+  }
+  @else if $point == mobilemicro {
+     @media (max-width: 375px)  { @content ; }
+
+  }
+}
+
+@mixin placeholder {
+  ::-webkit-input-placeholder {@content}
+  :-moz-placeholder           {@content}
+  ::-moz-placeholder          {@content}
+  :-ms-input-placeholder      {@content}  
+}
+
+/*Extend*/
+.m-p-0{margin:0px; padding:0px;}
+.vertical-mid{display:table-cell; vertical-align:middle; float:none;}
+.text-ellip{white-space: nowrap;width: 100%; overflow: hidden;text-overflow: ellipsis; display: inline-block;}
+.width-disp{display: inline-block;width: 100%;}
+.mt-1{margin-top: 10px;}
+.mt-2{margin-top: 20px;}
+.mt-3{margin-top: 30px;}
+.mt-4{margin-top: 40px;}
+.p-a-15{padding: 15px;}
+.white-bx-shadow{@include border-radius(4px); background:$white-color;@include box-shadow(0px, 3px, 8px, lighten($secondary-color, 50%));}
+.light-bg{background:lighten( $primary-color, 50%);}
+.light-bg-color {background:#f5f5fa;}
+
+

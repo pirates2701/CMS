@@ -1,0 +1,63 @@
+<app-header></app-header>
+<div class="frontend-content-area">
+<section class="featured-full-detail-page light-bg-color">
+	<div class="container" *ngIf="featuretherapistinfo">
+		<div class="pro-cont-bx white-bx-shadow">
+			<div class="pro-comn-hdr">
+				<h6>{{featuretherapistinfo.Name}}</h6>
+			</div>
+			<div class="pro-cont-body p-a-15">
+				<div class="row">
+					<div class="col-sm-3 col-md-2">
+						<div class="featured-details-img-bx">
+						<figure><img src="{{featuretherapistinfo.Photo}}" alt="" /></figure>
+					</div>
+				</div>
+				<div class="col-sm-9 col-md-10 fr-view">
+					<p [innerHTML]="featuretherapistinfo.About|safeHtml"></p>
+				</div>
+			</div>
+			<div class="print-btn mt-3"><button class="pro-btn1 mat-button" mat-button="" (click)="printpage()">Print</button>
+			</div>
+		</div>
+	</div>
+</div>
+</section>
+</div>
+<app-footer></app-footer>
+
+<!-- PRINTPAGE -->
+<div style="display:none" id="printinfopage1">
+		<table cellpadding="0" style="margin:0 auto;padding:0;border: none;font-family: arial; width:100%;">
+				<tr>
+				<td>
+		<div class="container" *ngIf="featuretherapistinfo">
+				<div class="pro-cont-bx white-bx-shadow">
+					<div class="pro-comn-hdr">
+						<h6>{{featuretherapistinfo.Name}}</h6>
+					</div>
+					<div class="pro-cont-body p-a-15">
+						<div class="row">
+							<div class="col-sm-3 col-md-2">
+								<div class="featured-details-img-bx">
+								<figure><img src="{{featuretherapistinfo.Photo}}" alt="" /></figure>
+								</div>
+							</div>
+							<div class="col-sm-9 col-md-10">
+							<table>
+								<tr>
+									<td>
+								<p class="fr-view" [innerHTML]="featuretherapistinfo.About|safeHtml">
+									<!-- {{featuretherapistinfo.About}} -->
+								</p>
+									</td>
+								</tr>
+							</table>
+							</div>
+						</div>
+				
+					</div>
+				</div>
+		</div>
+				</td></tr></table>
+</div>

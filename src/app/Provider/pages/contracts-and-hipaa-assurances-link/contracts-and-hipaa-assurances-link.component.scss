@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400&display=swap');
+html,
+body { height:100%}
+body { font-family:'Roboto', sans-serif;font-weight:300;color:#ffffff;}
+
+/* thankyou */
+.tankyou-msg { height:100%;display:flex;vertical-align:middle;align-items:center;
+background: #00b4db;
+background: -moz-linear-gradient(-45deg,  #00b4db 0%, #0083b0 100%);
+background: -webkit-linear-gradient(-45deg,  #00b4db 0%,#0083b0 100%);
+background: linear-gradient(135deg,  #00b4db 0%,#0083b0 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00b4db', endColorstr='#0083b0',GradientType=1 );}
+.tankyou-msg .tm-inner { max-width:500px;margin:0 auto;text-align:center;}
+.tankyou-msg .tm-inner img { margin-bottom:20px;}
+.tankyou-msg .tm-inner h2 { font-size:72px;font-weight:300;}
+.tankyou-msg .tm-inner h3 { font-size:28px;font-weight:300;}
+.tankyou-msg .tm-inner p { font-size:18px;font-weight:300;}

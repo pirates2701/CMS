@@ -1,0 +1,163 @@
+<div class="dbbasicinfo-page addnew-user-page">
+  <div class="row">
+    <div class="col-sm-12">
+        <!-- <form class="mt-2" [formGroup]="AddStripeCouponForm" (ngSubmit)="AddStripeCouponForm.valid && AddStripeCouponFormSubmit(AddStripeCouponForm.value)" novalidate> -->
+            <form class="mt-2" [formGroup]="AddStripeCouponForm" (ngSubmit)="AddStripeCouponFormSubmit(AddStripeCouponForm.value)">
+      <div class="pro-signup-bx white-bx-shadow">
+        <div class="pro-comn-hdr">
+          <h6>Add Stripe Coupon</h6>
+        </div>
+        <div class="pro-cont-body p-a-15">
+          <div class="row">
+            <div class="col-sm-6">
+                <mat-form-field class="example-full-width">
+                    <input matInput placeholder="Add Coupon Code" formControlName="CouponCode" maxlength="100">
+                </mat-form-field>
+            </div>
+            <!-- <div class="col-sm-4">
+                <mat-form-field class="example-full-width">
+                    <input matInput placeholder="Plan Duration(In Months)" formControlName="PlanDuration"  type="number" maxlength="3">
+                  </mat-form-field>
+            </div> -->
+            <div class="col-sm-6">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Amount Off" formControlName="AmountOff" maxlength="3" type="number">
+                </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+                <!-- abt-textarea -->
+              <div class="db-blog-textarea2"> 
+                  <mat-form-field>
+                    <mat-select placeholder="Duration" name="CouponDuration" formControlName="CouponDuration" (selectionChange)="applySelectFilter($event)">
+                      <!-- <mat-option *ngFor="let age of Age" [value]="age.MasterName">
+                                            {{age.MasterName}}
+                                          </mat-option> -->
+                      <mat-option value="once">
+                      Once
+                      </mat-option>
+                      <mat-option value="forever">
+                      Forever
+                      </mat-option>
+                      <mat-option value="repeating">
+                      Repeating
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                <!-- <mat-form-field>
+                  <input matInput placeholder="Duration" formControlName="CouponDuration" maxlength="2000" rows="6">
+                </mat-form-field> -->
+                </div>
+            </div>
+            <div class="col-sm-6" *ngIf="CouponDuration==true">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Duration in Months" formControlName="duration_in_months" maxlength="2" type="number">
+                </mat-form-field>
+            </div>
+          </div>
+          <!-- <div class="row">
+            <div class="col-sm-12">
+              <h6>Options</h6>
+              <div class="mt-2">
+                <button type="button" mat-button class="pro-btn1" (click)="OpenAddPlanDialog()">ADD</button>
+              </div>
+              <div class="add-accord-ftr mt-1">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="add-more-tags-admin">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="admin-accord">
+                <div class="add-accord-body">
+                  <ul class="adm-tag-listing">
+                    <li *ngFor="let list of PlanList" >
+                        <mat-checkbox [value]="list.Id" *ngIf="list.Status=='Checked'" [checked]="true" (change)="OnToggleType($event) ">{{list.Content}}</mat-checkbox>
+                        <mat-checkbox [value]="list.Id" *ngIf="list.Status=='Unchecked'" (change)="OnToggleType($event) ">{{list.Content}}</mat-checkbox>  
+                        <div class="tag-action-right">
+                            <div class="tag-act-bx"><i class="fa fa-pencil" (click)="OpenEditPlanDialog(list.Id,list.Content)"></i></div>
+                            <div class="tag-act-bx"><i class="fa fa-trash" (click)="OpenDeletePlanDialog(list.Id)" ></i></div>
+                          </div>            
+                      </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            
+          </div> -->
+          <div class="mt-3">
+            <button type="submit" class="pro-btn1" mat-button>Add Coupon</button>
+            <!-- <button type="button" mat-button class="pro-btn1" (click)="UpdatePlan(AddMembershipPlanForm.value);" *ngIf="UpdateButton">Update Plan</button> -->
+          </div>
+        </div>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="add-manage-user-page mt-3">
+    
+    <div  class="white-bx-shadow">
+        <div class="pro-comn-hdr">
+            <h6>Stripe Coupons</h6>
+          </div>
+          <div class="pro-cont-body p-a-15">
+    <div class="add-manage-user-hdr">
+      <div class="row">
+        <div class="col-sm-5">
+          <div class="admn-search-bx">
+          <mat-form-field>
+  <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+  </mat-form-field>
+          </div>
+        </div> 
+      
+      </div>
+     </div>
+    </div>
+    <div class="example-container mat-elevation-z8 pro-table-outer">
+        <mat-table #table [dataSource]="dataSource" matSort>	
+          <!-- Name Column -->
+          <ng-container matColumnDef="CouponCode">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Coupon Code </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.CouponCode}} </mat-cell>
+          </ng-container>
+      
+          <!-- Weight Column -->
+          <ng-container matColumnDef="AmountOff">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> AmountOff </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.AmountOff}} </mat-cell>
+          </ng-container>
+      
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="CouponDuration">
+            <mat-header-cell *matHeaderCellDef mat-sort-header > Coupon Duration </mat-header-cell>
+            <mat-cell *matCellDef="let element" > {{element.CouponDuration}} </mat-cell>
+          </ng-container>
+      
+          <ng-container matColumnDef="duration_in_months">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Duration in months </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.duration_in_months}} </mat-cell>
+          </ng-container>
+          <!-- <ng-container matColumnDef="PlanCancelDate">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> PlanCancelDate </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{element.PlanCancelDate| date}} </mat-cell>
+          </ng-container> -->
+          
+          <!-- <ng-container matColumnDef="PhoneNumber">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> PhoneNumber </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{element.PhoneNumber}} </mat-cell>
+            </ng-container> -->
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;" ></mat-row>
+        </mat-table>
+        <div *ngIf="!pagelength" class="text-center mt-2">No Data Found</div>
+        <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" [showFirstLastButtons]="true">
+        </mat-paginator>
+      </div>
+  </div>
+  </div>

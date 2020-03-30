@@ -1,0 +1,92 @@
+
+
+<div class="row ">
+  <div class="col-sm-12 ">
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Fee-For-Service for no: Billing/ Paperwork / Insurance</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+          <li *ngFor="let type of CheckedCashOnly">
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Checked'" (change)="OnToggleTag($event)" [checked]="true">{{type.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{type.MasterName}}</mat-checkbox>          
+          </li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Debit Cards and Credit Cards</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+          <li *ngFor="let type of CheckedCardsOnly">
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Checked'" (change)="OnToggleTag($event)" [checked]="true">{{type.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{type.MasterName}}</mat-checkbox>          
+          </li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      
+      <!-- <div class="pro-comn-hdr ">
+       
+      </div> -->
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+            <h6><mat-checkbox [(ngModel)]="SlidingScale"></mat-checkbox>
+            I offer a sliding scale Fee-For-Service</h6>
+          <!-- <mat-checkbox [(ngModel)]="HideChecked" (change)="GetHidecheckboxValue($event)"></mat-checkbox> -->
+        </ul>
+      </div>
+    </div>
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <!-- <div class="pro-comn-hdr ">
+        
+      </div> -->
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+            <h6><mat-checkbox [(ngModel)]="OutOfNetworkFA"></mat-checkbox>
+            I offer out-of-network financial arrangements</h6>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow mt-3">
+      <div class="pro-comn-hdr">
+        <div class="row">
+          <div class="align-center height-30">
+            <div class="col-sm-4 pr-0">
+              <h6>My average fee (per session) </h6>
+            </div>
+            <div class="col-sm-1 col-xs-5 col-sm-p-custom">
+              <mat-form-field>
+                <input matInput type="number" name="MinAvgFee" [(ngModel)]="MinAvgFee">
+                <span matPrefix>$&nbsp;</span>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-1 col-xs-2 text-center">
+              <p class="mt-25">To</p>
+            </div>
+            <div class="col-sm-1 col-xs-5  col-sm-p-custom">
+              <mat-form-field class="">
+                <input matInput type="number" [(ngModel)]="MaxAvgFee" name="MaxAvgFee">
+                <span matPrefix>$&nbsp;</span>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="save-btn-admin text-right mt-3">
+    <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+    <button mat-button class="pro-btn1" (click)="savefinances()">Save</button>
+</div>

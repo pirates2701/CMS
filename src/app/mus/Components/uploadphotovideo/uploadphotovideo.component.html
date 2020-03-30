@@ -1,0 +1,55 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow">
+      <div class="pro-comn-hdr">
+        <h6>Photo And Video</h6>
+      </div>
+      <div class="userProfileBlock userProfileBlock-img">
+        <div class="row">
+          <div class="col-md-4">
+            <figure>
+              <img src="{{currentMUSImage}}" alt="" class="img-fluid img-responsive" />
+            </figure>
+            <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="false" [resizeToWidth]="128"
+              format="png" (imageCropped)="imageCropped($event)"></image-cropper>
+            <div class="fileUploader">
+              <input type="file" (change)="fileChangeEvent($event)" />
+              <div class="wrapper">
+                <span>Upload Blog Photo</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <form [formGroup]="videoForm">
+              <div class="wrapper">
+                <span>Add one or multiple videos using a link to your video or embed code from YouTube or Vimeo</span>
+              </div>
+              <div class="video">
+                <div>
+                  <mat-form-field>
+                    <textarea matInput [froalaEditor]="options" formControlName="DbVideoFroala"
+                      name="DbVideoFroala">Upload Video</textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="row ovt-spc-top">
+        <div class="col-md-4"></div>
+        <div class="col-md-8">
+          <div class="pro-cont-body p-a-15">
+            <div class="save-btn-admin text-right mt-1">
+              <div class="pull-left">
+                <mat-slide-toggle [(ngModel)]="isDisplay">Display Blocks</mat-slide-toggle>
+              </div>
+              <button class="pro-btn1" mat-button (click)="SaveMUSImageVideo()">Save</button>
+              <button class="pro-btn1" mat-button (click)="CancelMUSImageVideo()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

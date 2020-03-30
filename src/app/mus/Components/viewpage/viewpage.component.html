@@ -1,0 +1,183 @@
+<div>
+  <div class="row" *ngIf="isheaderImage">
+    <div class="col-sm-12 text-center header-img-auto">
+      <!-- <div id="headerimage" class="basic-content-bx white-bx-shadow view-blg-hdr" [innerHTML]="headerImage"></div> -->
+      <div id="headerimage" class={{cssClass}} [innerHTML]="headerImage"></div>
+    </div>
+  </div>
+
+  <div class="row view-page-hdr-content" *ngIf="isheaderContent">
+    <div class="col-sm-12">
+      <!-- <a href="javascript:void(0)"> -->
+      <div class="basic-content-bx white-bx-shadow mt-2">
+        <!-- <div class="basic-content-bdy">
+            <div class="fr-view" [innerHTML]="viewPageModel.HeaderContentText | safeHtml"></div>
+          </div> -->
+
+        <div class="pro-cont-body p-a-15">
+          <div class="fr-view" [innerHTML]="viewPageModel.HeaderContentText |  safeHtml"></div>
+        </div>
+      </div>
+      <!-- </a> -->
+    </div>
+  </div>
+
+
+  <div *ngIf= "iscontent" [innerHTML]="mainDiv.innerHTML | safeHtml" >
+  </div>
+
+  <!-- <div class="row">
+    <ng-container *ngFor="let item of viewPageModel.ContentList">
+      <div class="col-sm-6" *ngIf="iscontent && item.BlockCount %2 ==1 && item.ShowColumn ===2">
+        <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx">
+          <div class="basic-content-hdr">
+            <h6>{{item.Title}}</h6>
+          </div>
+          <div class="basic-content-bdy margin-img-portion-only"
+            [ngStyle]="{'height': item.Height, 'padding-left': item.LeftMargin ,'padding-right': item.RightMargin}">
+
+            <div class="fr-view" [innerHTML]="item.ContentText | safeHtml"></div>
+          </div>
+          <div class="bx-read-more-ftr">
+            <span (click)="readmoreContent(item.ContentId,item.TitleDash)">See Full Page </span>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-sm-6" *ngIf="iscontent && item.BlockCount %2 ==0 && item.ShowColumn ===2">
+        <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx">
+          <div class="basic-content-hdr">
+            <h6>{{item.Title}}</h6>
+          </div>
+          <div class="basic-content-bdy margin-img-portion-only"
+            [ngStyle]="{'height': item.Height, 'padding-left': item.LeftMargin ,'padding-right': item.RightMargin}">
+
+            <div class="fr-view" [innerHTML]="item.ContentText | safeHtml"></div>
+          </div>
+          <div class="bx-read-more-ftr">
+            <span (click)="readmoreContent(item.ContentId,item.TitleDash)">See Full Page </span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12" *ngIf="iscontent && item.BlockCount == -1 && item.ShowColumn ===1">
+          <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx">
+            <div class="basic-content-hdr">
+              <h6>{{item.Title}}</h6>
+            </div>
+            <div class="basic-content-bdy margin-img-portion-only"
+              [ngStyle]="{'height': item.Height, 'padding-left': item.LeftMargin ,'padding-right': item.RightMargin}">
+    
+              <div class="fr-view" [innerHTML]="item.ContentText | safeHtml"></div>
+            </div>
+            <div class="bx-read-more-ftr">
+              <span (click)="readmoreContent(item.ContentId,item.TitleDash)">See Full Page </span>
+            </div>
+          </div>
+        </div>
+    </ng-container>
+  </div> -->
+<!-- 
+  <div class="row" *ngIf="iscontent">
+    <div [ngClass]="item.ShowColumn === 1 ? 'col-sm-12': 'col-sm-6 '" *ngFor="let item of viewPageModel.ContentList; let i = index">
+     <a href="javascript:void(0)"> 
+      <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx">
+        <div class="basic-content-hdr">
+          <h6>{{item.Title}}</h6>
+          
+        </div>
+        <div class="basic-content-bdy margin-img-portion-only"  [ngStyle]="{'height': item.Height, 'padding-left': item.LeftMargin ,'padding-right': item.RightMargin}">
+
+          <div class="fr-view" [innerHTML]="item.ContentText | safeHtml"></div>
+        </div>
+        <div class="bx-read-more-ftr">
+          <span (click)="readmoreContent(item.ContentId,item.TitleDash)">See Full Page </span>
+        </div>
+      </div>    
+      </a>
+    </div>
+   
+  </div> -->
+
+  <div class="row">
+    <div class="col-sm-6 res-width" *ngIf="ispdf">
+      <!-- <a href="javascript:void(0)"> -->
+      <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx pdf-sec-view-bx">
+        <div class="basic-content-hdr">
+          <h6>Documents</h6>
+        </div>
+        <div class="basic-content-bdy">
+          <div class="pro-cont-body pdf-scroll">
+            <ul class="pdf-listing">
+              <li *ngFor="let item of viewPageModel.PdfList">
+                <span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.PdfName}}</span>
+                <div class="right-pdf-icon" *ngIf="item.PdfPath!=null">
+                  <a href="{{item.PdfPath}}" target="_blank"><i class="fa fa-download"></i></a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="bx-read-more-ftr">
+          <span (click)="seeMoreDocument()">See more</span>
+        </div>
+      </div>
+      <!-- </a> -->
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-6" *ngIf="isVideo">
+      <!-- <a href="javascript:void(0)"> -->
+      <div class="basic-content-bx white-bx-shadow mt-2 view-page-content-bx video-sec-view-bx ">
+        <div class="basic-content-hdr">
+          <h6>Videos</h6>
+        </div>
+        <!--div class="basic-content-bdy">-->
+        <div>
+          <div [innerHTML]="video" class="video-only-iframe fr-view"></div>
+        </div>
+        <div class="bx-read-more-ftr">
+          <span (click)="seeMoreVideos()">See more</span>
+        </div>
+      </div>
+      <!-- </a> -->
+    </div>
+  </div>
+  <div class="row" *ngIf="isblog">
+    <div class="col-sm-4" *ngFor="let item of BlogListResult">
+      <!-- <div class="blog-bx db-blog-bx db-blog-bx-without-edit"> -->
+        <div [ngClass]="item.emptyImage==true?'blog-bx db-blog-bx db-blog-bx-without-edit cstom-hgt-block':'blog-bx db-blog-bx db-blog-bx-without-edit'">
+        <div class="blog-bx-hdr">
+          <div class="blog-bx-hdr-name">
+            <div class="blog-name-left">
+              <figure>
+                <img src="{{item.providerImage}}" alt="" />
+              </figure>
+              <p>{{item.Name}}</p>
+            </div>
+            <div class="blog-name-right">
+            </div>
+          </div>
+          <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+        </div>
+        <div class="blog-bx-body blog-bdy-act nw-search-body-count db-blg-article-body">
+          <h6>{{item.Title}}</h6>
+            <!-- <span class="act-blg" *ngIf="item.IsActive">Active</span>
+            <span class="inact-blg" *ngIf="item.IsInActive">Inactive</span> -->
+          <div class="pera-graph height87 fr-view" [innerHTML]="item.Description | safeHtml"></div>
+          <figure>
+            <img src="{{item.ImagePath}}" alt="" />
+          </figure>
+        </div>
+        <div class="blog-bx-ftr">
+          <button class="read-more-link" (click)="FullBlog(item.Id)">See more</button>
+          <!-- <button class="read-more-link" (click)="FullBlog(item.Name)">See more</button> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.pro-cont-body .fr-view span{ line-height: 40px !important;}
+</style>

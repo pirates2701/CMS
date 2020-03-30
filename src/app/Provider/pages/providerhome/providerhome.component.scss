@@ -1,0 +1,18 @@
+@media (max-width: 575px){
+button.goto-btn.mat-button {
+    top: 108px !important;
+}
+}
+.cstom-hgt-block .pera-graph.fr-view{ height: 247px;}
+.cstom-hgt-block .blog-bx-body figure{ display: none;}
+::ng-deep{
+    .scnd-slider{
+    ngx-tile{
+        padding: 0 10px 10px 10px;
+    }
+}
+}
+@media (min-width: 650px) and (max-width: 768px){
+.blog-bx.add-blog-bx{padding:7px;}
+.blog-bx.add-blog-bx .add-blog-plus{ width:125px; height: 125px;}
+}

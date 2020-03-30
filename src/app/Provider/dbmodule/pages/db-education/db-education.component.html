@@ -1,0 +1,522 @@
+<form [formGroup]="educationAndLocation">
+  <div class="row">
+   
+    <div class="col-sm-12">
+
+      <div class="pro-signup-bx white-bx-shadow mt-3">
+        <div class="pro-comn-hdr">
+          <h6>Education</h6>
+        </div>
+        
+        <div class="pro-cont-body add-education-listing">
+          <div class="add-edu-bx">
+            <div class="add-edu-list">
+              <div class="add-edu-icon">
+                <i class="fa fa-graduation-cap"></i>
+              </div>
+              <div class="add-edu-input-bx">
+                <div class="row">
+                  <div class="col-sm-4">
+                    <mat-form-field>
+                      <input matInput placeholder="Degree in.." name="education" formControlName="education">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <mat-select placeholder="Degree Type" name="qualificationCategory1" formControlName="qualificationCategory1">
+                        <mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli.Id">
+                          {{qauli.QualificationCategoryName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <input matInput placeholder="Institution" name="university" formControlName="university">
+                    </mat-form-field>
+                  </div>
+                  <!-- sortOrder1 start -->
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Order" name="SortOrder" formControlName="sortOrder1">
+                        <mat-option [value]="1">one</mat-option>
+                        <mat-option [value]="2">two</mat-option>
+                        <mat-option [value]="3">three</mat-option>
+                        <mat-option [value]="4">four</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div> -->
+                   <!-- sortOrder1 end -->
+
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year" name="startYearEdu" formControlName="startYearEdu" (change)="CheckEndYear(educationAndLocation.controls.startYearEdu.value,educationAndLocation.controls.endYearEdu.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field> 
+                  </div>
+                  <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year" name="endYearEdu" formControlName="endYearEdu"   (change)="CheckEndYear(educationAndLocation.controls.startYearEdu.value,educationAndLocation.controls.endYearEdu.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                    <span *ngIf="errorYear == true">
+                        <span style="color:red">End Date must be greater than start date!</span>
+                    </span>
+                  </div> -->
+                </div>
+              </div>
+            </div>
+            <div class="add-edu-list" *ngIf="qualification2">
+              <div class="add-edu-icon">
+                <i class="fa fa-graduation-cap"></i>
+              </div>
+              <div class="add-edu-input-bx">
+                <div class="row">
+                  <div class="col-sm-4">
+                    <mat-form-field>
+                      <input matInput placeholder="Degree in.." name="education2" formControlName="education2">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <mat-select placeholder="Degree Type" name="qualificationCategory2" formControlName="qualificationCategory2">
+                        <mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli.Id">
+                          {{qauli.QualificationCategoryName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <input matInput placeholder="Institution" name="university2" formControlName="university2">
+                    </mat-form-field>
+                  </div>
+                  <!-- sortOrder1 start -->
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Order" name="SortOrder" formControlName="sortOrder2">
+                        <mat-option [value]="1">one</mat-option>
+                        <mat-option [value]="2">two</mat-option>
+                        <mat-option [value]="3">three</mat-option>
+                        <mat-option [value]="4">four</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div> -->
+                  <!-- sortOrder1 end -->
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year" name="startYearEdu2" formControlName="startYearEdu2" (change)="CheckEndYear2(educationAndLocation.controls.startYearEdu2.value,educationAndLocation.controls.endYearEdu2.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year" name="endYearEdu2" formControlName="endYearEdu2" (change)="CheckEndYear2(educationAndLocation.controls.startYearEdu2.value,educationAndLocation.controls.endYearEdu2.value)">
+                          <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                              {{year.value}}
+                          </mat-option>
+                          </mat-select>
+                    </mat-form-field>
+                    <span *ngIf="errorYear2 == true">
+                        <span style="color:red">End Date must be greater than start date!</span>
+                    </span> 
+                  </div> -->
+                </div>
+                <div class="del-edu-bx" (click)="removeEducation2()">
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+            <div class="add-edu-list " *ngIf="qualification3">
+              <div class="add-edu-icon ">
+                <i class="fa fa-graduation-cap "></i>
+              </div>
+              <div class="add-edu-input-bx ">
+                <div class="row ">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Degree in.." name="education3" formControlName="education3">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <mat-select placeholder="Degree Type" name="qualificationCategory3" formControlName="qualificationCategory3">
+                        <mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli.Id">
+                          {{qauli.QualificationCategoryName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <input matInput placeholder="Institution " name="university3" formControlName="university3">
+                    </mat-form-field>
+                  </div>
+                  <!-- sortOrder1 start -->
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Order" name="SortOrder" formControlName="sortOrder3">
+                        <mat-option [value]="1">one</mat-option>
+                        <mat-option [value]="2">two</mat-option>
+                        <mat-option [value]="3">three</mat-option>
+                        <mat-option [value]="4">four</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div> -->
+                  <!-- sortOrder1 end -->
+
+                  <!-- <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year " name="startYearEdu3" formControlName="startYearEdu3" (change)="CheckEndYear3(educationAndLocation.controls.startYearEdu3.value,educationAndLocation.controls.endYearEdu3.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year " name="endYearEdu3" formControlName="endYearEdu3" (change)="CheckEndYear3(educationAndLocation.controls.startYearEdu3.value,educationAndLocation.controls.endYearEdu3.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                    <span *ngIf="errorYear3 == true">
+                        <span style="color:red">End Date must be greater than start date!</span>
+                    </span>
+                  </div> -->
+                </div>
+                <div class="del-edu-bx" (click)="removeEducation3()">
+                  <i class="fa fa-trash "></i>
+                </div>
+              </div>
+            </div>
+            <div class="add-edu-list " *ngIf="qualification4">
+              <div class="add-edu-icon ">
+                <i class="fa fa-graduation-cap "></i>
+              </div>
+              <div class="add-edu-input-bx ">
+                <div class="row ">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Degree in.." name="education4" formControlName="education4">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <mat-select placeholder="Degree Type" name="qualificationCategory4" formControlName="qualificationCategory4">
+                        <mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli.Id">
+                          {{qauli.QualificationCategoryName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-3">
+                    <mat-form-field>
+                      <input matInput placeholder="Institution " name="university4" formControlName="university4">
+                    </mat-form-field>
+                  </div>
+                  <!-- sortOrder1 start -->
+                  <!-- <div class="col-sm-2">
+                    <mat-form-field>
+                      <mat-select placeholder="Order" name="SortOrder" formControlName="sortOrder4">
+                        <mat-option [value]="1">one</mat-option>
+                        <mat-option [value]="2">two</mat-option>
+                        <mat-option [value]="3">three</mat-option>
+                        <mat-option [value]="4">four</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div> -->
+                  <!-- sortOrder1 end -->
+                </div>
+
+                <div class="del-edu-bx" (click)="removeEducation4()">
+                  <i class="fa fa-trash "></i>
+                </div>
+              </div>
+            </div>
+            <div class="add-edu-list ">
+              <button mat-button class="pro-btn-border " (click)="appendNewEducation()">+ Add Additional Bachelor, Masters or Doctoral Education</button>
+            </div>
+            <div class="row">
+            <div class="col-sm-12">
+                <div class="save-btn-admin text-right mt-3">
+                    <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+                    <button class="pro-btn1" mat-button (click)="updateEducationExp()">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div> 
+
+      <div class="pro-signup-bx white-bx-shadow mt-3">
+        <div class="pro-comn-hdr">
+          <h6>Experience</h6>
+        </div>
+        <div class="pro-cont-body add-education-listing">
+
+
+          <div class="add-edu-bx ">
+
+            <div class="add-edu-list ">
+              <div class="add-edu-icon ">
+                <i class="fa fa-suitcase "></i>
+              </div>
+              <div class="add-edu-input-bx ">
+                <div class="row">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Past or Present Job or Experience Title" name="pastRole" formControlName="pastRole">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-4 ">
+                    <!-- <mat-form-field>
+                      <input matInput placeholder="Employer, Clinic, Group, Business" name="pastMedOrg" formControlName="pastMedOrg">
+                    </mat-form-field> -->
+                    <!-- <mat-form-field>
+                    <mat-select placeholder="Past experience" name="pastMedOrg" formControlName="pastMedOrg">
+                      <mat-option value="Employer">Employer</mat-option>
+                      <mat-option value="Clinic">Clinic</mat-option>
+                      <mat-option value="Group">Group</mat-option>
+                      <mat-option value="Business">Business</mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                  </div>
+                  <!-- <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year " name="startYearExp" formControlName="startYearExp" (change)="CheckExpEndYear(educationAndLocation.controls.startYearExp.value,educationAndLocation.controls.endYearExp.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year " name="endYearExp" formControlName="endYearExp" (change)="CheckExpEndYear(educationAndLocation.controls.startYearExp.value,educationAndLocation.controls.endYearExp.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                      <span *ngIf="errorExpYear == true">
+                          <span style="color:red">End Date must be greater than start date!</span>
+                      </span>
+                    </mat-form-field>
+                  </div> -->
+                  <div class="col-sm-12">
+                    <mat-form-field>
+                      <textarea matInput placeholder="Description " name="description" formControlName="description">
+                        </textarea>
+                    </mat-form-field>
+                  </div>
+                </div>
+                </div>
+                </div>
+
+
+                <div class="add-edu-list ">
+                    <div class="add-edu-icon ">
+                      <i class="fa fa-suitcase"></i>
+                    </div>
+                      <div class="add-edu-input-bx">
+
+                <div class="row" *ngIf="job2">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Past or Present Job or Experience Title" name="pastRole2" formControlName="pastRole2">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-4 ">
+                    <!-- <mat-form-field>
+                      <input matInput placeholder="Employer, Clinic, Group, Business" name="pastMedOrg2" formControlName="pastMedOrg2">
+                    </mat-form-field> -->
+                    <!-- <mat-form-field>
+                      <mat-select placeholder="Past experience" name="pastMedOrg2" formControlName="pastMedOrg2">
+                      <mat-option value="Employer">Employer</mat-option>
+                      <mat-option value="Clinic">Clinic</mat-option>
+                      <mat-option value="Group">Group</mat-option>
+                      <mat-option value="Business">Business</mat-option>
+                      </mat-select>
+                    </mat-form-field> -->
+                  </div>
+                  <!-- <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year " name="startYearExp2" formControlName="startYearExp2" (change)="CheckExpEndYear2(educationAndLocation.controls.startYearExp2.value,educationAndLocation.controls.endYearExp2.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year " name="endYearExp2" formControlName="endYearExp2" (change)="CheckExpEndYear2(educationAndLocation.controls.startYearExp2.value,educationAndLocation.controls.endYearExp2.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                      <span *ngIf="errorExpYear2 == true">
+                          <span style="color:red">End Date must be greater than start date!</span>
+                      </span>
+                    </mat-form-field>
+                  </div> -->
+                  <div class="col-sm-12">
+                    <mat-form-field>
+                      <textarea matInput placeholder="Description " name="description2" formControlName="description2">
+                        </textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="del-edu-bx" (click)="removeExperience2()">
+                    <i class="fa fa-trash"></i>
+                  </div>
+                </div>
+                </div>
+                </div>
+
+
+
+
+                <div class="add-edu-list ">
+                    <div class="add-edu-icon ">
+                      <i class="fa fa-suitcase"></i>
+                    </div>
+                      <div class="add-edu-input-bx">
+
+                <div class="row" *ngIf="job3">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Past or Present Job or Experience Title" name="pastRole3" formControlName="pastRole3">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-4 ">
+                    <!-- <mat-form-field>
+                      <input matInput placeholder="Employer, Clinic, Group, Business" name="pastMedOrg3" formControlName="pastMedOrg3">
+                    </mat-form-field> -->
+                    <!-- <mat-form-field>
+                      <mat-select placeholder="Past experience" name="pastMedOrg3" formControlName="pastMedOrg3">
+                          <mat-option value="Employer">Employer</mat-option>
+                          <mat-option value="Clinic">Clinic</mat-option>
+                          <mat-option value="Group">Group</mat-option>
+                          <mat-option value="Business">Business</mat-option>
+                      </mat-select>
+                    </mat-form-field> -->
+                  </div>
+                  <!-- <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year " name="startYearExp3" formControlName="startYearExp3" (change)="CheckExpEndYear3(educationAndLocation.controls.startYearExp3.value,educationAndLocation.controls.endYearExp3.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year " name="endYearExp3" formControlName="endYearExp3" (change)="CheckExpEndYear3(educationAndLocation.controls.startYearExp3.value,educationAndLocation.controls.endYearExp3.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                      <span *ngIf="errorExpYear3 == true">
+                          <span style="color:red">End Date must be greater than start date!</span>
+                        </span>
+                    </mat-form-field>
+                  </div> -->
+                  <div class="col-sm-12">
+                    <mat-form-field>
+                      <textarea matInput placeholder="Description " name="description3" formControlName="description3">
+                        </textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="del-edu-bx" (click)="removeExperience3()">
+                    <i class="fa fa-trash"></i>
+                  </div>
+                </div>
+                </div>
+                </div>
+
+                <div class="add-edu-list ">
+                    <div class="add-edu-icon ">
+                      <i class="fa fa-suitcase"></i>
+                    </div>
+                      <div class="add-edu-input-bx">
+                <div class="row" *ngIf="job4">
+                  <div class="col-sm-4 ">
+                    <mat-form-field>
+                      <input matInput placeholder="Past or Present Job or Experience Title" name="pastRole4" formControlName="pastRole4">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-4 ">
+                    <!-- <mat-form-field>
+                      <input matInput placeholder="Employer, Clinic, Group, Business" name="pastMedOrg4" formControlName="pastMedOrg4">
+                    </mat-form-field> -->
+                    <!-- <mat-form-field>
+                      <mat-select placeholder="Past experience" name="pastMedOrg4" formControlName="pastMedOrg4">
+                          <mat-option value="Employer">Employer</mat-option>
+                          <mat-option value="Clinic">Clinic</mat-option>
+                          <mat-option value="Group">Group</mat-option>
+                          <mat-option value="Business">Business</mat-option>
+                      </mat-select>
+                    </mat-form-field> -->
+                  </div>
+                  <!-- <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="Start Year " name="startYearExp4" formControlName="startYearExp4" (change)="CheckExpEndYear4(educationAndLocation.controls.startYearExp4.value,educationAndLocation.controls.endYearExp4.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2 ">
+                    <mat-form-field>
+                      <mat-select placeholder="End Year " name="endYearExp4" formControlName="endYearExp4" (change)="CheckExpEndYear4(educationAndLocation.controls.startYearExp4.value,educationAndLocation.controls.endYearExp4.value)">
+                      <mat-option *ngFor="let year of yearlist" [value]="year.value">
+                          {{year.value}}
+                      </mat-option>
+                      </mat-select>
+                      <span *ngIf="errorExpYear4 == true">
+                          <span style="color:red">End Date must be greater than start date!</span>
+                        </span>
+                    </mat-form-field>
+                  </div> -->
+                  <div class="col-sm-12">
+                    <mat-form-field>
+                      <textarea matInput placeholder="Description " name="description4" formControlName="description4">
+                        </textarea>
+                    </mat-form-field>
+                  </div>
+                  <div class="del-edu-bx" (click)="removeExperience4()">
+                    <i class="fa fa-trash"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="add-edu-list ">
+              <button mat-button class="pro-btn-border" (click)="appendNewExperience()">+ Add Additional Job or Work Experience</button>
+            </div>
+            <div class="save-btn-admin text-right mt-3">
+                <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+                <button class="pro-btn1" mat-button (click)="updateEducationExp()">Save</button>
+            </div>
+
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</form>

@@ -1,0 +1,105 @@
+<div class="tc-header {{headerClass}}">
+	<div class="container">
+		<div class="row">
+			<div class="col-xs-7 col-sm-3 col-md-2 col-lg-3 hdr-logo-outer">
+				<div class="hdr-logo">
+					<a>
+						<img src="assets/img/logo.png" alt="" />
+					</a>
+				</div>
+				<div class="hdr-logo-white">
+					<a [routerLink]="['/providerhome']">
+						<img src="assets/img/logo-white.png" alt="" />
+					</a>
+				</div>
+			</div>
+			<div class="col-xs-5 col-sm-9 col-md-10 col-lg-9">
+				<div class="tc-navigation">
+					<div class="tc-hdr-btn">
+						<button (click)="loginProvider()">Member/Provider LogIn</button>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<dialog-content-example #TemplateLogin>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>	
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Login</h2>
+			</div>
+			<div *ngIf="showLoginErrorMessage" style="color:red">Username or password is incorrect</div>
+			<form #f="ngForm" novalidate name="form" (ngSubmit)="f.form.valid && login(mod)">
+				<div class="lgn-input-bx">
+					<mat-form-field class="example-full-width">
+						<input matInput placeholder="User Name" name="username" [(ngModel)]="mod.username" #username="ngModel" required>
+					</mat-form-field>
+					<div *ngIf="f.submitted && !username.valid" class="error help-block">Username is required</div>
+				</div>
+				<div class="lgn-input-bx">
+					<mat-form-field class="example-full-width">
+						<input matInput caps-lock placeholder="Password" type="password" name="password" #password="ngModel" [(ngModel)]="mod.password" required [type]="hide ? 'password' : 'text'" (keypress)="capslockon($event)">
+						<mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+					</mat-form-field>
+					<div *ngIf="f.submitted && !password.valid" class="error help-block">Password is required</div>
+					<div *ngIf="visibility" class="error help-block">Caps Lock On!</div>
+				</div>
+				<div class="lgn-rember-forgot">
+					<!-- <div class="lgn-remember-me">
+						<mat-checkbox>Remember me</mat-checkbox>
+					</div> -->
+					<div class="lgn-forgot">
+						<a (click)="openForgetPassword()">Forgot Password?</a>
+					</div>
+				</div>
+				<button mat-button class="pro-btn1">Login</button>
+			</form>
+			<!-- <small class="account-or text-center">Don't have an account?</small>
+			<button mat-button (click)="signup()" class="pro-btn1 btn-blank-bg">Sign Up</button> -->
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>
+<dialog-content-example #TemplateForgetPass>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Forgot Password</h2>
+			</div>
+			<div *ngIf="showEmailErrorMessage" style="color:red">Email is not registered</div>
+			<form name="form">
+				<div class="lgn-input-bx">
+					<mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email" type="email" name="Email" [(ngModel)]="mod.Email" [pattern]="emailPattern"
+						 #offEmail="ngModel" required>
+					</mat-form-field>
+					<div *ngIf="offEmail.errors" class="error help-block">
+						<div *ngIf="offEmail.errors.required && offEmail.touched"> 
+								 Email required.
+							</div>			   
+						<div *ngIf="offEmail.errors.pattern">
+							Email is not valid
+						</div>
+					</div>
+					<!-- <div *ngIf="blankemail" class="error help-block" > 
+								Official Email required.
+							</div>			    -->
+				</div>
+				<p>Enter your recovery email</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail(mod)">Send</button>
+			</form>
+			<!-- <small class="account-or text-center">Don't have an account?</small>
+			<button mat-button click="signup()" class="pro-btn1 btn-blank-bg">Sign Up</button> -->
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>
+<ng4-loading-spinner> </ng4-loading-spinner>

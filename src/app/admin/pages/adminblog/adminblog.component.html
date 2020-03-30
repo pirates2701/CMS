@@ -1,0 +1,165 @@
+<div class="">
+    <div class="db-add-blog-sec" *ngIf="AddBlogShow">
+        <div class="db-add-blog-sec-in white-bx-shadow">
+          <div class="pro-comn-hdr">
+            <h6>Add Blog</h6>
+          </div>
+    <form [formGroup]="BlogDataForm" (ngSubmit)="BlogDataForm.valid && AddBlogData(BlogDataForm.value)" novalidate>
+          <div class="pro-cont-body p-a-15">
+              <figure>
+                  <img src="{{currentImage}}" alt="" />
+                </figure>
+            <div class="row mt-2">
+              <div class="col-sm-12">
+                <div class="drag-pic-bx">
+                  <div class="row">
+                      <img [src]="croppedImage" />
+                    <div class="col-sm-9 col-md-7 col-lg-6">
+                        <!-- <img-cropper [image]="data1" [settings]="cropperSettings1" (onCrop)="cropped($event)">
+                        </img-cropper> -->
+                        <div class="upload-btn-cust">
+                          <span>Choose Image File</span>
+                          <input type="file" (change)="fileChangeEvent($event)" />
+                        </div>
+
+                        </div>
+                        <div class="col-sm-3 col-md-5 col-lg-6 upload-pic-done">
+                        <!-- <span class="result" *ngIf="data1.image">
+                          <img [src]="data1.image" [width]="cropperSettings1.croppedWidth" [height]="cropperSettings1.croppedHeight">
+                        </span> -->
+                        
+                        <div>
+                          <image-cropper [imageChangedEvent]="imageChangedEvent"
+                              [resizeToWidth]="390"
+                              [aspectRatio]="5 / 3"
+                              format="jpeg"
+                              (imageCropped)="imageCropped($event)"
+                              (imageLoaded)="imageLoaded()"
+                              (loadImageFailed)="imageLoadFailed()"
+                              style="max-height: 33vh"
+                              [style.display]="cropperReady ? null : 'none'"
+                          ></image-cropper>
+                        </div>
+                       
+                        </div>
+                      </div>
+                  <!-- </div> -->
+                </div>
+              </div>
+            </div>
+            <div class="row mt-2">
+              <div class="col-sm-12">
+                <mat-form-field>
+                  <input matInput placeholder="Enter title of Blog (one line only)"  name="Title" formControlName="Title">
+                </mat-form-field>
+              </div>
+            </div>
+              <div class="row">
+              <div class="col-sm-12 db-blog-textarea">
+                <!-- <mat-form-field>
+                  <textarea matInput placeholder="Enter Blog text" name="BlogText" formControlName="BlogText" ></textarea>
+                </mat-form-field> -->
+                <mat-form-field>
+                <textarea matInput [froalaEditor]="options" name="BlogText" formControlName="BlogText" formControlName="BlogText" class="Froalaimage"></textarea>
+              </mat-form-field>
+              </div>
+            </div>
+            <div class="add-blg-sec-ftr two-btn-group mt-2">
+              <button mat-button class="pro-btn1" (click)="cancel()" type="button">Cancel</button>
+              <button mat-button class="pro-btn1">Post</button>
+            </div>
+          </div>
+       </form> 
+        </div>
+      </div>
+  <section class="light-bg-color blog-all-listing-page" id='bloglistpage'>
+    <div class="container-fluid">
+      <div class="row mt-2">
+        <div class="col-sm-12 col-md-8 col-md-offset-2">
+          <div class="border-hdd-center primary-hdd">
+            <h2>Active Blogs</h2>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-4" *ngFor="let item of BlogListResult| paginate: { itemsPerPage: 9, currentPage: p}">
+          <div [ngClass]="item.emptyImage==true?'blog-bx blog-bx-admin cstom-hgt-block':'blog-bx blog-bx-admin'">
+            <div class="blog-bx-hdr">
+              <div class="blog-bx-hdr-name">
+                <div class="blog-name-left">
+                  <figure>
+                      <a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+                  </figure>
+                  <p>{{item.Name}}</p>
+                </div>
+                <div class="blog-name-right">
+                  <!-- <p>{{item.degreename}}</p> -->
+                </div>
+              </div>
+              <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+            </div>
+            <div class="blog-bx-body">
+              <h6>{{item.Title}}</h6>
+              <div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+              <figure>
+                <img src="{{item.ImagePath}}" alt="" />
+              </figure>
+            </div>
+            <div class="blog-bx-ftr">
+              
+              <button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
+              <a href="javascript:void(0);" (click)="Share(item.Id)"><i class="fa fa-share-alt"></i> Share</a>
+            </div>
+            <div class="blog-bx-active-in-btn">
+              <ul>
+				        <li (click)="EditBlog(item.Id)"><i class="fa fa-edit"></i></li>
+                <li class="do-inactive" (click)="DeactivateBlog(item.Id)"><i class="fa fa-close" ></i> Deactivate</li>
+                <li class="" (click)="DeleteBlog(item.Id)"><i class="fa fa-trash" ></i> Delete</li>
+              </ul>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        
+        <div class="col-sx-12 col-sm-12 pro-pagi-outer text-center mt-3">
+            <div *ngIf="pagelength">
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+        </div>
+        <div *ngIf="!pagelength">
+            <p>No results Found</p>
+            </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<!--<dialog-content-example #TemplateShare>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Share Blog</h2>
+			</div>
+			<div  style="color:red">Email is not registered</div>
+		
+				<div class="lgn-input-bx">
+				
+          <mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email"  [(ngModel)]="ShareBlogEmail"  required>
+					</mat-form-field>
+			
+				</div>
+				<p>Enter an email to share the blog</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail()">Send</button>
+	
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>-->
+
+<app-shareblogform #TemplateShare>
+		</app-shareblogform>

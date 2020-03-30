@@ -1,0 +1,83 @@
+<app-header></app-header>
+<div class="frontend-content-area">
+<section class="inner-page light-bg-color blog-all-listing-page" id='bloglist'>
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-md-8 col-md-offset-2">
+        <div class="border-hdd-center primary-hdd">
+          <h2>Active Blogs</h2>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4" *ngFor="let item of BlogListResult| paginate: { itemsPerPage: 9, currentPage: p}">
+        <div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
+          <div class="blog-bx-hdr">
+            <div class="blog-bx-hdr-name">
+              <div class="blog-name-left">
+                <figure>
+                    <a href="{{item.ProviderUrl}}"> <img src="{{item.providerImage}}" alt="" /></a>
+                </figure>
+                <p>{{item.Name}}</p>
+              </div>
+              <div class="blog-name-right">
+                <!-- <p>{{item.degreename}}</p> -->
+              </div>
+            </div>
+            <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+          </div>
+          <div class="blog-bx-body nw-search-body-count db-blg-article-body">
+            <h6>{{item.Title}}</h6>
+            <div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+            <figure>
+              <img src="{{item.ImagePath}}" alt="" />
+            </figure>
+          </div>
+          <div class="blog-bx-ftr">
+            <button (click)="Share(item.Id)">
+            <i class="fa fa-share-alt"></i>Share</button>
+            <button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read more..</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      
+      <div class="col-sx-12 col-sm-12 pro-pagi-outer text-center mt-3">
+      <pagination-controls (pageChange)="p = $event"></pagination-controls>
+      
+    </div>
+  </div>
+</div>
+</section>
+</div>
+<app-footer></app-footer>
+<!--<dialog-content-example #TemplateShare>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Share Blog</h2>
+			</div>
+			<div  style="color:red">Email is not registered</div>
+		
+				<div class="lgn-input-bx">
+		
+          <mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email"  [(ngModel)]="ShareBlogEmail"  required>
+					</mat-form-field>
+				
+				</div>
+				<p>Enter an email to share the blog</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail()">Send</button>
+		
+    
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>-->
+
+<app-shareblogform #TemplateShare>
+		</app-shareblogform>

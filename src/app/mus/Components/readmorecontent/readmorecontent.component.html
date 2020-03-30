@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-sm-12 text-left mb-1">
+    <button class="pro-btn1" (click)="onBackClick()" mat-button>
+      <i class="fa fa-arrow-left"></i>
+      Back
+    </button>
+  </div>
+  <div class="col-sm-12">
+    <!-- <a href="javascript:void(0)"> -->
+    <div class="basic-content-bx white-bx-shadow">
+      <div class="basic-content-hdr">
+        <h6>{{title}}</h6>
+      </div>
+      <!-- <div class="readmorebasic-content-bdy"> -->
+      <div class="readmorebasic-content-bdy margin-img-portion-only" [ngStyle]="{'padding-left': LMargin ,'padding-right': RMargin}">
+        <div class="fr-view" [innerHTML]="contentText | safeHtml"></div>
+      </div>
+    </div>
+    <!-- </a> -->
+  </div>
+</div>

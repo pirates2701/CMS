@@ -1,0 +1,31 @@
+.own-web-cam {
+    figure {
+    overflow: hidden;
+    margin-top: 10px;
+    img{height: 100%;}
+}
+}
+
+.upload-img-dt {margin-bottom: 10px;
+    p {margin: 4px 0;
+    padding: 5px;
+    background: #f5f5fa;
+    border-radius: 4px;
+    font-size: 13px;
+}
+}
+
+
+.userProfileBlock{width:100%;float:left;padding:20px}
+.userProfileBlock figure{max-width:148px;margin:auto auto 20px;text-align:center;padding:10px;background:#f8fdff;border:1px solid #c3dbe6}
+.userProfileBlock video{width:100%;box-shadow:0 2px 4px #efefef;border:2px solid #ddd;float:left;text-align:center;margin-bottom:20px}
+.fileUploader{position:relative;max-width:200px;display:block;clear:both;height:50px;margin:auto}
+.fileUploader input{position:absolute;width:100%;height:50px;opacity:0;z-index:3}
+.fileUploader .wrapper{position:absolute;width:100%;float:left;height:50px;background:#2daae1;color:#fff}
+.fileUploader .wrapper span{position:absolute;text-align:center;top:50%;left:50%;transform:translate(-50%, -50%)}
+
+.userProfileBlock-img{
+    figure{width: 148px;height: 148px;
+    img{min-width: 100%;min-height: 100%;}
+    }
+}

@@ -1,0 +1,143 @@
+<div class="add-static-page">
+	<div class="add-static-page-sec" *ngIf="AddCarouselShow">
+			<div class="db-add-blog-sec-in white-bx-shadow">
+				<div class="pro-comn-hdr">
+					<h6>Add Carousel</h6>
+				</div>
+ <form [formGroup]="ProviderCarouselForm" (ngSubmit)="ProviderCarouselForm.valid && AddProviderCarouselData(ProviderCarouselForm.value)" novalidate>
+				<div class="pro-cont-body p-a-15">
+						<figure>
+							<img src="{{currentAdminImage}}" alt="" />
+						</figure>
+					<div class="row">
+						<div class="col-sm-12">
+							<div class="drag-pic-bx mt-1 mb-1">
+								<div class="row">
+										<img [src]="croppedImage" alt="" />
+								<div class="col-sm-9 col-md-7 col-lg-6">
+									<!-- <img-cropper [image]="data1" [settings]="cropperSettings1" (onCrop)="cropped($event)">
+									</img-cropper> -->
+									<div class="upload-btn-cust">
+											<span>Choose Image File</span>
+											<input type="file" (change)="fileChangeEvent($event)" />
+					 				</div>
+									
+								  </div>
+								  <div class="col-sm-3 col-md-5 col-lg-6 upload-pic-done">
+									<!-- <span class="result" *ngIf="data1.image">
+									  <img [src]="data1.image" [width]="cropperSettings1.croppedWidth" [height]="cropperSettings1.croppedHeight">
+									</span> -->
+									<div>
+									  <image-cropper [imageChangedEvent]="imageChangedEvent"
+										  [resizeToWidth]="128"
+										  format="jpeg"
+										  (imageCropped)="imageCropped($event)"
+										  (imageLoaded)="imageLoaded()"
+										  (loadImageFailed)="imageLoadFailed()"
+										  style="max-height: 33vh"
+										  [style.display]="cropperReady ? null : 'none'"
+									  ></image-cropper>
+									</div>
+									
+								  </div>
+								   </div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-12">
+							<mat-form-field>
+								<input matInput placeholder="Enter Title"  name="Title" formControlName="Title" formControlName="Title">
+							</mat-form-field>
+						</div>
+					</div>
+						<div class="row">
+						<div class="col-sm-12 db-blog-textarea db-second-height-text">
+							<!-- <mat-form-field>
+								<textarea matInput placeholder="Enter Carousel text" name="Content" formControlName="Content" formControlName="Content"></textarea>
+							</mat-form-field> -->
+							<!-- <textarea [froalaEditor] [(ngModel)]="Content"></textarea> -->
+							<mat-form-field>
+							<textarea matInput [froalaEditor]="options" name="Content" formControlName="Content" formControlName="Content"></textarea>
+						</mat-form-field>
+						</div>
+					</div>
+					<div class="add-blg-sec-ftr two-btn-group mt-2">
+						<button mat-button class="pro-btn1" (click)="Clear()" type="button">Cancel</button>
+						<button mat-button class="pro-btn1" *ngIf="addcarosuel">Post</button>
+						<button mat-button class="pro-btn1" *ngIf="updatecarosuel" >Update</button>
+					</div>
+				</div>
+		 </form> 
+			</div>
+	
+	</div>
+	<div  class="white-bx-shadow mt-3">
+		<div class="pro-comn-hdr"><h6>See your carousel</h6></div>
+		<div class="pro-cont-body p-a-15">
+			<div class="row" *ngIf="ProviderLength">
+				<div class="col-sm-3" (click)="ToggleAdd()">
+					<div class="db-add-blog-bx blog-bx add-blog-bx db-blog-bx">
+						<div class="add-blog-bx-in text-center">
+							<div class="add-blog-txt">
+								<h4 >Add new carousel item</h4>
+								<div class="add-blog-plus"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-9">
+					<div class="pro-first-slider pro-admin-carousel pro-admin-carousel2">
+					
+					<ngx-carousel [inputs]="carouselTileOne">
+					
+						<ngx-tile NgxCarouselItem *ngFor="let tile of CarouselList">
+						<div class="wBg">
+							<div class="home-slider-img tile">
+							</div>
+							
+		<div class=" search-result-bx-outer">
+								<div class="search-result-bx">
+									<figure>
+										<img src="{{tile.PhotoPath}}" alt="" />
+									</figure>
+									<div class="search-result-bx-body nw-search-body-count" >
+										<!-- <h6>{{tile.Title}}</h6> -->
+										<h6 [innerHTML]="tile.Title"></h6>
+										<!-- <p>{{tile.Details| slice:0:150}}</p> -->
+										<div class="pera-graph fr-view" [innerHTML]="tile.Details | safeHtml"></div>
+									</div>
+									<div class="blog-bx-active-in-btn">
+										<ul>
+											<li (click)="EditCarsouel(tile.Id)"><i class="fa fa-pencil" ></i> Edit</li>
+											<li (click)="DeleteCarsouel(tile.Id)"> <i class="fa fa-trash" ></i> Delete</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						</ngx-tile>
+						<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
+						<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
+						</ngx-carousel>
+					</div>
+					
+				</div>
+			</div>
+			<div class="text-center mt-2" *ngIf="!ProviderLength">No carousel found</div>
+			</div>
+	
+</div>
+</div> 
+<smallDialogComponent #DeletePopUp>
+		<div class="login-dailog-logo text-center dlg-cls-ui">
+			<h4>Delete Carousel</h4>
+		</div>
+		<div class="pro-del-popup">
+			<h6>Are you sure you want to delete this Carousel?</h6>
+			<div class="upload-form-top">
+				<button class="btn btn-danger" (click)="Yes()">Yes</button>
+				<button class="btn btn-primary" (click)="No()">No</button>
+			</div>
+		</div>
+	</smallDialogComponent>

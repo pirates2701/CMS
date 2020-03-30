@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="col-sm-12 text-left mb-1">
+    <button class="pro-btn1" (click)="onBackClick()" mat-button>
+      <i class="fa fa-arrow-left"></i>
+      Back
+    </button>
+  </div>
+  <div class="col-sm-12">
+    <a href="javascript:void(0)">
+      <div class="basic-content-bx white-bx-shadow">
+        <div class="basic-content-hdr">
+          <h6>{{title}}</h6>
+        </div>
+        <div class="readmorebasic-content-bdy">
+          <div class="fr-view" [innerHTML]="contentText"></div>
+          <!-- <div class="mb15">You make click on this link to confirm this is you policy.</div> -->
+          <div *ngIf="IsAddLink">
+            <div class="mb15">You make click on this Button to confirm this is you policy.</div>
+            <div class="mb15"> <button class="pro-btn1" mat-button (click)="Confirm()"><a href="{{callbackUrl}}" target="blank">Confirm</a></button></div>
+            <div class="mb15">If, at any time, you no longer wish to receive Announcements that pertain to Legal,
+              Ethical and Payer Announcements, send an email to<a href="mailto:Admin@AmericanMentalHealth.com" style="color:#2daae1;">
+                Admin@AmericanMentalHealth.com</a> in which you type the word “Decline”, and your first and last names.</div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

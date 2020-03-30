@@ -1,0 +1,68 @@
+<aside class="db-sidebar">
+	<nav class="navbar">
+		<div id="navbar">
+			<ul class="nav navbar-nav">
+				<li>
+					<a [routerLink]="['/admin/admindashboard']"><i class=""><img src="assets/img/sidebar-db-icon.png" alt="" /></i>
+						Dashboard</a>
+				</li>
+				<!-- <li *ngIf="ManageUser">
+					<a [routerLink]="['/admin/manageuser']" ><i class="fa fa-user"></i> Manage User</a>
+				</li> -->
+				<li class="dropdown" *ngIf="ManageUser">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i><img
+							 src="assets/img/sidebar-icon-5.png" alt="" /></i> ManageUser
+						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li><a [routerLink]="['/admin/manageuser']" (click)='remainopen($event)'>Active Users</a></li>
+						<li><a [routerLink]="['/admin/BulkUploadUser']" (click)='remainopen($event)'>Bulk Upload</a></li>
+						<li><a [routerLink]="['/admin/Inactiveusers']" (click)='remainopen($event)'>InActive Users</a></li>
+					</ul>
+				</li>
+				<li *ngIf="ManageTags">
+					<a [routerLink]="['/admin/managetags']"><i><img src="assets/img/sidebar-tags-icon.png" alt="" /></i> Manage Tags</a>
+				</li>
+				<!-- <li *ngIf="ManageTags">
+					<a [routerLink]="['/admin/Listserv']" ><i><img src="assets/img/sidebar-tags-icon.png" alt="" /></i> Listserv</a>
+				</li> -->
+
+				<li *ngIf="MembershipPlan">
+					<a [routerLink]="['/admin/adminmembershipplan']"><i class=""><img src="assets/img/sidebar-icon-3.png" alt="" /></i>
+						Membership Plans</a>
+				</li>
+				<li *ngIf="Payments">
+					<a [routerLink]="['/admin/paymenttransactions']"><i class="fa fa-credit-card"></i> Payment & Transactions</a>
+				</li>
+
+
+				<li class="dropdown" *ngIf="Blogs">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i><img
+							 src="assets/img/sidebar-icon-5.png" alt="" /></i> Blogs
+						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li><a [routerLink]="['/admin/adminblog']" (click)='remainopen($event)'>Active Blogs</a></li>
+						<li><a [routerLink]="['/admin/InActiveBlogs']" (click)='remainopen($event)'> InActive Blogs</a></li>
+
+					</ul>
+				</li>
+				<li class="dropdown" *ngIf="StaticPages">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i><img
+							 src="assets/img/sidebar-static-icon.png" alt="" /></i> Static Pages
+						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li><a [routerLink]="['/admin/upload-document']" (click)='remainopen($event)'>Static Page Editor</a></li>
+						<li><a [routerLink]="['/admin/providercarousel']" (click)='remainopen($event)'>Provider Carousel</a></li>
+						<li><a [routerLink]="['/admin/adminfeaturedtherapist']" (click)='remainopen($event)'>Featured Therapist</a></li>
+						<li><a [routerLink]="['/admin/adminannoucements']" (click)='remainopen($event)'>Notices</a></li>
+					</ul>
+				</li>
+				<li *ngIf="Payments">
+					<a [routerLink]="['/admin/AdminGroupsandLink']"><i class="fa fa-group"></i> Groups and Link</a>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</aside>

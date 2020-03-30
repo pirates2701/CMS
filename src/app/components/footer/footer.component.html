@@ -1,0 +1,80 @@
+<footer>
+	<div class="footer-one wow fadeIn">
+		<!-- 	<app-contactform></app-contactform> -->
+		<div class="container text-center">
+			<div class="row">
+				<div class="col-sm-12">
+					<!-- <h6>gOOD STUF About US</h6> -->
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-sm-12">
+					<ul class="ftr-links">
+						<li>
+							<!-- <a (click)='OpenStaticPage(4)'>Terms of Use</a> -->
+							<a (click)="OpenStaticPage('Terms-of-Use')">Terms of Use</a>
+						</li>
+						<li>
+							<!-- <a (click)='OpenStaticPage(5)'>Website Policy</a> -->
+							<a (click)="OpenStaticPage('Website-Policy')">Website Policy</a>
+						</li>
+						<li>
+							<!-- <a (click)='OpenStaticPage(6)'>Good Stuff About Us</a> -->
+							<a (click)="OpenStaticPage('Good-Stuff-About-Us')">Good Stuff About Us</a>
+						</li>
+						<li>
+							<!-- <a (click)='OpenStaticPage(7)'>HIPAA</a> -->
+							<a (click)="OpenStaticPage('HIPAA')">HIPAA</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="row ftr-loc-icon">
+				<div class="col-sm-12">
+					<i class="fa fa-map-marker"></i>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-sm-12">
+					<p class="ftr-addres mt-2">818 NW 17th Avenue #11 Portland, OR 97209-2327</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="copyright text-center wow fadeInUp">
+		<div class="container">
+			<p>Copyright 2018, Private Practice Cloud, LLC.</p>
+		</div>
+	</div>
+</footer>
+<dialog-content-example #TemplateTermsOfUse>
+	<h2 mat-dialog-title>Terms Of Use</h2>
+	<!-- <mat-dialog-content>Are you sure?</mat-dialog-content> -->
+	<mat-dialog-actions>
+		<!-- <button mat-button (click)="closeTermsOfUse()" >Close</button> -->
+		<!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+		<!-- <button mat-button [mat-dialog-close]="true">Yes</button> -->
+	</mat-dialog-actions>
+</dialog-content-example>
+<dialog-content-example #TemplateWebsitePolicy>
+	<h2 mat-dialog-title>Website Policy</h2>
+	<!-- <mat-dialog-content>Are you sure?</mat-dialog-content> -->
+	<mat-dialog-actions>
+		<!-- <button mat-button (click)="closeWebsitePolicy()">Close</button> -->
+		<!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+		<!-- <button mat-button [mat-dialog-close]="true">Yes</button> -->
+	</mat-dialog-actions>
+</dialog-content-example>
+<dialog-content-example #GoodStuff>
+	<h2 mat-dialog-title>Good Stuff About Us</h2>
+	<!-- <mat-dialog-content>Are you sure?</mat-dialog-content> -->
+	<mat-dialog-actions>
+		<!-- <button mat-button (click)="closeWebsitePolicy()">Close</button> -->
+		<!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+		<!-- <button mat-button [mat-dialog-close]="true">Yes</button> -->
+	</mat-dialog-actions>
+</dialog-content-example>

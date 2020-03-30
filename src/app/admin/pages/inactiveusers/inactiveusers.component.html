@@ -1,0 +1,59 @@
+<div class="add-manage-user-page">
+    <div class="admin-top-hdd">
+      <h4>InActive Users</h4>
+    </div>
+  
+  </div>
+
+  <smallDialogComponent #DeletePopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Delete Provider</h4>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to delete this provider ?</h6>
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="Yes()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+  </smallDialogComponent>
+  <div class="white-bx-shadow p-a-15 mt-3">
+    <div class="row">
+    <div class="col-sm-5">
+  <mat-form-field>
+  <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+  </mat-form-field>
+  </div></div>
+  <div class="example-container mat-elevation-z8 pro-table-outer mt-2">
+    <mat-table #table [dataSource]="dataSource" matSort>
+    <ng-container matColumnDef="AdminImage">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> </mat-header-cell>
+    <mat-cell *matCellDef="let element">
+    <figure class="tble-dp">
+      <img src="{{element.AdminImage}}" alt="" />
+    </figure>
+    </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Name">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.Name}} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Email">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Email </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.Email}} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Action">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Action </mat-header-cell>
+    <mat-cell *matCellDef="let element">
+        <i _ngcontent-c15="" class="fa fa-check" (click)="ActiveProvider(element.Id)"></i>
+    <i _ngcontent-c15="" class="fa fa-trash" (click)="DeleteProvider(element.Id)"></i>
+    	<!--<i _ngcontent-c15="" *ngIf="ShowDashboard" class="fa fa-chevron-circle-right" (click)="OpenProviderDashBoard(element.Id)"></i>-->
+    </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+    <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" [showFirstLastButtons]="true">
+    </mat-paginator>
+  </div>
+  </div>

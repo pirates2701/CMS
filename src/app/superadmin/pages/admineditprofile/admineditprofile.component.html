@@ -1,0 +1,82 @@
+<form [formGroup]="EditSuperAdmin">
+	<div class="superadmin-add-admin-page">
+		<div class="admin-top-hdd">
+			<h4>Edit Profile</h4>
+		</div>
+		<div class="pro-signup-bx white-bx-shadow mt-3">
+			<div class="pro-comn-hdr">
+				<h6>My Profile</h6>
+			</div>
+			<div class="pro-cont-body p-a-15">
+				<div class="row">
+					<div class="col-sm-6">
+						<mat-form-field class="example-full-width">
+							<input matInput placeholder="First Name" formControlName="FirstName">
+						</mat-form-field>
+					</div>
+					<div class="col-sm-6">
+						<mat-form-field class="example-full-width">
+							<input matInput placeholder="Last Name" formControlName="lastName">
+						</mat-form-field>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-sm-6">
+						<mat-form-field class="example-full-width">
+							<input matInput placeholder="PhoneNumber" formControlName="PhoneNumber" [textMask]="{mask: mask}">
+						</mat-form-field>
+					</div>
+					<div class="col-sm-6">
+						<mat-form-field class="example-full-width">
+							<input matInput placeholder="Email" formControlName="Email">
+						</mat-form-field>
+					</div>
+				</div>
+				<div class="save-btn-admin text-right mt-3">
+					<button type="submit" class="pro-btn1" mat-button (click)="SaveAdminInfo()">Save</button>
+				</div>
+
+			</div>
+		</div>
+		
+	</div>
+</form>
+<form [formGroup]="changePassword">
+  <div class="row ">
+    <div class="col-sm-12 ">
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>Change Password</h6>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <div class="row ">
+            <div class="col-sm-3 ">
+              <mat-form-field class="example-full-width ">
+                <input matInput placeholder="Enter current Password " type="password" formControlName="currentPassword" name="currentPassword">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3 ">
+              <mat-form-field class="example-full-width ">
+                <input matInput placeholder="Enter New Password " formControlName="enterPassword" maxlength="20" minlength="6" name="enterPassword">
+                <mat-error *ngIf="changePassword.controls['enterPassword'].hasError('minlength')">
+                  Password must be at least 6 characters long.
+                </mat-error>
+              </mat-form-field>
+            </div>  
+            <div class="col-sm-3 ">
+              <mat-form-field class="example-full-width ">
+                <input matInput placeholder="Confirm Password " formControlName="confirmPassword" name="confirmPassword">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="save-btn-admin text-right mt-3">
+            <button mat-button class="pro-btn1" [disabled]="changePassword.invalid" (click)="SaveNewPassword()">Reset Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+
+

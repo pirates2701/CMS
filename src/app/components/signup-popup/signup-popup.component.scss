@@ -1,0 +1,21 @@
+.sign-up-dailog{
+    width: 100%;
+    border: 1px solid #000;
+    padding: 3rem;
+    margin: 2.5rem;
+}
+.sign-up-dailog__text{
+    font-size: 26px;
+}
+.sign-up-dailog__btn{
+    margin: auto;
+}
+@media (max-width: 767px) { 
+    .sign-up-dailog{
+        padding: 2.3rem;
+        margin: 1.5rem;
+    }
+    .sign-up-dailog__text{
+        font-size: 22px;
+    }
+}

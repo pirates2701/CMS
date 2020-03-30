@@ -1,0 +1,101 @@
+<div class="mus-page-outer mus-page-outer-inner" *ngIf="showContent"
+  [style.background]="backgroundColor !== 'none' ? backgroundColor : '#f5f5fa'">
+  <div class="mus-page-inside">
+    <div class="container">
+      <div class="col-sm-12 text-right mb-1">
+        <button class="pro-btn1" (click)="onBackClick()" mat-button>
+          <i class="fa fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+      <section #blogdetails>
+        <section class="blog-details">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="light-bg">
+                  <div class="blog-detail-body" *ngIf="BlogFullDataResult">
+                    <figure class="blg-dt-img">
+                      <img src="{{this.BlogFullDataResult.ImagePath}}" alt="" />
+                    </figure>
+                    <h4>{{BlogFullDataResult.Title}}</h4>
+                    <p class="fr-view" [innerHTML]="BlogFullDataResult.Description|safeHtml"></p>
+                    <div class="blog-auther">
+                      <h6>Author :</h6>
+                      <div class="auther-img">
+                        <figure><a href="{{this.BlogFullDataResult.ProviderUrl}}"><img
+                              src="{{this.BlogFullDataResult.providerImage}}" alt="" /></a></figure>
+                        <p>{{BlogFullDataResult.Name}}
+                        </p>
+                      </div>
+                      <small>Posted on: {{BlogFullDataResult.PostedDate | date}}</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="readmore-blg-page">
+          <section class="home-blog">
+            <div class="container-fluid wow fadeIn">
+              <div class="row">
+                <div class="col-sm-12 col-md-12">
+                  <div class="border-hdd-2">
+                    <h3>More blog</h3>
+                  </div>
+                </div>
+              </div>
+              <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+                <ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogListResult">
+                  <!-- <div class="blog-bx blog-bx-slider-pera-height"> -->
+                    <div [ngClass]="item.emptyImage==true?'blog-bx blog-bx-slider-pera-height cstom-hgt-block':'blog-bx blog-bx-slider-pera-height'">
+                    <div class="blog-bx-hdr">
+                      <div class="blog-bx-hdr-name">
+                        <div class="blog-name-left">
+                          <figure>
+                            <a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+                          </figure>
+                          <p>{{item.Name}}</p>
+                        </div>
+                        <div class="blog-name-right">
+                        </div>
+                      </div>
+                      <small>Posted on: {{item.PostedDate | date}}</small>
+                    </div>
+                    <div class="blog-bx-body">
+                      <h6>{{item.Title}}</h6>
+                      <div class="pera-graph fr-view fr-view" [innerHTML]="item.Description | safeHtml"></div>
+                      <figure>
+                        <img src="{{item.ImagePath}}" alt="" />
+                      </figure>
+                    </div>
+                    <div class="blog-bx-ftr">
+                      <button (click)="Share(item.Id)">
+                        <i class="fa fa-share-alt"></i>Share</button>
+                      <button class="read-more-link" (click)="FullBlog(item,blogdetails)">Read more..</button>
+                    </div>
+                  </div>
+                </ngx-tile>
+                <button NgxCarouselPrev class="leftRs">
+                  <i class="fa fa-angle-left"></i>
+                </button>
+                <button NgxCarouselNext class="rightRs">
+                  <i class="fa fa-angle-right"></i>
+                </button>
+              </ngx-carousel>
+            </div>
+          </section>
+        </div>
+
+      </section>
+
+      <app-shareblogform #TemplateShare>
+      </app-shareblogform>
+    </div>
+  </div>
+  <!-- <div class="mus-frontfooter">
+    <p>Copyright 2018, Private Practice Cloud, LLC.</p>
+  </div> -->
+</div>

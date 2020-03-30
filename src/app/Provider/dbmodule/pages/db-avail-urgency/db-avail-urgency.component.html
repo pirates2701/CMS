@@ -1,0 +1,137 @@
+<div class="row ">
+  <div class="col-sm-12 ">
+      <div class="save-btn-admin text-right mt-3">
+          <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+        <button mat-button class="pro-btn1" (click)="UpdateSchUrgDaysHours()">Save</button>
+      </div>
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Telehealth</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="">
+          <li *ngFor="let tele of checkedTelehealth">
+            <mat-checkbox [value]="tele" *ngIf="tele.Status=='Checked'" [checked]="true" (change)="OnToggleTag($event) ">{{tele.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="tele" *ngIf="tele.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{tele.MasterName}}</mat-checkbox>          
+          </li>                      
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row ">
+  <div class="col-sm-12 ">
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Select Availability</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <div class="pro-form-sub-hdd ">
+          <h6>Office Days & Hours</h6>
+        </div>
+        <div class="ofc-day-tble-outer text-center ">
+          <!-- <div class="ofc-day-tble-in ">
+            <div class="dy-block block-1" *ngFor="let day of CheckedDays">
+              <div class="dy-blk-hdd ">
+                <h6>{{day.Days}}</h6>
+                <div class="dy-blk-body" *ngFor="let hour of CheckedHours">
+                  <div class="dy-rw ">
+                           <mat-checkbox [value]="hour" *ngIf="day.Status == 'Checked' && hour.Status == 'Checked'" [checked]='true' (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                    <mat-checkbox [value]="hour" *ngIf="day.Status == 'Checked' && hour.Status == 'UnChecked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                    <mat-checkbox [value]="hour" *ngIf="day.Status == 'UnChecked' && hour.Status == 'Checked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                    <mat-checkbox [value]="hour" *ngIf="day.Status == 'UnChecked' && hour.Status == 'UnChecked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                  </div>
+                </div>
+              </div>
+          
+            </div>
+          </div> -->
+          <div class="ofc-day-tble-in ">
+              <div class="dy-block block-1" *ngFor="let day of finalArray">
+                <div class="dy-blk-hdd ">
+                  <h6>{{day.Days}}</h6>
+                  <div class="dy-blk-body" *ngFor="let hour of day.HoursInfo">
+                    <div class="dy-rw ">
+                      <mat-checkbox [value]="hour" *ngIf="hour.Status == 'Checked' && hour.Status == 'Checked'" [checked]='true' (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                      <mat-checkbox [value]="hour" *ngIf="hour.Status == 'Checked' && hour.Status == 'UnChecked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                      <mat-checkbox [value]="hour" *ngIf="hour.Status == 'UnChecked' && hour.Status == 'Checked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                      <mat-checkbox [value]="hour" *ngIf="hour.Status == 'UnChecked' && hour.Status == 'UnChecked'" (change)="OnToggleAvailableHrs($event, day, hour)">{{hour.Hours}}</mat-checkbox>
+                    </div>
+                  </div>
+                </div>
+            
+              </div>
+            </div>
+        </div>
+        <div class="schduling-check-list mt-3 ">
+          <div class="pro-form-sub-hdd ">
+            <h6>Scheduling</h6>
+          </div>
+          <ul>
+            <li *ngFor="let schedule of checkedSchedule">
+              <mat-checkbox [disabled]="schedule.flag" [value]="schedule" *ngIf="schedule.Status=='Checked'" [checked]="true" (change)="OnToggleTag($event) ">{{schedule.MasterName}}</mat-checkbox>
+              <mat-checkbox [disabled]="schedule.flag" [value]="schedule" *ngIf="schedule.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{schedule.MasterName}}</mat-checkbox>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row ">
+  <div class="col-sm-12 ">
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Urgency</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-5 ">
+          <li *ngFor="let urgency of checkedUrgency">
+            <mat-checkbox [value]="urgency" *ngIf="urgency.Status=='Checked'" [checked]="true" (change)="OnToggleTag($event) ">{{urgency.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="urgency" *ngIf="urgency.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{urgency.MasterName}}</mat-checkbox>          
+          </li>                      
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="row ">
+  <div class="col-sm-12 ">
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>What type of client/patient do you treat</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+          <li *ngFor="let type of CheckedAge">
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Checked'" (change)="OnToggleTag($event)" [checked]="true">{{type.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{type.MasterName}}</mat-checkbox>          
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- <div class="row ">
+  <div class="col-sm-12 ">
+    <div class="pro-signup-bx white-bx-shadow mt-3 ">
+      <div class="pro-comn-hdr ">
+        <h6>Fee-For-Service for no: Billing/ Paperwork / Insurance</h6>
+      </div>
+      <div class="pro-cont-body p-a-15 ">
+        <ul class="checkbx-listing-4 ">
+          <li *ngFor="let type of CheckedCashOnly">
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Checked'" (change)="OnToggleTag($event)" [checked]="true">{{type.MasterName}}</mat-checkbox>
+            <mat-checkbox [value]="type" *ngIf="type.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{type.MasterName}}</mat-checkbox>          
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="save-btn-admin text-right mt-3">
+    <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+  <button mat-button class="pro-btn1" (click)="UpdateSchUrgDaysHours()">Save</button>
+</div>

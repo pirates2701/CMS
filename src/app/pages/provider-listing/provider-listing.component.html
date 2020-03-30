@@ -1,0 +1,55 @@
+<app-header></app-header>
+<div class="frontend-content-area">
+  <div class="inner-page light-bg-color search-result-page">
+      <!-- Provider Count: {{ProviderListResult.length}} -->
+    <div class="container">
+      <div class="row">
+        <!-- {{counter}} -->
+        <div class="col-sm-6 col-md-3" *ngFor="let item of ProviderListResult" id="item.Id | unique : 'item.Id'">
+          <div class="new-provider-bx">
+            <div class="new-provider-bx-hdr">
+              <figure><img src="{{item.providerImage}}" alt="" /></figure>
+              <div class="new-provider-bx-hdr-avail">
+                <h6>Available</h6>
+                <p>{{item.NoOfWeeks}} week waiting</p>
+              </div>
+            </div>
+            <div class="new-provider-bx-name">
+              <h4 alt="item.Name">{{item.Name}} <span>{{item.Postnominalletters}}</span></h4>
+            </div>
+            <div class="new-provider-bx-population">
+              <h3>Population Served</h3>
+              <div class="population-serv-list" *ngIf="item.Tags!=null">
+                <div class="population-serv-list-in">
+                  
+                  <span class="population-tag" *ngFor="let item1 of item.Tags">{{item1}}</span>
+                  <!-- <span class="population-tag">Adult</span>
+                  <span class="population-tag">Elder</span>
+                  <span class="population-tag">Heterosexual</span>
+                  <span class="population-tag">Infant</span>
+                  <span class="population-tag">Adult</span>
+                  <span class="population-tag">Adolescent</span> -->
+                </div>
+                <span id="population-more" class="population-tag " ><i class="fa fa-ellipsis-h"></i></span>
+                <div class="population-more-data">
+                  <!-- <span class="population-data-cls"><i class="fa fa-close"></i></span> -->
+                  <ul>
+                    <li *ngFor="let item2 of item.Tags">{{item2}}</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+            <div class="new-provider-bx-ftr">
+              <p *ngIf="item.BriefDescription!=null">{{item.BriefDescription}}</p>
+              <button class="more-info-btn" mat-button (click)="MoreInformation(item.Id,item.URL)">Read More</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<app-footer></app-footer>

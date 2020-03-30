@@ -1,0 +1,15 @@
+/deep/ app-musreadmorecontent {
+    height: 100%;
+}
+.mus-page-outer{background: #f5f5fa;height: 100vh;position: relative;
+    .container{max-width: 1054px;}
+    .view-blg-hdr {
+        
+        img{width: 100%;}
+    }
+    .mus-page-inside {padding-bottom: 50px;}
+    .mus-frontfooter{margin-top: 0;width: 100%;background: #2daae1;z-index: 99;padding: 10px 0;text-align: center;color: #fff;bottom: 0;height: 40px;margin-top: 30px;position: absolute;}  
+&.mus-page-outer-inner{padding-top: 20px;}
+}
+
+/deep/ .mus-page-outer .view-blg-hdr  p+p{display: none;}

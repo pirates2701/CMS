@@ -1,0 +1,774 @@
+<div class="add-manage-tags-page">
+	<div class="admin-top-hdd">
+		<h4>Manage Tags</h4>
+	</div>
+	<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#CommonProblems" href="#CommonProblems">Common Problems</a>
+				</h4>
+			</div>
+			<div id="CommonProblems" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add CommonProblems" #AddCommonProblemsmodel="ngModel" [(ngModel)]="AddTagInputCommonProblems"
+											 required>
+
+										</mat-form-field>
+
+									</div>
+									<div *ngIf="AddCommonProblemsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(14,'CommonProblems');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of CommonProblems">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"CommonProblems");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#UncommonProblems" href="#UncommonProblems">Less Common
+						Problems</a>
+				</h4>
+			</div>
+			<div id="UncommonProblems" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add UncommonProblems" #AddUnCommonProblemsmodel="ngModel" [(ngModel)]="AddTagInputLessProblem"
+											 required>
+
+										</mat-form-field>
+									</div>
+									<div *ngIf="AddUnCommonProblemsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(15,'UncommonProblems');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of UncommonProblems">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"UncommonProblems");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#SocialProblems" href="#SocialProblems">Social Problems</a>
+				</h4>
+			</div>
+			<div id="SocialProblems" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add SocialProblems" #SocialProblemsmodel="ngModel" [(ngModel)]="AddTagInputSocialProblem"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="SocialProblemsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(16,'SocialProblems');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of SocialProblems">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"SocialProblems");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Insurance" href="#Insurance">Insurance</a>
+				</h4>
+			</div>
+			<div id="Insurance" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Insurance" #Insurancesmodel="ngModel" [(ngModel)]="AddTagInputInsurance"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Insurancesmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(8,'Insurance');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Insurance">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Insurance");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Skills" href="#Skills">Skills</a>
+				</h4>
+			</div>
+			<div id="Skills" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Skills" #Skillsmodel="ngModel" [(ngModel)]="AddTagInputSkill" required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Skillsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(6,'Skills & Methods');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Skills">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Skills & Methods");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Age" href="#Age">Population Served</a>
+				</h4>
+			</div>
+			<div id="Age" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Population Served" #Agemodel="ngModel" [(ngModel)]="AddTagInputPopulation"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Agemodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(3,'Age');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Age">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Age");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#CashOnly" href="#CashOnly">Cash Type</a>
+				</h4>
+			</div>
+			<div id="CashOnly" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Cash Type" #CashOnlymodel="ngModel" [(ngModel)]="AddTagInputCash" required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="CashOnlymodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(11,'CashOnly');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of CashOnly">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"CashOnly");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Scheduling" href="#Scheduling">Scheduling</a>
+				</h4>
+			</div>
+			<div id="Scheduling" class="panel-collapse collapse">
+				<div class="panel-body">
+					<!-- <div class="add-accord-body-hdr">
+						From the list below, selected item that will be visable for menbers to choose from
+						<ul class="checkbx-listing-4 mt-1">
+							<li>
+								<mat-checkbox>Select all</mat-checkbox>
+							</li>
+							<li>
+								<mat-checkbox>Select None</mat-checkbox>
+							</li>
+						</ul>
+					</div> -->
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Scheduling" #Schedulingmodel="ngModel" [(ngModel)]="AddTagInputScheduling"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Schedulingmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(13,'Scheduling');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Scheduling">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Scheduling");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<!-- Added by Ayush -->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Urgency" href="#Urgency">Urgency</a>
+				</h4>
+			</div>
+			<div id="Urgency" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Urgency" #Urgencymodel="ngModel" [(ngModel)]="AddTagInputUrgency" required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Urgencymodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(2,'Urgency');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Urgency">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Urgency");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+		<!-- Added by Ayush -->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#language" href="#language">language</a>
+				</h4>
+			</div>
+			<div id="language" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add language" #languagemodel="ngModel" [(ngModel)]="AddTagInputlanguage"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="languagemodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(18,'Language');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of language">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Language");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+		<!-- Added by Ayush -->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#TypeOfService" href="#TypeOfService">Type Of Service</a>
+				</h4>
+			</div>
+			<div id="TypeOfService" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Type Of Service" #TypeOfServicemodel="ngModel" [(ngModel)]="AddTagInputTypeOfService"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="TypeOfServicemodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(7,'TypeOfService');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of TypeOfService">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"TypeOfService");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+		<!-- Added by Ayush -->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#ProviderLicence" href="#ProviderLicence">Provider
+						Licence</a>
+				</h4>
+			</div>
+			<div id="ProviderLicence" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add ProviderLicence" #ProviderLicencemodel="ngModel" [(ngModel)]="AddTagInputProvider"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="ProviderLicencemodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(17,'LicensedAs');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of LicensedAs">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"LicensedAs");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+		<!-- Added by Ayush -->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#TreatmentModels" href="#TreatmentModels">Treatment
+						Models</a>
+				</h4>
+			</div>
+			<div id="TreatmentModels" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add TreatmentModels" #TreatmentModelsmodel="ngModel" [(ngModel)]="AddTagInputTreatment"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="TreatmentModelsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(12,'Speciality');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Speciality">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Speciality");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+		<!-- Added by Ayush Cards-->
+		<div class="panel panel-default">
+			<div class="">
+				<h4 class="panel-title">
+					<a data-toggle="collapse" class="collapsed" data-parent="#Cards" href="#Cards">Debit Cards and Credit Cards</a>
+				</h4>
+			</div>
+			<div id="Cards" class="panel-collapse collapse">
+				<div class="panel-body">
+
+					<div class="add-accord-ftr mt-1">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="add-more-tags-admin">
+									<div class="white-bg-input">
+										<mat-form-field class="example-full-width">
+											<input matInput placeholder="Add Debit Cards and Credit Cards" #Cardsmodel="ngModel" [(ngModel)]="AddTagInputCards"
+											 required>
+										</mat-form-field>
+									</div>
+									<div *ngIf="Cardsmodel.invalid" style="color: red">Required</div>
+									<div *ngIf="addtagshow">
+										<button mat-button class="pro-btn1" (click)="AddTag(25,'Cards');">ADD</button>
+									</div>
+									<div *ngIf="updatetagshow">
+										<button mat-button class="pro-btn1" (click)="UpdateTag();">Update</button>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="add-accord-body">
+						<ul class="adm-tag-listing">
+							<li *ngFor="let item of Cards">
+								<mat-checkbox id='{{item.MasterCode}}'>{{item.MasterName}}</mat-checkbox>
+								<div class="tag-action-right">
+									<div class="tag-act-bx"><i class="fa fa-pencil" (click)='EditTags(item.MasterCode,item.MasterName,"Cards");'></i></div>
+									<div class="tag-act-bx"><i class="fa fa-trash" (click)='DeleteTags(item.Id);'></i></div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!--End-->
+	</div>
+	<smallDialogComponent #DeletePopUp>
+		<div class="login-dailog-logo text-center dlg-cls-ui">
+			<h4>Delete Tag</h4>
+		</div>
+		<div class="pro-del-popup">
+			<h6>Are you sure you want to delete this tag ?</h6>
+			<div class="upload-form-top">
+				<button class="btn btn-danger" (click)="Yes()">Yes</button>
+				<button class="btn btn-primary" (click)="No()">No</button>
+			</div>
+		</div>
+	</smallDialogComponent>

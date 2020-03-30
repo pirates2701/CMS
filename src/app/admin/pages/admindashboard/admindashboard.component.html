@@ -1,0 +1,198 @@
+<div class="admin-db-page">
+	<div class="row">
+		<div class="col-sm-4">
+			<div class="db-member-number db-colored-bx" [routerLink]="['/admin/manageuser']"  *ngIf="ManageUser">
+				<i class="fa fa-user"></i>
+				<h5>{{NumberOfMembers}}</h5>
+				<p>Member</p>
+			</div>
+			<div class="db-border-bx mt-3" *ngIf="Payments">
+					<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+							<div class="panel panel-default">
+								<div class="db-border-bx-hdr">
+									<h5 class="panel-title">
+										<a data-toggle="collapse" class="collapsed" data-parent="#Payment" href="#Payment">Payment & Transaction</a>
+									</h5>
+								</div>
+							</div>
+						</div>
+						<div id="Payment" class="panel-collapse">
+								<div class="panel-body">
+					<div class="ad-payment-listing">
+						<ul>
+							<li  *ngFor="let list of PaymentList|slice:0:6">
+								<div class="paymnt-name"><h6>{{list.Name}}</h6></div>
+								<i class="fa fa-ellipsis-h"></i><strong>{{list.FundTransfered}}</strong></li>
+							</ul>
+					</div>
+
+					<div class="text-center view-more-link mb-1" [routerLink]="['/admin/paymenttransactions']">
+						<button mat-button>View More</button>
+					</div>
+				</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-4">
+			<div class="db-border-bx mo-mt-3" *ngIf="ManageTags">
+					<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+						<div class="panel panel-default">
+							<div class="db-border-bx-hdr">
+								<h5 class="panel-title">
+									<a data-toggle="collapse" class="collapsed" data-parent="#ManageTags" href="#ManageTags">Manage Tags</a>
+								</h5>
+							</div>
+						</div>
+					</div>
+					<div id="ManageTags" class="panel-collapse">
+						<div class="panel-body">
+								<div class="db-border-body">
+										<div class="white-bg-input " [routerLink]="['/admin/managetags']">
+												<div class="db-blg-bx-small">
+														<div class="db-blg-bx-hdr">
+															Problems
+														</div>
+														<!-- <h6>Health Awareness</h6> -->
+													</div>
+									</div>
+									<div class="white-bg-input mt-1" [routerLink]="['/admin/managetags']">
+											<div class="db-blg-bx-small">
+													<div class="db-blg-bx-hdr">
+														Insurance
+													</div>
+													<!-- <h6>Health Awareness</h6> -->
+												</div>
+									</div>
+									<div class="white-bg-input mt-1" [routerLink]="['/admin/managetags']">
+											<div class="db-blg-bx-small">
+													<div class="db-blg-bx-hdr">
+														Skills
+													</div>
+													<!-- <h6>Health Awareness</h6> -->
+												</div>
+									</div>
+									<div class="text-center view-more-link mb-1" [routerLink]="['/admin/managetags']">
+										<button mat-button>View More</button>
+									</div>
+									</div>
+						</div>
+					</div>
+					
+			</div>
+
+			<div class="db-border-bx mt-3"  *ngIf="Blogs">
+					<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+							<div class="panel panel-default">
+								<div class="db-border-bx-hdr">
+									<h5 class="panel-title">
+										<a data-toggle="collapse" class="collapsed" data-parent="#Blog" href="#Blog">Blog & Articles</a>
+									</h5>
+								</div>
+							</div>
+						</div>
+						<div id="Blog" class="panel-collapse">
+								<div class="panel-body">
+					<div class="db-border-body">
+						<div class="db-blg-bx-small" [routerLink]="['/admin/adminblog']">
+							<div class="db-blg-bx-hdr">
+								Active Blogs
+							</div>
+							<!-- <h6>Health Awareness</h6> -->
+						</div>
+						<div class="db-blg-bx-small mt-2" [routerLink]="['/admin/InActiveBlogs']">
+							<div class="db-blg-bx-hdr">
+							InActive Blogs
+							</div>
+							<!-- <h6>Health Awareness</h6> -->
+						</div>
+					</div>
+					</div>
+					</div>
+				
+			</div>
+
+		</div>
+		<div class="col-sm-4">
+			<div class="db-border-bx mo-mt-3 db-membrpln-outer" *ngIf="MembershipPlan">
+					<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+							<div class="panel panel-default">
+								<div class="db-border-bx-hdr">
+									<h5 class="panel-title">
+										<a data-toggle="collapse" class="collapsed" data-parent="#Membership" href="#Membership">Membership Plans</a>
+									</h5>
+								</div>
+							</div>
+						</div>
+		
+						<div id="Membership" class="panel-collapse">
+								<div class="panel-body">
+					<div class="db-border-body" *ngFor="let list of MembershipPlanList|slice:0:3">
+						<div class="db-mem-plan-list"  >
+							<div class="db-mem-pln-bx" [routerLink]="['/admin/adminmembershipplan']">
+								<span>{{list.PlanType}}</span>
+								<strong>{{list.PlanPrize}}</strong>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="text-center view-more-link mb-1" [routerLink]="['/admin/adminmembershipplan']">
+						<button mat-button>View More</button>
+					</div>
+				</div>
+			</div>
+			</div>
+
+
+			<div class="db-border-bx mt-2"  *ngIf="StaticPages">
+					<div class="panel-group pro-accordion admin-accord" id="mtags-accordion">
+							<div class="panel panel-default">
+								<div class="db-border-bx-hdr">
+									<h5 class="panel-title">
+										<a data-toggle="collapse" class="collapsed" data-parent="#Static" href="#Static">Static Pages</a>
+									</h5>
+								</div>
+							</div>
+						</div>
+						<div id="Static" class="panel-collapse">
+								<div class="panel-body">
+					<div class="db-border-body">
+							<div class="db-blg-bx-small" [routerLink]="['/admin/upload-document']" >
+									<div class="db-blg-bx-hdr">
+										Static Page Editor
+									</div>
+									<!-- <h6>Health Awareness</h6> -->
+								</div>
+							</div>
+							
+							<div class="db-border-body">
+								<div class="db-blg-bx-small" [routerLink]="['/admin/providercarousel']">
+										<div class="db-blg-bx-hdr">
+											Provider Carousel
+										</div>
+										<!-- <h6>Health Awareness</h6> -->
+									</div>
+									</div>
+									<div class="db-border-body">
+									<div class="db-blg-bx-small" [routerLink]="['/admin/adminfeaturedtherapist']">
+											<div class="db-blg-bx-hdr">
+												Feature Therapist
+											</div>
+											<!-- <h6>Health Awareness</h6> -->
+										</div>
+										</div>
+										<div class="db-border-body">
+										<div class="db-blg-bx-small" [routerLink]="['/admin/adminannoucements']">
+												<div class="db-blg-bx-hdr">
+													Announcements
+												</div>
+												</div>
+												<!-- <h6>Health Awareness</h6> -->
+											</div>
+										</div>
+									</div>
+				
+				</div>
+		</div>
+	</div>
+</div>

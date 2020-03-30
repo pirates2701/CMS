@@ -1,0 +1,53 @@
+<app-proheader></app-proheader>
+<div class="frontend-content-area">
+<section class="provider-blog-detail-page light-bg-color">
+	<section class="blog-details">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12 col-md-12 col-lg-12" >
+					<div class="light-bg">
+						<div class="blog-detail-body">
+							<figure class="blg-dt-img" *ngIf="ProviderCarouselinfo.PhotoPath!=null && ProviderCarouselinfo.PhotoPath!=undefined">
+								<img src="{{ProviderCarouselinfo.PhotoPath}}" alt="" />
+							</figure>
+							<h4>{{ProviderCarouselinfo.Title}}</h4>
+							<!-- <p>{{ProviderCarouselinfo.Details}}</p> -->
+              <div class="pera-graph fr-view" [innerHTML]="ProviderCarouselinfo.Details|safeHtml"></div>
+              <!-- <div *ngIf="ProviderCarouselinfo.Details.length>0" [innerHTML]="entry.attributes[ProviderCarouselinfo.Details] | sanitizeHtml"></div> -->
+					</div>
+
+				</div>
+			</div>
+
+    </div>
+    <div class="print-btn mt-3"><button class="pro-btn1 mat-button" mat-button="" (click)="printpage()">Print</button>
+      </div>
+	</div>
+</section>
+
+</section>
+</div>
+<app-profooter></app-profooter>
+
+
+<!-- PRINTPAGE -->
+<div style="display:none" id="printinfopage">
+    <div class="container">
+        <div class="row">
+          <div class="col-sm-8 col-md-8 col-lg-9" >
+            <div class="light-bg">
+              <div class="blog-detail-body">
+                <figure class="blg-dt-img">
+                  <img src="{{ProviderCarouselinfo.PhotoPath}}" alt="" />
+                </figure>
+                <h4>{{ProviderCarouselinfo.Title}}</h4>
+                <div class="pera-graph fr-view" [innerHTML]="ProviderCarouselinfo.Details|safeHtml"> </div>
+            
+            </div>
+  
+          </div>
+        </div>
+  
+      </div>
+        </div>
+    </div>

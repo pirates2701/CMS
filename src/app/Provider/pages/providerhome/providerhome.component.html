@@ -1,0 +1,377 @@
+<app-proheader></app-proheader>
+<div class="provider-home-page">
+	<button [routerLink]="['/']" class="goto-btn" mat-button>Consumer’s webpage <i
+			class="fa fa-arrow-right"></i></button>
+	<div class="frontend-content-area">
+		<section class="pro-home-banner text-center">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3">
+						<div class="border-hdd-center">
+							<h2>Become a Provider</h2>
+							<!-- <h3>Get 6 months at no charge</h3> -->
+						</div>
+						<!-- <p>Pay only for the services you like.</p> -->
+						<!-- <button class="pro-btn1 probtn-icon" mat-button [routerLink]="['/prosignup']">Sign Up <figure><img src="assets/img/btn-arrow.png" alt="" /></figure></button> -->
+						<button class="pro-btn1 probtn-icon" mat-button (click)="OpenSignupPopup()">Sign Up <figure><img
+									src="assets/img/btn-arrow.png" alt="" /></figure></button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="pro-first-slider">
+			<div class="container">
+				<ngx-carousel [inputs]="carouselTileOne">
+					<ngx-tile NgxCarouselItem *ngFor="let tile of CarouselList; let i = index;"
+						(click)="FullCarsouelInfo(tile.Id)">
+						<div class="wBg">
+							<!-- <div class="home-slider-img tile" [style.background]="'url(' + tile.img + ')'"> -->
+							<div class="home-slider-img tile">
+							</div>
+
+							<div class=" search-result-bx-outer">
+								<div class="search-result-bx nw-search-body-count">
+									<figure>
+										<img src="{{tile.PhotoPath}}" alt="" />
+									</figure>
+									<div class="search-result-bx-body nw-search-body-count">
+										<h6 [innerHTML]="tile.Title"></h6>
+										<!-- <p>{{tile.Details}}</p> -->
+										<div class="pera-graph fr-view">
+											<p [innerHTML]="tile.Details | safeHtml"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</ngx-tile>
+					<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
+					<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
+				</ngx-carousel>
+
+
+			</div>
+		</section>
+
+
+		<section class="pro-benefit-sec">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="border-hdd hdd-color-black">
+							<h2>Site Benefits</h2>
+							<h3>Basic membership includes:</h3>
+						</div>
+						<ul class="check-mark-list">
+							<li>Electronic charting system. </li>
+							<li>Medically necessary chart notes & coordinated care chart notes</li>
+							<li>Online screening , progress & satisfaction measurement tools.</li>
+							<li>Options to book initial appointments immediately online.</li>
+							<li>Options that allow patients to make, reschedule & cancel appointments.</li>
+							<li>Promotion of your services to peers.</li>
+							<li>Opportunities to publish articles on blogs.</li>
+							<li>Patients and professionals can search for providers and services.</li>
+							<li>Display of your professional practice information.</li>
+							<li>Placement on leading search engine, Google, Bing...</li>
+						</ul>
+					</div>
+					<div class="col-sm-6">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="benefit-bx benefit-bx-1 wow fadeInRight">
+									<div class="benefit-bx-1-txt">
+										<div class="border-hdd-center">
+											<h2>Healthplan Provider Contracts</h2>
+										</div>
+										<p>Qualified members may sign contracts that protect their current rate
+											reimbursements. </p>
+										<!-- <button class="probtn-icon" mat-button  (click)='OpenStaticPage(8)'>Read more.. <figure><img src="assets/img/btn-arrow-gray.png" alt="" /></figure> </button> -->
+										<button class="probtn-icon" mat-button
+											(click)="OpenStaticPage('Healthplan-Provider-Contracts')">Read more..
+											<figure><img src="assets/img/btn-arrow-gray.png" alt="" /></figure>
+										</button>
+									</div>
+									<div class="benefit-bx-1-img">
+										<span>Smart Contract</span>
+										<img src="assets/img/benefit-bx-1.png" alt="" />
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="benefit-bx benefit-bx-2 wow fadeInLeft">
+									<div class="border-hdd-center">
+										<h2>Supervision</h2>
+									</div>
+									<p>Find a list of potential supervisors who will mentor you for internships &
+										residencies.</p>
+									<!-- <button class="probtn-icon" mat-button (click)='OpenStaticPage(9)'>Read more.. <figure><img src="assets/img/btn-arrow-gray.png" alt="" /></figure> </button> -->
+									<button class="probtn-icon" mat-button (click)="OpenStaticPage('Supervision')">Read
+										more.. <figure><img src="assets/img/btn-arrow-gray.png" alt="" /></figure>
+									</button>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="benefit-bx benefit-bx-3 wow fadeInRight">
+									<div class="border-hdd-center">
+										<h2>Peer consultation </h2>
+									</div>
+									<p>We offer anonymous peer consultation on a secure listserv.</p>
+									<!-- 10 -->
+									<button class="probtn-icon" mat-button
+										(click)="OpenStaticPage('Peer-consultation')">Read more.. <figure><img
+												src="assets/img/btn-arrow-gray.png" alt="" /></figure> </button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+
+		<section class="pro-four-blk-sec">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-6 wow fadeInRight">
+
+						<div class="four-blk-bx">
+							<div class="four-blk-icon">
+								<figure><img src="assets/img/four-blk-icon1.png" alt="" /></figure>
+							</div>
+							<div class="four-blk-txt">
+								<div class="border-hdd hdd-color-black">
+									<h2>Training opportunities </h2>
+								</div>
+								<p>We provide person-to-person as well as online CE training on important topics such as
+									ethics, medical necessity, utilization review, working with physicians and more.</p>
+								<!-- <button class="probtn-icon" mat-button (click)='OpenStaticPage(11)'>Read more <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button
+									(click)="OpenStaticPage('Training-opportunities')">Read more <figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+								<!-- <button class="probtn-icon" mat-button [routerLink]="['/prosignup']">Join now<figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button (click)="OpenSignupPopup()">Join now<figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 wow fadeInLeft">
+						<div class="four-blk-bx">
+							<div class="four-blk-icon">
+								<figure><img src="assets/img/four-blk-icon2.png" alt="" /></figure>
+							</div>
+							<div class="four-blk-txt">
+								<div class="border-hdd hdd-color-black">
+									<h2>Promote referrals</h2>
+								</div>
+								<p>Let other providers know what services you provide including groups. They use our
+									advertising</p>
+								<!-- <button class="probtn-icon" mat-button (click)='OpenStaticPage(12)'>Read more <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button
+									(click)="OpenStaticPage('Promote-referrals')">Read more <figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+								<!-- <button class="probtn-icon" mat-button [routerLink]="['/prosignup']">Join now<figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button (click)="OpenSignupPopup()">Join now<figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 wow fadeInLeft">
+						<div class="four-blk-bx">
+							<div class="four-blk-icon">
+								<figure><img src="assets/img/four-blk-icon3.png" alt="" /></figure>
+							</div>
+							<div class="four-blk-txt">
+								<div class="border-hdd hdd-color-black">
+									<h2>Market practice</h2>
+								</div>
+								<p>We actively promote our services on search engines using Google ad words as well as
+									organic ranking blogs. </p>
+								<!-- <button class="probtn-icon" mat-button (click)='OpenStaticPage(13)'>Read more <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button (click)="OpenStaticPage('Market-practice')">Read
+									more <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+								<!-- <button class="probtn-icon" mat-button [routerLink]="['/prosignup']">Join now <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button (click)="OpenSignupPopup()">Join now <figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 wow fadeInRight">
+						<div class="four-blk-bx">
+							<div class="four-blk-icon">
+								<figure><img src="assets/img/four-blk-icon4.png" alt="" /></figure>
+							</div>
+							<div class="four-blk-txt">
+								<div class="border-hdd hdd-color-black">
+									<h2>Secure Provider Topic Discussion Forum</h2>
+								</div>
+								<p>We offer anonymous list serves on topics including peer consultation, referrals
+									marketing, and risk management.</p>
+								<!-- <button class="probtn-icon" mat-button (click)='OpenStaticPage(14)'>Read more <figure><img src="assets/img/btn-arrow.png" alt="" /></figure> </button> -->
+								<button class="probtn-icon" mat-button
+									(click)="OpenStaticPage('Topic-list-serves')">Read more <figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+								<button class="probtn-icon" mat-button (click)="OpenSignupPopup()">Join now <figure><img
+											src="assets/img/btn-arrow.png" alt="" /></figure> </button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="home-blog pro-blog-sec">
+			<div class="container wow fadeIn">
+				<div class="row">
+					<div class="col-sm-12 col-md-8 col-md-offset-2">
+						<div class="border-hdd-center primary-hdd hdd-color-black">
+							<h2>Blogs & Articles</h2>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<!-- <div class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:2"> -->
+					<div class="col-sm-8 scnd-slider">
+						<ngx-carousel [inputs]="carouselTileTwo" (carouselLoad)="carouselTileOneLoad()">
+							<ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:200">
+								<div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
+									<div class="blog-bx-hdr">
+										<div class="blog-bx-hdr-name">
+											<div class="blog-name-left">
+												<figure>
+													<a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+												</figure>
+												<p>{{item.Name}}</p>
+											</div>
+											<div class="blog-name-right">
+												<!-- <p>{{item.degreename}}</p> -->
+											</div>
+										</div>
+										<small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+									</div>
+									<div class="blog-bx-body nw-search-body-count db-blg-article-body">
+										<h6>{{item.Title}}</h6>
+										<div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+										<figure>
+											<img src="{{item.ImagePath}}" alt="" />
+										</figure>
+									</div>
+									<div class="blog-bx-ftr">
+										<button (click)="Share(item.Id)">
+											<i class="fa fa-share-alt"></i>Share</button>
+										<button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read
+											more..</button>
+									</div>
+								</div>
+							</ngx-tile>
+							<button NgxCarouselPrev class="leftRs">
+								<i class="fa fa-angle-left"></i>
+							</button>
+							<button NgxCarouselNext class="rightRs">
+								<i class="fa fa-angle-right"></i>
+							</button>
+						</ngx-carousel>
+					</div>
+					
+					<div class="col-sm-4">
+						<div class="blog-bx add-blog-bx">
+							<div class="add-blog-bx-in text-center">
+								<!-- <div class="add-blog-txt" [routerLink]="['/prosignup']"><h4>Sign Up and Add Your Blog</h4> -->
+								<div class="add-blog-txt" (click)="OpenSignupPopup()">
+									<h4>Sign Up and Add Your Blog</h4>
+									<p>We encourage our members to write blogs. If you're interested in and have a knack
+										for writing, this is the place where we can get information out and gather a
+										positive following of readers</p>
+									<div class="add-blog-plus"></div>
+								</div>
+								<figure><img src="assets/img/add-blog-bg.jpg" alt="" /></figure>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- <section class="pro-testimonial-sec text-center">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 col-md-offset-2">
+				<div class="border-hdd-center primary-hdd hdd-color-black">
+					<h2>New Members</h2>
+				</div>
+				<div class="pro-testimonial-bx">
+				<div class="pro-testimonial-in">
+					<ngx-carousel [inputs]="carouselTileTwo" (carouselLoad)="carouselTileOneLoad()">
+				<ngx-tile NgxCarouselItem *ngFor="let tile of carouselTileOneItems; let i = index;">
+				<div class="wBg" [routerLink]="['/StaticPage']">
+					<div class="home-slider-img tile" [style.background]="'url(' + tile.img + ')'">
+					</div>
+					
+<div class="pro-testimonial-txt">
+						<div class="pro-testimonial-img">
+							<figure class="testi-profile">
+								<img src="assets/img/featured-img-4.jpg" alt="" />
+							</figure>
+							<div class="pro-testimonial-body">
+								<h6>{{tile.text}}</h6>
+								<small>{{tile.text}}</small>
+								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin condimentum lobortis est, nec sollicitudin felis ullamcorper at. Mauris faucibus ligula a congue gravida.</p>
+								<ul class="testi-email-pho">
+									<li><i class="fa fa-link"></i> www.loremipsume.com</li>
+									<li><i class="fa fa-mobile"></i> (+00) - 9090909090</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+				</ngx-tile>
+				<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
+				<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
+				</ngx-carousel>
+				</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section> -->
+
+	</div>
+</div>
+<app-profooter></app-profooter>
+<!-- <mat-spinner [show]="LoaderFlag"></mat-spinner> -->
+<!--<dialog-content-example #TemplateShare>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Share Blog</h2>
+			</div>
+			<div  style="color:red">Email is not registered</div>
+		
+				<div class="lgn-input-bx">
+				
+          <mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email"  [(ngModel)]="ShareBlogEmail"  required>
+					</mat-form-field>
+				
+				</div>
+				<p>Enter an email to share the blog</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail()">Send</button>
+		
+      
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>-->
+
+
+<app-shareblogform #TemplateShare>
+</app-shareblogform>
+<app-signup-popup #signupPopup></app-signup-popup>

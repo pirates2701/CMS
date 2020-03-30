@@ -1,0 +1,138 @@
+
+<section class="provider-blog-detail-page light-bg-color">
+	<section class="blog-details">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-sm-12" >
+					<div class="light-bg">
+						<div class="blog-detail-body" *ngIf="BlogFullDataResult">
+							<figure class="blg-dt-img">	
+								<img src="{{this.BlogFullDataResult.ImagePath}}" alt="" />
+							</figure>
+							<h4>{{BlogFullDataResult.Title}}</h4>
+							<p class="fr-view" [innerHTML]="BlogFullDataResult.Description|safeHtml"></p>
+
+							<div class="blog-auther">
+								<h6>Author :</h6>
+								<div class="auther-img">
+									<figure><a href="{{BlogFullDataResult.ProviderUrl}}"><img src="{{this.BlogFullDataResult.providerImage}}" alt="" /></a></figure>
+									<p>{{BlogFullDataResult.Name}}
+										<!-- <br/>{{BlogFullDataResult.degreename}} -->
+									</p>
+								</div>
+								<small>Posted on: {{BlogFullDataResult.PostedDate | date}}</small>
+
+							</div>
+						</div>
+						<div class="blog-detail-ftr">
+							
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-4 col-md-4 col-lg-3">
+					<!-- <div class="blg-dt-search">
+						<div class="white-bg-input">
+					<mat-form-field class="example-full-width">
+						<input matInput placeholder="Search blog or article">
+					</mat-form-field>
+					</div>
+					<button mat-button class="pro-btn1">Search</button>
+					</div> -->
+
+					<!-- <div class="blg-dt-tags">
+						<h6>Blog tags</h6>
+						<div class="tag-bx">Mental health</div>
+						<div class="tag-bx">Illness</div>
+						<div class="tag-bx">Global medicine</div>
+						<div class="tag-bx">Global health</div>
+						<div class="tag-bx">Mental health</div>
+						<div class="tag-bx">Illness</div>
+						<div class="tag-bx">Mental health</div>
+						<div class="tag-bx">Illness</div>
+						<div class="tag-bx">Global medicine</div>
+					</div> -->
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="home-blog">
+		<div class="container-fluid wow fadeIn">
+			<div class="row">
+				<div class="col-sm-12 col-md-12">
+					<div class="border-hdd-2">
+						<h3>More blog</h3>
+					</div>
+				</div>
+			</div>
+			<ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+					<ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogListResult|slice:0:6">
+					  <!-- <div class="blog-bx"> -->
+						<div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
+						<div class="blog-bx-hdr">
+						  <div class="blog-bx-hdr-name">
+							<div class="blog-name-left">
+							  <figure>
+										<a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+							  </figure>
+							  <p>{{item.Name}}</p>
+							</div>
+							<div class="blog-name-right">
+							  <!-- <p>{{item.degreename}}</p> -->
+							</div>
+						  </div>
+						  <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+						</div>
+						<div class="blog-bx-body">
+						  <h6>{{item.Title}}</h6>
+							<!-- <p [innerHTML]="item.Description | slice:0:150"></p> -->
+							<div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+						  <figure>
+							<img src="{{item.ImagePath}}" alt="" />
+						  </figure>
+						</div>
+						<div class="blog-bx-ftr">
+						  <button (click)="Share(item.Id)">
+							<i class="fa fa-share-alt"></i>Share</button>
+						  <button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
+						</div>
+					  </div>
+					</ngx-tile>
+					<button NgxCarouselPrev class="leftRs">
+					  <i class="fa fa-angle-left"></i>
+					</button>
+					<button NgxCarouselNext class="rightRs">
+					  <i class="fa fa-angle-right"></i>
+					</button>
+				  </ngx-carousel> 
+		</div>
+	</section>
+</section>
+<!--<dialog-content-example #TemplateShare>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Share Blog</h2>
+			</div>
+			<div  style="color:red">Email is not registered</div>
+		
+				<div class="lgn-input-bx">
+			
+          <mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email"  [(ngModel)]="ShareBlogEmail"  required>
+					</mat-form-field>
+			
+				</div>
+				<p>Enter an email to share the blog</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail()">Send</button>
+		
+     
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>-->
+
+	<app-shareblogform #TemplateShare>
+		</app-shareblogform>

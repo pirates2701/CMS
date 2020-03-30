@@ -1,0 +1,21 @@
+<ng-template #signupPopUp>
+  
+    <div class="login-dailog-logo text-center dlg-cls-ui">
+      <i class="popup-cls fa fa-close" (click)="ClosePopup()"></i>
+      <img src="assets/img/logo.png" alt="" />
+    </div>
+
+
+    <mat-dialog-actions>
+      <div class="sign-up-dailog text-center">
+        <!-- <p class="sign-up-dailog__text">Please contact Michaele Dunlap, PsyD at 503 227-2027 if you are interested in joining.</p> -->
+        <!-- <p class="sign-up-dailog__text">Go to AMHA-Or.com and click Join Now or call Michaele Dunlap, 503-227-2027 ext. 1</p> -->
+        <p class="sign-up-dailog__text">Go to AMHA-Or.com and click Join Now</p>
+      </div>
+      <div class="sign-up-dailog__btn text-center">
+        <button type="button" class="pro-btn1" mat-button (click)="ClosePopup()" >Ok</button>
+      </div>
+    </mat-dialog-actions>
+
+
+</ng-template>

@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col-sm-12 text-left mb-1">
+    <button class="pro-btn1" (click)="onBackClick()" mat-button>
+      <i class="fa fa-arrow-left"></i>
+      Back
+    </button>
+  </div>
+  <div class="col-sm-12">
+    <a href="javascript:void(0)">
+      <div class="basic-content-bx white-bx-shadow">
+        <div class="basic-content-hdr">
+          <h6>Documents</h6>
+        </div>
+        <div>
+          <div class="p-a-15">
+          <ul class="pdf-listing">
+            <li *ngFor="let item of Pdflist; let i = index">
+              <span class="pdf-number">{{i+1}}.</span>
+              <span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.PdfName}}</span>
+              <div class="right-pdf-icon">
+                <a href="{{item.PdfPath}}" target="_blank"><i class="fa fa-download"></i></a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

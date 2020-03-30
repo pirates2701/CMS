@@ -1,0 +1,25 @@
+<div #contentdivId class="db-add-blog-sec-in white-bx-shadow">
+    <div class="pro-comn-hdr">
+      <h6>Add Header Content</h6>
+    </div>
+    <form [formGroup]="headerContentForm" novalidate>
+      <div class="pro-cont-body p-a-15">
+        <div class="row">
+          <div class="col-sm-12 db-blog-textarea">
+            <mat-form-field>
+              <textarea matInput [froalaEditor]="options" name="headerContentText"
+                formControlName="headerContentText"></textarea>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="add-blg-sec-ftr two-btn-group">
+          <button mat-button class="pro-btn1" [routerLink]="['/mus-module/musdasbhoard']">Cancel</button>
+          <button mat-button class="pro-btn1" (click)="AddHeaderContent()">Save</button>
+          <div class="pull-right">
+              <mat-slide-toggle [(ngModel)]="isDisplay" formControlName="isDisplay" >Display Content</mat-slide-toggle>
+            </div>
+        </div>
+      </div>
+    </form>
+    
+  </div>

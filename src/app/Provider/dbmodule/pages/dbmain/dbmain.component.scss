@@ -1,0 +1,14 @@
+.db-border-bx.db-reminder-bx {background: #FF8A80;color: #fff;border:none; 
+    h5{font-size: 20px;}
+    h6{text-align: left;font-weight: 400;font-size: 15px;line-height: 1.4;}
+    p {margin-top:15px;
+        a{color: #fff;cursor: pointer;text-decoration: underline;
+        &:hover{text-decoration: underline;}
+        }
+    }
+}
+
+.read-more-link{ background-color: transparent; border:none;}
+@media all and (max-width:768px){
+    .mrgn-tp{ margin-top: 20px;}
+}

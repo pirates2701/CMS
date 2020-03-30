@@ -1,0 +1,216 @@
+<div class="superadmin-add-admin-page">
+	<div class="admin-top-hdd">
+		<h4 *ngIf="AddButton">Add Admin</h4>
+		<h4 *ngIf="UpdateButton">Update Admin</h4>
+	</div>
+	<form class="mt-2" [formGroup]="RegisterAdminForm" (ngSubmit)="RegisterAdminForm.valid" novalidate>
+	<div class="pro-signup-bx white-bx-shadow mt-3">
+		<div class="pro-comn-hdr">
+			<h6>Basic Info.</h6>
+		</div>
+		
+		<div class="pro-cont-body p-a-15">
+			<div class="row">
+								<div class="col-sm-4">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="First Name" formControlName="FirstName" maxlength="20" name="FirstName">
+								  </mat-form-field>
+								</div>
+								<div class="col-sm-4">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Middle Name" formControlName="MiddleName" maxlength="20">
+								  </mat-form-field>
+								</div>
+								<div class="col-sm-4">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Last Name" formControlName="LastName" maxlength="20">
+								  </mat-form-field>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-sm-3">
+									<mat-form-field>
+									  <mat-select formControlName="Gender" placeholder="Gender">
+									    <mat-option value="Male">Male</mat-option>
+									    <mat-option value="Female">Female</mat-option>
+									    <mat-option value="Transgender">Transgender</mat-option>
+									  </mat-select>
+									</mat-form-field>
+								</div>
+								<div class="col-sm-3">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Email" formControlName="Email">
+								  </mat-form-field>
+								</div>
+							</div>
+
+		</div>
+	</div>
+
+
+	<div class="pro-signup-bx white-bx-shadow mt-3">
+		<div class="pro-comn-hdr">
+			<h6>Address</h6>
+		</div>
+		<div class="pro-cont-body p-a-15">
+			<div class="row">
+								<div class="col-sm-6">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Address" formControlName="Address">
+								  </mat-form-field>
+								</div>
+								<div class="col-sm-6">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="City" formControlName="City">
+								  </mat-form-field>
+								</div>
+							</div>
+								<div class="row">
+								<div class="col-sm-6">
+									<mat-form-field>
+											<mat-select placeholder="State" name="State" formControlName="State">
+													<mat-option *ngFor="let state of StateList" [value]="state.Id">
+														{{state.StateName}}
+													</mat-option>
+												</mat-select>
+									</mat-form-field>
+								</div>
+								<div class="col-sm-6">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Zip" formControlName="Zip" maxlength="7">
+								  </mat-form-field>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-sm-6">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Phone" formControlName="Phone" [textMask]="{mask: mask}">
+								  </mat-form-field>
+								</div>
+								<div class="col-sm-6">
+									<mat-form-field class="example-full-width">
+								    <input matInput placeholder="Fax" formControlName="Fax" [textMask]="{mask: mask}">
+								  </mat-form-field>
+								</div>
+							</div>
+		</div>
+	</div> 
+
+	<div class="pro-signup-bx white-bx-shadow mt-3">
+		<div class="pro-comn-hdr">
+			<h6>Upload Photo</h6>
+		</div>
+		<div class="pro-cont-body p-a-15">
+			
+							<!-- <div class="pro-cont-body p-a-15">
+								  <figure>
+											<img src="{{currentAdminImage}}" alt="" />
+										</figure>
+									<div class="row">
+										<div class="col-sm-12">
+											<div class="drag-pic-bx">
+												<div class="row">
+													<div class="col-sm-9 col-md-7 col-lg-6">
+														<img-cropper  [image]="data1" [settings]="cropperSettings1" (onCrop)="cropped($event)">
+														</img-cropper>
+													</div>
+													<div class="col-sm-3 col-md-5 col-lg-6 upload-pic-done">
+														<span class="result" *ngIf="data1.image">
+															<img formControlName="imageAdmin" [src]="data1.image" [width]="cropperSettings1.croppedWidth" [height]="cropperSettings1.croppedHeight">
+														</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> -->
+
+								<div class="pro-cont-body p-a-15">
+								  <figure>
+											<img src="{{currentAdminImage}}" alt="" />
+										</figure>
+										<div class="upload-btn-cust">
+												<span>Choose Image File</span>
+												<input type="file" (change)="fileChangeEvent($event)" />
+ 										</div>
+								
+
+<div>
+  <image-cropper [imageChangedEvent]="imageChangedEvent"
+      [resizeToWidth]="128"
+      format="jpeg"
+      (imageCropped)="imageCropped($event)"
+      (imageLoaded)="imageLoaded()"
+      (loadImageFailed)="imageLoadFailed()"
+      style="max-height: 33vh"
+      [style.display]="cropperReady ? null : 'none'"
+  ></image-cropper>
+</div>
+<img [src]="croppedImage" />
+							
+		</div>
+	</div>
+	</div>
+
+
+	<div class="pro-signup-bx white-bx-shadow mt-3 ">
+			<div class="pro-comn-hdr ">
+				<h6>Pages Permission</h6>
+			</div>
+			<div class="pro-cont-body p-a-15 ">
+			
+
+					<div class="super-permiss-outer">
+						<ul class="super-per-page-listing">
+							<li *ngFor="let list of PermissionsList" >
+								  <mat-checkbox [value]="list.Id" *ngIf="list.Status=='Checked'" [checked]="true" (change)="OnToggleType($event) ">{{list.TabName}}</mat-checkbox>
+              <mat-checkbox [value]="list.Id" *ngIf="list.Status=='Unchecked'" (change)="OnToggleType($event) ">{{list.TabName}}</mat-checkbox>
+							</li>
+						</ul>
+					</div>
+
+
+			</div>
+		</div>
+
+
+	<div class="pro-signup-bx white-bx-shadow mt-3 "  *ngIf="PasswordBlock">
+			<div class="pro-comn-hdr ">
+				<h6>Create Password</h6>
+			</div>
+			<div class="pro-cont-body p-a-15 "  >
+				<div class="row ">   
+					<div class="col-sm-3 ">
+						<mat-form-field class="example-full-width ">
+							<input matInput placeholder="Enter Password " [type]="hide ? 'password' : 'text'" type="password" maxlength="50" formControlName="enterPassword"
+							 name="enterPassword" minlength="6" required>
+							<mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+							<mat-error *ngIf="RegisterAdminForm.controls['enterPassword'].hasError('minlength')">
+								Password must be at least 6 characters long.
+							</mat-error>
+						
+						</mat-form-field>
+					</div>
+					<div class="col-sm-3 " >
+						<mat-form-field class="example-full-width ">
+							<input matInput placeholder="Confirm Password " type="password" formControlName="confirmPassword" maxlength="20" name="confirmPassword"
+							 required >
+						<mat-error *ngIf="RegisterAdminForm.controls['confirmPassword'].hasError('confirmPassword')">
+						password mismatch!
+						</mat-error>
+						
+						</mat-form-field>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+		<div class=" mt-2">
+				<button mat-button class="pro-btn1"  (click)="RegisterAdminFormSubmit(RegisterAdminForm.value);" *ngIf="AddButton">Submit</button>
+				<button mat-button class="pro-btn1" (click)="UpdateAdmin(RegisterAdminForm.value);" *ngIf="UpdateButton">Update</button>
+				<button mat-button class="pro-btn1" type="button" (click)="Cancel()">Cancel</button>
+			</div>
+</form>
+</div>

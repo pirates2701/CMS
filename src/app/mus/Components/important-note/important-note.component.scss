@@ -1,0 +1,9 @@
+::ng-deep {
+    // .modal-content{ background:none !important; box-shadow: none !important;}
+    .modal-title{ display: inline-block;}
+    .modal-header{background-color: #2daae1;color: #fff;}
+    .modal-header .close{color: #fff;opacity: .9;}
+    .modal-content{ border:none;}
+    .pddng-extra{ padding: 26px 15px;}
+    //.cdk-overlay-pane{ height: auto !important;}
+}

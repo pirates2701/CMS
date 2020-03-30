@@ -1,0 +1,111 @@
+<form [formGroup]="addressInfo">
+  <div class="row">
+    <div class="col-sm-12">
+        <div class="save-btn-admin text-right mt-3">
+            <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+          <button class="pro-btn1" mat-button (click)="SaveAddressInfo()">Save</button>
+        </div>
+      <div class="pro-signup-bx white-bx-shadow mt-3">
+        <div class="pro-comn-hdr">
+          <h6>Address</h6>
+        </div>
+        <div class="pro-cont-body p-a-15">
+          
+          <div class="pro-form-sub-hdd">
+            <h6>Location Office 1</h6>
+          </div>
+          <div class="row">
+            <div class="col-sm-8">
+              <mat-form-field>
+                <input matInput placeholder="Put address of your office for Google Map location here" formControlName="location" name="location" autocorrect="off" autocapitalize="off"
+                 spellcheck="off" type="text" #search>
+              </mat-form-field>
+            </div>
+           
+            <div class="col-sm-6">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Office address" name="address1" formControlName="address1">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field>
+                <mat-select placeholder="State" name="state1" formControlName="state1">
+                  <mat-option *ngFor="let state of StateList" [value]="state.Id">
+                    {{state.StateName}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="City" name="city1" formControlName="city1">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Zip" name="zip1" formControlName="zip1">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Phone Number" name="phoneNumber1" [textMask]="{mask: mask}" formControlName="phoneNumber1">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Fax" name="fax1" [textMask]="{mask: mask}" formControlName="fax1">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="pro-form-sub-hdd mt-3">
+            <h6>Location Office 2</h6>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Office address" name="address2" formControlName="address2">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field>
+                <mat-select placeholder="State" name="state2" formControlName="state2">
+                  <mat-option *ngFor="let state of StateList" [value]="state.Id">
+                    {{state.StateName}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="City" name="city2" formControlName="city2">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Zip" name="zip2" formControlName="zip2">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Phone Number" name="phoneNumber2" [textMask]="{mask: mask}" formControlName="phoneNumber2">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <mat-form-field class="example-full-width">
+                <input matInput placeholder="Fax" name="fax2" [textMask]="{mask: mask}" formControlName="fax2">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="save-btn-admin text-right mt-3">
+              <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+            <button class="pro-btn1" mat-button (click)="SaveAddressInfo()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

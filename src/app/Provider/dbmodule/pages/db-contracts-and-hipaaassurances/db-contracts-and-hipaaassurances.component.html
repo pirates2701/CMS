@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="border-hdd">
+        <h2>Legal, Ethical and Payer Notices</h2>
+      </div>
+       <div class="white-bx-shadow p-a-15">
+        <div class="add-ann-listing-outer">
+          <ul class="add-ann-listing" *ngIf="noDataFlag">
+            <li *ngFor="let item of AnnouncementDataResult" class="add-ann-listing-outer-li">
+              <div>
+                <h6>{{item.Title}}</h6><h6>{{item.CreatedDate}}</h6>
+                <p class="fr-view fr-view-hgt" [innerHTML]="item.Content | safeHtml"></p>
+                <p>
+                  <button class="read-more-link" (click)="readmoreAnnouncements(item.Id)">Read more..</button>
+                </p>
+              </div>
+            </li>
+          </ul>
+          <ul class="add-ann-listing" *ngIf="!noDataFlag">
+            <li class="add-ann-listing-outer-li">
+            <p>No Data Found</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="border-hdd">
+        <h2>Announcements</h2>
+      </div>
+
+
+      <div class="white-bx-shadow p-a-15">
+        <div class="add-ann-listing-outer">
+          <ul class="add-ann-listing">
+            <li *ngFor="let item of AnnouncementDataResult" class="add-ann-listing-outer-li">
+              <div>
+                <h6>{{item.Title}}</h6>
+                <p class="fr-view fr-view-hgt" [innerHTML]="item.Content | safeHtml"></p>
+                <p>
+                  <button class="read-more-link" (click)="readmoreAnnouncements(item.Id)">Read more..</button>
+                </p>
+              </div>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+ -->

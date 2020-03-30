@@ -1,0 +1,19 @@
+@media (min-width: 768px) {
+    .height-30{
+        height: 30px;
+    }
+    .align-center{
+        display: flex;
+        align-items: center;
+    }
+    .col-sm-p-custom{
+        padding-left:0;
+        padding-right: 0;
+    }
+    
+}
+@media (max-width: 767px) {
+    .mt-25{
+        margin-top:25px;
+    }
+}

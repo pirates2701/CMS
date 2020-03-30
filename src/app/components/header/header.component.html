@@ -1,0 +1,510 @@
+<div class="tc-header {{headerClass}}">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-sm-3 col-md-2 col-lg-3 hdr-logo-outer">
+        <div class="hdr-logo">
+          <a>
+            <img src="assets/img/logo.png" alt="" />
+          </a>
+        </div>
+        <div class="hdr-logo-white">
+          <a [routerLink]="['/home']">
+            <img src="assets/img/logo-white.png" alt="" />
+          </a>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-12 col-md-10 col-lg-9">
+        <div class="tc-navigation">
+          <nav class="navbar">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false"
+                aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <i class="fa fa-navicon"></i>
+              </button>
+            </div>
+            <div id="navbar" class="navigation-bx navbar-collapse collapse">
+              <ul class="nav navbar-nav">
+                <li class="active" [routerLink]="['/home']">
+                  <a href="#mainhome">Home</a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Search
+                    <span class="caret"></span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li [routerLink]="['/mainhome']">
+                      <a href="#mainhome">Quick Search</a>
+                    </li>
+                    <li [routerLink]="['/searchresult']">
+                      <a href="#searchresult">Advanced Search</a>
+                    </li>
+                  </ul>
+                </li>
+                <!-- (click)="scrollTo('featuredScroll','#v-scrollable')" -->
+                <!--  -->
+                <li class="" [routerLink]="['/featuredtheapist']">
+                  <a href='#featuredtheapist'>Featured Therapists</a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Online Screening
+                    <span class="caret"></span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li [routerLink]="['/screeningandoutcomes']">
+                      <a title="Start Comprehensive Questionnaire" href='#screeningandoutcomes'>Start Comprehensive Questionnaire</a>
+                    </li>
+                    <!-- <li [routerLink]="['/screeningandoutcomes']">
+                      <a title="Start ACE Questionnaire" href='#screeningandoutcomes'>Start ACE Questionnaire</a>
+                    </li> -->
+                    <li (click)="ScreeningWithCode()">
+                      <a title="Use Code Given To You By Provider">Use Code Given To You By Provider</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Appointments
+                    <span class="caret"></span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li [routerLink]="['/BookInitialappointment']">
+                      <a title="Book Initial Appointment Now" href='#BookInitialappointment'>Book Initial Appointment Now</a>
+                    </li>
+                    <li [routerLink]="['/ManageAppointments']">
+                      <a title="Manage Appointment" href='#ManageAppointments'>Manage Appointment</a>
+                    </li>
+                  </ul>
+                </li>
+
+
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">articles
+                    <span class="caret"></span>
+                  </a>
+
+                  <ul class="dropdown-menu">
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#">Problems
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(20)'>anxiety</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('anxiety')">anxiety</a>
+                        </li>
+
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(21)'>depression</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('depression')">depression</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('bipolar')">bipolar</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('interpersonal-sensitivity')">interpersonal sensitivity</a>
+                        </li>
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('Obsessive-Personality-Disorder')">Obsessive Personality Disorder</a>
+                          </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(24)'>environmental sensitivity</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('environmental-sensitivity')">environmental sensitivity</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(25)'>changes in behavior</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('changes-in-behavior')">changes in behavior</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(26)'>changes personality</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('changes-personality')">changes personality</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(27)'>personality disorders</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('personality-disorders')">personality disorders</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(28)'>post-traumatic stress disorder (PTSD)</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('post-traumatic-stress-disorder-PTSD')">post-traumatic stress disorder (PTSD)</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(29)'>social anxiety disorder</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('social-anxiety-disorder')">social anxiety disorder</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(30)'>social withdrawal</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('social-withdrawal')">social withdrawal</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(31)'>addiction</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('addiction')">addiction</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(32)'>substance abuse</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('substance-abuse')">substance abuse</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(33)'>hypochondria</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('hypochondria')">hypochondria</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(34)'>aging</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('aging')">aging</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(35)'>abuse</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('abuse')">abuse</a>
+                        </li>
+
+
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#">Health Insurance
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('talking-to-your-Healthplan')">talking to your Healthplan</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(36)'>talking to you Healthplan</a> -->
+                        </li>
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('understanding-benefits')">understanding benefits</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(37)'>understanding benefits</a> -->
+                        </li>
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('whats-covered')">what’s covered</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(38)'>what’s covered</a> -->
+                        </li>
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('privacy-confidentiality-security')">privacy, confidentiality & security</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(39)'>privacy, confidentiality & security</a> -->
+                        </li>
+                        <li>
+                            <a tabindex="-1" (click)="OpenStaticPage('protected-health-information')">protected health information</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(40)'>protected health information</a> -->
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a title="Finding the right help" class="" tabindex="-1" href="#">Finding the right help
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('the-talking-cure')">the talking cure</a>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(41)'>the talking cure</a> -->
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(42)'>psychiatric medications</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('psychiatric-medications')">psychiatric medications</a>
+                        </li>
+                        <!-- <li> -->
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(43)'>physical health</a> -->
+                          <!-- <a tabindex="-1" (click)="OpenStaticPage('psychiatric-medications')">psychiatric medications</a>
+                        </li> -->
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(44)'>healthy behavior</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('healthy-behavior')">healthy behavior</a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li class="dropdown-submenu">
+                      <a class="" title="Treatment approaches" tabindex="-1" href="#">Treatment approaches
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(45)'>psychotherapy</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('psychotherapy')">psychotherapy</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(46)'>counseling</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('counseling')">counseling</a>
+                        </li>
+                        <li>
+                            <!-- <a tabindex="-1" (click)='OpenStaticPage(47)'>EMDR</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('EMDR')">EMDR</a>
+                        </li>
+                        <li>
+                            <!-- <a tabindex="-1" (click)='OpenStaticPage(48)'>family therapy</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('family-therapy')">family therapy</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(49)'>group therapy</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('group-therapy')">group therapy</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(50)'>hypnotherapy</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('hypnotherapy')">hypnotherapy</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(51)'>biofeedback</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('biofeedback')">biofeedback</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(52)'>psychoeducation</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('psychoeducation')">psychoeducation</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(53)'>support groups</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('support-groups')">support groups</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(54)'>psychiatric medications</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('psychiatric-medications')">psychiatric medications</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(55)'>cranial electrotherapy stimulation (CES)</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('cranial-electrotherapy-stimulation-CES')">cranial electrotherapy stimulation (CES)</a>
+                        </li>
+                      </ul>
+                    </li>
+
+
+
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#">Diagnosis
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(56)'>debate</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('debate')">debate</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(57)'>usefulness</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('usefulness')">usefulness</a>
+                        </li>
+                        <li>
+                          <!-- <a tabindex="-1" (click)='OpenStaticPage(58)'>harm</a> -->
+                          <a tabindex="-1" (click)="OpenStaticPage('harm')">harm</a>
+                        </li>
+                      </ul>
+                    </li>
+
+
+                    <!-- <li class="dropdown-submenu">
+                      <a class="" tabindex="-1">Personal Growth
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('positive-psychology')">positive psychology</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('happiness')">happiness</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('well-being')">well-being</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('analysis')">analysis</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('coaching')">coaching</a> 
+                        </li>
+
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1"> Family & Parenting
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('communication')">communication</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('house-rules')">house rules</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('when-to-get-help')">when to get help</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('fa-abuse')">FA abuse</a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#">Relationships
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('relationship-success')">relationship success</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('relationships-communication')">relationships communication</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('romantic-love')">romantic love</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('difference-between-men-and-women')">difference between men and women</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('transgender')">transgender</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#"> Talking to
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('talking-to-your-physician')">talking to your physician</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('talking-to-your-therapist')">talking to your therapist</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('talking-to-a-friend')">talking to a friend</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('talking-to-a-family-member')">talking to a family member</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('Talking-to-transgender')">Talking to transgender</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a class="" tabindex="-1" href="#"> Crisis & emergency
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('police-911')">police/911</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('crisis-services')">crisis services</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('crisis-hotline')">crisis hotline</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('psychiatric-hospitals')">psychiatric hospitals</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('residential-treatment')">residential treatment</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                      <a title="Adolescent crisis intervention" class="" tabindex="-1" href="#"> Adolescent crisis intervention
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('wilderness-programs')">wilderness programs</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('adventure-programs')">adventure programs</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('outdoor-education')">outdoor education</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('boarding-schools')">boarding schools</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('military-schools')">military schools</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('boot-camps')">boot camps</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('ACI-residential-treatment')">ACI residential treatment</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('residential-treatment-boarding-schools')">residential treatment boarding schools</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('psychiatric-hospitals')">psychiatric hospitals</a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li class="dropdown-submenu">
+                      <a class="" title="Evaluation & assessment" tabindex="-1" href="#"> Evaluation & assessment
+                        <span class="caret"></span>
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('neuropsychological')">neuropsychological</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('psychological')">psychological</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('educational')">educational</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('forensic')">forensic</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('substance-use')">substance use</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('child-custody')">child custody</a>
+                        </li>
+                        <li>
+                          <a tabindex="-1" (click)="OpenStaticPage('competency')">competency</a>
+                        </li>
+
+                      </ul>
+                    </li> -->
+                  </ul>
+                </li>
+
+
+                <li class="" [routerLink]="['/bloglist']">
+                  <a href="#bloglist">Blog</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<dialog-content-example #TemplateArticles>
+  <h2 mat-dialog-title>Articles</h2>
+  <!-- <mat-dialog-content>Are you sure?</mat-dialog-content> -->
+  <mat-dialog-actions>
+    <!-- <button mat-button (click)="closeTermsOfUse()" >Close</button> -->
+    <!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+    <!-- <button mat-button [mat-dialog-close]="true">Yes</button> -->
+  </mat-dialog-actions>
+</dialog-content-example>
+<dialog-content-example #TemplateBlog>
+  <h2 mat-dialog-title>Blog</h2>
+  <!-- <mat-dialog-content>Are you sure?</mat-dialog-content> -->
+  <mat-dialog-actions>
+    <!-- <button mat-button (click)="closeWebsitePolicy()">Close</button> -->
+    <!-- The mat-dialog-close directive optionally accepts a value as a result for the dialog. -->
+    <!-- <button mat-button [mat-dialog-close]="true">Yes</button> -->
+  </mat-dialog-actions>
+</dialog-content-example>
+<dialog-content-example #TemplateScreeningWithoutCode>
+  <div class="iframe-dailog-hdd">
+    <h2 mat-dialog-title>Start Comprehensive Questionnaire</h2>
+  </div>
+  <iframe class="web-frame-first" width="100%" height="502px" src="https://www.lightq.co/takescreening">
+  </iframe>
+</dialog-content-example>
+<app-extralarge-dialog #extralargeDiagTemplate>
+  <iframe class="web-frame-first" width="100%" height="592px" src="https://www.lightq.co/takescreening?code=asdf123">
+  </iframe>
+</app-extralarge-dialog>
+
+
+<dialog-content-example #largeDialog>
+  <div class="iframe-dailog-hdd">
+    <h2 mat-dialog-title>Large dialog</h2>
+  </div>
+</dialog-content-example>

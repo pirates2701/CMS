@@ -1,0 +1,560 @@
+<app-header></app-header>
+<button [routerLink]="['/providerhome']" class="goto-btn" mat-button>Provider Page
+  <i class="fa fa-arrow-right"></i>
+</button>
+
+
+
+<div class="frontend-content-area">
+  <div id="v-scrollable" class="scrollable section">
+    <!-- ng2-scrollable (elementVisible)="scrollEvent()" -->
+    <section class="home-banner-sec">
+      <div class="container">
+        <h1>How to Find a Therapist or Counselor</h1>
+        <div class="row">
+          <div class="col-xs-12 col-sm-12 home-banner-slider">
+            <ul class="home-serv-list">
+              <li>
+                <!-- <div class="home-banner-slider-in" (click)='OpenStaticPage(1)'> -->
+                <div class="home-banner-slider-in" (click)="OpenStaticPage('Finding-a-Therapist')">
+                  <div class="home-slider-img">
+                    <img src="assets/img/ban-provider-2.png" alt="" />
+                  </div>
+                  <p>Finding a Therapist or Counselor</p>
+                </div>
+              </li>
+
+              <li>
+                <!-- <div class="home-banner-slider-in" (click)='OpenStaticPage(2)'> -->
+                <div class="home-banner-slider-in" (click)="OpenStaticPage('No-Cost-Screening')">
+                  <div class="home-slider-img">
+                    <img src="assets/img/ban-provider-4.png" alt="" />
+                  </div>
+                  <p>No-Cost Screening</p>
+                </div>
+              </li>
+              <li>
+                <!-- <div class="home-banner-slider-in" (click)='OpenStaticPage(3)'> -->
+                <div class="home-banner-slider-in" (click)="OpenStaticPage('Book-Initial-Appointment-Now')">
+                  <div class="home-slider-img">
+                    <img src="assets/img/ban-provider-5.png" alt="" />
+                  </div>
+                  <p>Book Initial Appointment Now</p>
+                </div>
+              </li>
+              <li>
+                <!-- <div class="home-banner-slider-in" (click)='OpenStaticPage(100)'> -->
+                <div class="home-banner-slider-in" (click)="OpenStaticPage('Urgent-Appointments')">
+                  <div class="home-slider-img">
+                    <img src="assets/img/ban-provider-urgent.png" alt="" />
+                  </div>
+                  <p>Urgent Appointments</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-ban-search" id="QuickSearch">
+      <div class="container">
+        <div class="home-search-banner-outer">
+          <div class="home-ban-search-bx">
+            <!-- Listing start -->
+            <h6>Locate a Provider by Name</h6>
+
+            <!-- Listing End -->
+            <!--need to comment -->
+            <!-- <h6>Quick Search -- Find a Therapist, Counselor, Nurse Practitioner, Psychologist or Psychiatrist</h6> -->
+            <!--need to comment -->
+            <div class="search-ban-in">
+              <form [formGroup]="QuickSearch" (ngSubmit)="QuickSearchSubmit(QuickSearch.value)">
+                <div class="search-col search-col-1">
+                  <!-- <figure class="get-loc-icon">
+                  <img src="assets/img/get-location-icon.png" alt="" />
+                </figure> -->
+                  <!-- <input placeholder="search for location" name="location" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" class="form-control" #search [formControl]="searchControl"> -->
+                  <!-- <input  type="text" class="form-control" placeholder="ZipCode" [(ngModel)]="ZipCode" formControlName="ZipCode"> -->
+                  <mat-form-field class="example-full-width">
+                    <input matInput type="text" placeholder="First Name" formControlName="FirstName" maxlength="20">
+                  </mat-form-field>
+                </div>
+                <div class="search-col search-col-1">
+                  <!-- <figure class="get-loc-icon">
+                  <img src="assets/img/get-location-icon.png" alt="" />
+                </figure> -->
+                  <!-- <input placeholder="search for location" name="location" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" class="form-control" #search [formControl]="searchControl"> -->
+                  <!-- <input  type="text" class="form-control" placeholder="ZipCode" [(ngModel)]="ZipCode" formControlName="ZipCode"> -->
+                  <mat-form-field class="example-full-width">
+                    <input matInput type="text" placeholder="Last Name" formControlName="LastName" maxlength="20">
+                  </mat-form-field>
+                </div>
+                <!--need to comment -->
+                <!-- <div class="search-col search-col-1">
+                  <mat-form-field class="example-full-width">
+                    <input matInput type="text" placeholder="ZipCode" formControlName="ZipCode" maxlength="6">
+                  </mat-form-field>
+                </div>
+                <div class="search-col search-col-2">
+                  <div>
+                    <mat-form-field class="example-full-width">
+                      <input matInput placeholder="Problem" maxlength="20" aria-label="Problem" [matAutocomplete]="autoProblems" [(ngModel)]="InsuranceModel" [formControl]="ProblemListData" style="color:black" formControlName="InsuranceModel">
+                      <mat-autocomplete #autoProblems="matAutocomplete">
+                        <mat-option *ngFor="let item of filteredProblems | async" [value]="item.MasterName">
+                          <span>{{ item.MasterName }}</span>
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="search-col search-col-3">
+                  <mat-form-field class="example-full-width">
+                    <input matInput placeholder="Insurance" maxlength="20" aria-label="Insurance" [(ngModel)]="MasterNameModel" [matAutocomplete]="autoInsurance"
+                      [formControl]="InsuranceListData" style="color:black" formControlName="MasterNameModel">
+                    <mat-autocomplete #autoInsurance="matAutocomplete">
+                      <mat-option *ngFor="let item of insuranceDropdown | async" [value]="item.MasterName">
+                        <span>{{ item.MasterName }}</span>
+                      </mat-option>
+                    </mat-autocomplete>
+                  </mat-form-field>
+                </div> -->
+                <!--need to comment -->
+                <!-- <div class="search-col search-col-1 gotosearch-now">
+                 
+                </div> -->
+                <div class="search-ban-submit">
+                  <input type="submit">
+                  <!-- [routerLink]="['/searchresult']" -->
+                </div>
+
+              </form>
+            </div>
+            <div>
+            </div>
+          </div>
+
+
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <section class="home-featured-theapist text-center" id='featuredtheapist'>
+      <div class="container">
+        <div class="home-page-options-bx">
+          <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/providerlisting']">View all Counselors &
+            Therapists</button>
+          <!-- <button class="pro-btn1 mat-button" mat-button="" onClick="window.open('http://panicandanxietyclinic.com')">View
+            all Group Practices</button> -->
+            <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/GroupListing']">View
+              all Group Practices</button>
+        </div>
+
+        <div class="home-ban-search-bx2">
+          <!-- Listing start -->
+          <h6>Locate Provider by</h6>
+          <div class="new-search-listing">
+            <ul>
+              <li>City & zip code</li>
+              <li>Problem</li>
+              <li>Type of service</li>
+              <li>Specialty</li>
+              <li>Office hours</li>
+              <li>Insurance</li>
+              <li>Out of pocket</li>
+              <li>Language</li>
+            </ul>
+            <button class="pro-btn1" mat-button [routerLink]="['/searchresult']">Go to Advanced Search -></button>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+      <div class="container wow fadeIn">
+        <div class="border-hdd-center">
+          <h2>Featured Therapists & Counselors</h2>
+          <h3>Read our interview</h3>
+        </div>
+        <!-- <div class="clearfix"></div> -->
+        <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+          <ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of TherapistList">
+            <div class="row text-center hf-theapist-bx-main-outer" (click)='FullTherapist(item.Id,item.Url)'>
+
+              <div class="hf-theapist-bx nw-search-body-count">
+                <figure>
+                  <img src="{{item.Photo}}" alt="" />
+                </figure>
+                <h4>{{item.Name}}</h4>
+                <div class="pera-graph fr-view" [innerHTML]="item.About | safeHtml"></div>
+              </div>
+            </div>
+          </ngx-tile>
+          <button NgxCarouselPrev class="leftRs">
+            <i class="fa fa-angle-left"></i>
+          </button>
+          <button NgxCarouselNext class="rightRs">
+            <i class="fa fa-angle-right"></i>
+          </button>
+        </ngx-carousel>
+        <!-- <ngu-carousel #myCarousel [inputs]="carouselTile" [dataSource]="carouselTileItems">
+            <ngu-tile *nguCarouselDef="let item; let i = TherapistList">
+           
+              <ngu-carousel #myCarousel [inputs]="carouselTile" (carouselLoad)="carouselTileLoad(i)" [dataSource]="carouselTiles[i]">
+                <ngu-tile *nguCarouselDef="let item; let j = TherapistList">
+                  <div class="tile" [style.background]="'url(' + item + ')'" style="min-height: 200px">
+                    <h1>{{j}}</h1>
+                  </div>
+                </ngu-tile>
+                <button NguCarouselPrev class="leftRs" [style.opacity]="myCarousel.isFirst ? 0.5:1">&lt;</button>
+                <button NguCarouselNext class="rightRs" [style.opacity]="myCarousel.isLast ? 0.5:1">&gt;</button>
+                <ul class="myPoint" NguCarouselPoint>
+                  <li *ngFor="let j of myCarousel.pointNumbers; let j = index" [class.active]="j==myCarousel.activePoint" (click)="myCarousel.moveTo(j)"
+                    [style.background]="'url(' + carouselTileItems[j] + ')'"></li>
+                </ul>
+              </ngu-carousel>
+           
+            </ngu-tile>
+            <button NguCarouselPrev class="leftRs" [style.opacity]="myCarousel.isFirst ? 0.5:1">&lt;</button>
+            <button NguCarouselNext class="rightRs" [style.opacity]="myCarousel.isLast ? 0.5:1">&gt;</button>
+            <ul class="myPoint" NguCarouselPoint>
+              <li *ngFor="let i of myCarousel.pointNumbers; let i = index" [class.active]="i==myCarousel.activePoint" (click)="myCarousel.moveTo(i)"
+                [style.background]="'url(' + carouselTileItems[i] + ')'"></li>
+            </ul>
+          </ngu-carousel> -->
+      </div>
+    </section>
+    <div class="clearfix"></div>
+    <section class="home-book-app-sec" id="BookInitialappointment">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <div class="row">
+              <div class="col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7 wow fadeInRight">
+                <img src="assets/img/home-book-appoint.png" alt="" />
+              </div>
+              <div class=" col-sm-7 col-sm-pull-5 col-lg-5 col-lg-pull-5 wow fadeInLeft">
+                <div class="border-hdd">
+                  <h2>Initial Consultation</h2>
+                  <h3>Book Now</h3>
+                </div>
+                <p>You may book your first appointment now. The provider will call you to confirm the appointment. They
+                  may
+                  give you an access code or send you an online screening by text of email.</p>
+                <button class="pro-btn1" mat-button (click)="ProvidersWithOnlineApp()">Fetch Provider List</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-book-app-sec home-book-app-sec2" id="ManageAppointments">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <div class="row">
+              <div class=" col-sm-5 col-lg-5 wow fadeInRight">
+                <img src="assets/img/home-book-appoint2.png" alt="" />
+              </div>
+              <div class=" col-sm-7 col-lg-6 col-lg-offset-1 wow fadeInLeft">
+                <div class="border-hdd">
+                  <h2>Manage Appointments</h2>
+                  <h3>Schedule/Cancel Appointments with Providers who offer Online Scheduling</h3>
+                </div>
+                <p>Find a Provider who Allows Existing Clients and Patients to Schedule their Appointment.</p>
+                <button class="pro-btn1" mat-button (click)="ProvidersWithOnlineApp()">Fetch Provider List</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="useful-valid-sec" id="screeningandoutcomes">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <div class="row">
+              <div class=" col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7 wow fadeInRight">
+                <img src="assets/img/chart-pic.png" alt="" />
+              </div>
+              <div class=" col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 wow fadeInLeft">
+                <div class="border-hdd">
+                  <h2>Screening & Outcomes</h2>
+                  <h3>We Offer Valid Screening and Progress Measures</h3>
+                </div>
+                <ol>
+                  <li>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden
+                    that
+                    you can give to your physician or a mental health professional.</li>
+                  <li>Screening for Adverse Childhood Experience (ACE) that can cause health problems, substance abuse,
+                    emotional
+                    and relationship difficulty.</li>
+                </ol>
+                <p>Write down your access code and share with any provider on this site.
+                  <small>(Providers cannot retrieve your code if you lose it.)</small>
+                </p>
+                <!-- <a  href="https://lightq.co/AnonymousQuestionnaire"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a> -->
+                <button class="pro-btn1" mat-button [routerLink]="['/AnonymousQuestionnaire']">Comprehensive Screening</button>
+                <!-- <a href="https://lightq.co/AnonymousQuestionnaireACE"><button class="pro-btn1" mat-button>Adverse Childhood Experience</button></a> -->
+                <button class="pro-btn1" mat-button [routerLink]="['/Screening']">Use Provider Access Code for
+                  Screening</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-blog">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-8 col-md-offset-2">
+            <div class="border-hdd-center primary-hdd">
+              <h2>Good Blogs</h2>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+							<ngx-tile NgxCarouselItem *ngFor="let tile of carouselTileOneItems; let i = index;">
+							<div class="wBg">
+								<div class="home-slider-img tile" [style.background]="'url(' + tile.img + ')'">
+								</div>
+								
+			<div class=" search-result-bx-outer">
+									<div class="search-result-bx">
+										<figure>
+											<img src="assets/img/search-result-pic-2.jpg" alt="" />
+										</figure>
+										<div class="search-result-bx-body">
+											<h6>{{tile.text}}</h6>
+											<small>{{tile.text}}</small>
+											<span>{{tile.text}}</span>
+											<p>{{tile.text}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							</ngx-tile>
+							<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
+							<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
+							</ngx-carousel> -->
+          <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+            <ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:200">
+              <div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
+                <div class="blog-bx-hdr">
+                  <div class="blog-bx-hdr-name">
+                    <div class="blog-name-left">
+                      <figure>
+                        <a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+                      </figure>
+                      <p>{{item.Name}}</p>
+                    </div>
+                    <div class="blog-name-right">
+                     
+                      <p>{{item.letters}}</p>
+                    </div>
+                  </div>
+                  <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+                  
+                </div>
+                <div class="blog-bx-body nw-search-body-count no-margn">
+                  <h6>{{item.Title}}</h6>
+                  <div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+                  <figure>
+                    <img src="{{item.ImagePath}}" alt="" />
+                  </figure>
+                </div>
+                <div class="blog-bx-ftr">
+                  <button (click)="Share(item.Id)">
+                    <i class="fa fa-share-alt"></i>Share</button>
+                  <button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read more..</button>
+                </div>
+              </div>
+            </ngx-tile>
+            <button NgxCarouselPrev class="leftRs">
+              <i class="fa fa-angle-left"></i>
+            </button>
+            <button NgxCarouselNext class="rightRs">
+              <i class="fa fa-angle-right"></i>
+            </button>
+          </ngx-carousel>
+          <!-- <div class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:6">
+					<div class="blog-bx">
+						<div class="blog-bx-hdr">
+							<div class="blog-bx-hdr-name">
+								<div class="blog-name-left">
+									<figure>
+										<img src="assets/img/blog-dp-1.jpg" alt="" />
+									</figure>
+									<p>{{item.Name}}</p>
+								</div>
+								<div class="blog-name-right">
+									<p>{{item.degreename}}</p>
+								</div>
+							</div>
+							<small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+						</div>
+						<div class="blog-bx-body">
+							<h6>{{item.Title}}</h6>
+							<p>{{item.Description | slice:0:100}}</p>
+							<figure>
+								<img src="assets/img/blog-1.jpg" alt="" />
+							</figure>
+						</div>
+						<div class="blog-bx-ftr">
+							<button>
+								<i class="fa fa-share-alt"></i>Share</button>
+							<button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
+						</div>
+					</div>
+				</div> -->
+        </div>
+      </div>
+    </section>
+    <section class="home-our-providers">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="border-hdd-center primary-hdd">
+              <h2>Our Providers</h2>
+            </div>
+          </div>
+        </div>
+      <!-- <div class="home-our-providers-pic-blk">
+      <div class="hm-pro-pic medium-pic">
+        <img src="assets/img/provider-pic-2.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic">
+        <img src="assets/img/provider-pic-3.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic xs-small-pic">
+        <img src="assets/img/provider-pic-4.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic large-pic color-pic">
+        <img src="assets/img/provider-pic-1.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic medium-pic">
+        <img src="assets/img/provider-pic-5.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic">
+        <img src="assets/img/provider-pic-3.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic xs-small-pic">
+        <img src="assets/img/provider-pic-6.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic ">
+        <img src="assets/img/provider-pic-8.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic large-pic ">
+        <img src="assets/img/provider-pic-7.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic medium-pic">
+        <img src="assets/img/provider-pic-9.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic ">
+        <img src="assets/img/provider-pic-7.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic xs-small-pic">
+        <img src="assets/img/provider-pic-3.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic color-pic">
+        <img src="assets/img/provider-pic-11.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic large-pic">
+        <img src="assets/img/provider-pic-1.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic medium-pic">
+        <img src="assets/img/provider-pic-2.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic">
+        <img src="assets/img/provider-pic-9.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic xs-small-pic">
+        <img src="assets/img/provider-pic-4.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic color-pic">
+        <img src="assets/img/provider-pic-10.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic large-pic">
+        <img src="assets/img/provider-pic-1.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic medium-pic">
+        <img src="assets/img/provider-pic-4.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic">
+        <img src="assets/img/provider-pic-6.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic xs-small-pic">
+        <img src="assets/img/provider-pic-4.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic small-pic">
+        <img src="assets/img/provider-pic-5.jpg" alt="" />
+      </div>
+      <div class="hm-pro-pic large-pic color-pic">
+        <img src="assets/img/provider-pic-7.jpg" alt="" />
+      </div>
+    </div> -->
+      <div class="loaction-map">
+        <!-- <iframe width="100%" height="300" src="https://maps.google.com/maps?width=100%&amp;height=600&amp;hl=en&amp;q=1%20Grafton%20Street%2C%20Dublin%2C%20Ireland+(My%20Business%20Name)&amp;ie=UTF8&amp;t=&amp;z=14&amp;iwloc=B&amp;output=embed"
+       frameborder="0" scrolling="no" marginheight="0" marginwidth="0">
+        <a href="https://www.maps.ie/create-google-map/">Create Google Map</a>
+      </iframe> -->
+        <!-- <agm-map [latitude]="lat" [longitude]="lng">
+        <agm-marker [latitude]="lat" [longitude]="lng"></agm-marker> -->
+
+        <div class="form-group loc-search-input">
+          <input placeholder="Put an address for Google Maps here." autocorrect="off" autocapitalize="off"
+            spellcheck="off" type="text" class="form-control" #searchmap [formControl]="searchMapControl">
+        </div>
+        <agm-map [latitude]="lat" [longitude]="lng" [zoom]="zoom" [disableDefaultUI]="false" [zoomControl]="true">
+          <agm-marker *ngFor="let m of markers" [latitude]="m.lat" [longitude]="m.lng" [markerDraggable]="m.draggable">
+            <agm-info-window>
+              <strong>{{m.label}}</strong>
+            </agm-info-window>
+          </agm-marker>
+        </agm-map>
+        <!--<agm-map [latitude]="latitude" [longitude]="longitude" [scrollwheel]="false" [zoom]="zoom">
+        <agm-marker [latitude]="latitude" [longitude]="longitude"></agm-marker>
+      </agm-map>-->
+      </div>
+    </section>
+  </div>
+</div>
+<app-footer></app-footer>
+<dialog-content-example #TemplateScreeningWithoutCode>
+  <div class="iframe-dailog-hdd">
+    <h2 mat-dialog-title>No Cost Screening</h2>
+  </div>
+  <iframe class="web-frame-first" width="100%" height="502px" src="https://www.lightq.co/takescreening">
+  </iframe>
+</dialog-content-example>
+
+<!--<dialog-content-example #TemplateShare>
+	<div class="login-dailog-logo text-center dlg-cls-ui">
+		<i class="popup-cls fa fa-close" (click)="Close()"></i>
+		<img src="assets/img/logo.png" alt="" />
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body">
+			<div class="border-hdd hdd-color-black">
+				<h2>Share Blog</h2>
+			</div>
+			<div  style="color:red">Email is not registered</div>
+		
+				<div class="lgn-input-bx">
+				
+          <mat-form-field class="example-full-width">
+						<input matInput placeholder="Fill your email"  [(ngModel)]="ShareBlogEmail"  required>
+					</mat-form-field>
+				
+				</div>
+				<p>Enter an email to share the blog</p>
+				<button mat-button class="pro-btn1" (click)="SendEmail()">Send</button>
+		
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>-->
+
+<app-shareblogform #TemplateShare>
+</app-shareblogform>
+<app-signup-popup #signupPopup></app-signup-popup>

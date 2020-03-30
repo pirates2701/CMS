@@ -1,0 +1,419 @@
+<app-header></app-header>
+<div class="frontend-content-area">
+<section class="inner-page light-bg-color search-result-page" id="searchresult">
+	<div class="container">
+	<!-- 	<div class="row front-bread-crubms mb-2">
+			<div class="col-sm-12">
+				<div class="pro-cont-bx white-bx-shadow">
+					<ul>
+						<li><a [routerLink]="['/home']"><i class="fa fa-home"></i></a></li>
+						<li class="active"><a href="#">Search Result</a></li>
+					</ul>
+				</div>
+			</div>
+		</div> -->
+		<div class="row">
+			<div class="col-xs-12 col-sm-4 col-md-3">
+				<div class="search-pro-outer" [ngClass]="{'search-result-open && (CloseFilters)': opensearchclass}">
+					<div class="search-pro-flitr-hdd">
+						<div class="search-pro-flitr-hdd-in" (click)="showfilter()">
+							
+							<h6>Search Tab ></h6>
+							<i class="fa fa-filter"></i>
+						</div>
+					</div>
+					<div class="search-sidebar-body">
+						<div class="search-sidebar-blk">
+							<div class="search-sidebar-hdr-filter text-center">
+								<!-- <button class="pro-btn1" mat-button (click)='GetFilteredProviderList()'>Update Filters</button> -->
+								<p (click)='ClearFilter()'>Clear Filters</p>
+							</div>
+							<div class="panel-group pro-accordion" id="accordion">
+								<!-- Location filter start -->
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="LocationMenu = !LocationMenu" [ngClass]="(LocationMenu===false)?'collapsed':''" matTooltip="Location">Location</a>
+										</h4>
+									</div>
+									<div id="Location" [ngClass]="(LocationMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<form [formGroup]="LocationSearch" (ngSubmit)="LocationSearchSubmit(LocationSearch.value)">
+												
+												<div class="white-bg-input">
+													<mat-form-field class="example-full-width">
+													<input matInput type="text" placeholder="State" formControlName="State">
+													</mat-form-field>
+												</div>
+												<div class="white-bg-input mt-1">
+													<mat-form-field class="example-full-width">
+													<input matInput type="text" placeholder="City" formControlName="City">
+													</mat-form-field>
+												</div>
+												<div class="white-bg-input mt-1">
+													<mat-form-field class="example-full-width">
+													<input matInput type="text" placeholder="Zip" formControlName="Zip">
+													</mat-form-field>
+												</div>
+												
+												<div class="search-ban-submit mt-1 mb-1 text-right btn-full">
+													<button mat-button class="pro-btn1">Search by Location</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+								<!-- Location filter end -->
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="ageMenu = !ageMenu" [ngClass]="(ageMenu===false)?'collapsed':''"  matTooltip="Age">Populations served</a>
+										</h4>
+									</div>
+									<div id="Age" [ngClass]="(ageMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+											<!-- <div id="Age" class="panel-collapse collapse in" > -->
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Age">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="CommonProblemsMenu = !CommonProblemsMenu" [ngClass]="(CommonProblemsMenu===false)?'collapsed':''" matTooltip="Common Problems">Common Problems</a>
+										</h4>
+									</div>
+									<div id="CommonProblems" [ngClass]="(CommonProblemsMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<!-- <div class="inside-sidebar-search">
+													<input type="search" class="form-control" placeholder="Search for Problem">
+											</div> -->
+											<ul class="search-check-list" *ngFor="let item of CommonProblems">
+												<li [value]="item.MasterCode" *ngIf="item.MasterCode == ProblemMasterCodeData">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" [checked]="true" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+												<li [value]="item.MasterCode" *ngIf="item.MasterCode != ProblemMasterCodeData">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<!-- less common problems start -->
+								<!-- <div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="UncommonProblemsMenu = !UncommonProblemsMenu" [ngClass]="(UncommonProblemsMenu===false)?'collapsed':''" matTooltip="Less Common Problems">Less Common Problems</a>
+										
+										</h4>
+									</div>
+									<div id="UncommonProblems"  [ngClass]="(UncommonProblemsMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of UncommonProblems">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div> -->
+								<!-- less common problems end -->
+								<!-- Social & Relationship start -->
+								<!-- <div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="SocialProblemsMenu = !SocialProblemsMenu" [ngClass]="(SocialProblemsMenu===false)?'collapsed':''" matTooltip="Couples, Family and Social Problems">Social & Relationship</a>
+										
+										</h4>
+									</div>
+									<div id="SocialProblems"  [ngClass]="(SocialProblemsMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of SocialProblems">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div> -->
+								<!-- Social & Relationship end -->
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="AvailiabilityDayMenu = !AvailiabilityDayMenu" [ngClass]="(AvailiabilityDayMenu===false)?'collapsed':''">Usual appointment days</a>
+										</h4>
+									</div>
+									<div id="AvailiabilityDay" [ngClass]="(AvailiabilityDayMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of AvailiabilityDay">
+												<li [value]="item.Id">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.Id" (change)="ToggleDaysHours($event,item.Id,item.Days,1)">{{item.Days}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="AvailiabilityHoursMenu = !AvailiabilityHoursMenu" [ngClass]="(AvailiabilityHoursMenu===false)?'collapsed':''" matTooltip="Availiability Hours">Usual office hours</a>
+										</h4>
+									</div>
+									<div id="AvailiabilityHours" [ngClass]="(AvailiabilityHoursMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of AvailiabilityHours">
+												<li [value]="item.Id">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.Id" (change)="ToggleDaysHours($event,item.Id,item.Hours,0)">{{item.Hours}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="CashOnlyMenu = !CashOnlyMenu" [ngClass]="(CashOnlyMenu===false)?'collapsed':''" matTooltip="Pay by Cash">Pay by Cash</a>
+										</h4>
+									</div>
+									<div id="CashOnly"  [ngClass]="(CashOnlyMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of CashOnly">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="GenderMenu = !GenderMenu" [ngClass]="(GenderMenu===false)?'collapsed':''" matTooltip="Gender">Provider Gender</a>
+										</h4>
+									</div>
+									<div id="Gender" [ngClass]="(GenderMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Gender">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<!-- <div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="LengthOfAppointmentMenu = !LengthOfAppointmentMenu"  [ngClass]="(LengthOfAppointmentMenu===false)?'collapsed':''" matTooltip="Length Of Appointment">Appointment Length</a>
+										</h4>
+									</div>
+									<div id="LengthOfAppointment" [ngClass]="(LengthOfAppointmentMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of LengthOfAppointment">
+												<li [value]="item.MasterCode">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div> -->
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="SkillsMenu = !SkillsMenu" [ngClass]="(SkillsMenu===false)?'collapsed':''" matTooltip="Skills">Skills</a>
+										</h4>
+									</div>
+									<div id="Skills"  [ngClass]="(SkillsMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Skills">
+												<li [value]="item.MasterCode">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="TypeOfServiceMenu = !TypeOfServiceMenu" [ngClass]="(TypeOfServiceMenu===false)?'collapsed':''" matTooltip="Type Of Service">Type Of Service</a>
+										</h4>
+									</div>
+									<div id="TypeOfService" [ngClass]="(TypeOfServiceMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of TypeOfService">
+												<li [value]="item.MasterCode">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="UrgencyMenu = !UrgencyMenu" [ngClass]="(UrgencyMenu===false)?'collapsed':''" matTooltip="Urgency">Urgency</a>
+										</h4>
+									</div>
+									<div id="Urgency"  [ngClass]="(UrgencyMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Urgency">
+												<li [value]="item.MasterCode">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="InsuranceMenu = !InsuranceMenu" [ngClass]="(InsuranceMenu===false)?'collapsed':''" matTooltip="Insurance">Insurance</a>
+										</h4>
+									</div>
+									<div id="Insurance" [ngClass]="(InsuranceMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Insurance">
+												<li [value]="item.MasterCode" *ngIf="item.MasterCode==InsuranceMasterCodeData">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" [checked]="true" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+												<li [value]="item.MasterCode" *ngIf="item.MasterCode!=InsuranceMasterCodeData">
+													<mat-checkbox [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="LanguageMenu = !LanguageMenu" [ngClass]="(LanguageMenu===false)?'collapsed':''" matTooltip="Language">Language</a>
+										</h4>
+									</div>
+									<div id="Language" [ngClass]="(LanguageMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Language">
+												<li [value]="item.MasterCode">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+									
+									
+								</div>
+								<!-- <div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="LicensedAsMenu = !LicensedAsMenu" [ngClass]="(LicensedAsMenu===false)?'collapsed':''" matTooltip="LicensedAs">Provider License</a>
+										</h4>
+									</div>
+									<div id="LicensedAs"  [ngClass]="(LicensedAsMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of LicensedAs">
+												<li [value]="item.MasterCode">
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+									
+									
+								</div> -->
+
+
+								<!-- Scheduling start -->
+								<!-- <div class="panel panel-default">
+									<div class="">
+										<h4 class="panel-title">
+										<a (click)="SchedulingMenu = !SchedulingMenu" [ngClass]="(SchedulingMenu===false)?'collapsed':''" matTooltip="Scheduling">Scheduling</a>
+										</h4>
+									</div>
+									<div id="Scheduling" [ngClass]="(SchedulingMenu===true)?'panel-collapse collapse in':'panel-collapse collapse'" aria-expanded="true">
+										<div class="panel-body">
+											<ul class="search-check-list" *ngFor="let item of Scheduling">
+												<li [value]="item.MasterCode" *ngIf='item.MasterCode!=631'>
+													<mat-checkbox  [(ngModel)]="item.Checked" [value]="item.MasterCode" (change)="ToggleCheckbox($event,item.MasterName,item.TypeCode)">{{item.MasterName}}</mat-checkbox>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>	 -->
+								<!-- Scheduling end -->
+
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pro-cont-body p-a-15">
+				<div class="service-btn-bx tag-with-del search-tag-bx" *ngFor="let item of CheckedBoxName" id="{{item.mastercode}}" (click)='opentab(item.TypeCode)'>{{item.mastername}} <i matTooltip="Delete this filter!" class="fa fa-close" (click)="Openbox(item.mastercode,item.mastername,item.TypeCode)"></i></div>
+				
+			</div>
+			<div class="col-xs-12 col-sm-8 col-md-9">
+				<div class="srch-result-hdd">
+					<h4>Providers Results : {{ProviderListResult.length}}</h4>
+				</div>
+				<div class="row">
+
+	
+					
+
+					<div class="col-sx-12 col-sm-6 col-md-4 search-result-bx-outer" *ngFor="let item of ProviderListResult | paginate: { itemsPerPage: 100, currentPage: p }"
+						id="item.Id | unique : 'item.Id'">
+						<div class="search-result-bx">
+							<figure>
+								<img src="{{item.providerImage}}" alt="" />
+							</figure>
+							<div class="search-result-bx-body">
+								<h6>{{item.Name}} <small>{{item.Postnominalletters}}</small> </h6>
+								<!-- <small>{{item.degreename}}</small> -->
+								<!-- <p>{{item.About| slice:0:150}}</p> -->
+								<!-- <p [innerHTML]="item.About| slice:0:150"></p> -->
+								<p *ngIf="item.BriefDescription!=null">{{item.BriefDescription}}</p>
+							</div>
+							<div class="search-result-bx-footer">
+								<button mat-button class="more-info-btn" (click)="MoreInformation(item.Id,item.URL)">More Info.</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-sx-12 col-sm-12 pro-pagi-outer text-center mt-3">
+						<div *ngIf="pagelength">
+								<!-- <pagination-controls (pageChange)="p = $event"></pagination-controls> -->
+								<pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+							</div>
+						<div *ngIf="!pagelength">
+							<div class="col-sx-12 col-sm-6 col-sm-offset-3 col-md-4 col-md-offset-4">
+									<div class="ops-bx-outer white-bx-shadow p-a-15 mt-2">
+										<div class="ops-bx-hdr">
+										<h3>Oops</h3>
+										<span>No result found</span>
+										</div>
+			
+										<p>You have selected a filter that does not have an available provider.</p>
+			
+										<h5>Solutions</h5>
+										<ul>
+											<li>Select one filter at a time</li>
+											<li>Use no more then 3 filters</li>
+											<li>Remove the last filter and try another </li>
+											<li>Try in a few weeks</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</section>
+</div>
+<app-footer></app-footer>

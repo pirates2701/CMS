@@ -1,0 +1,196 @@
+<app-proheader></app-proheader>
+<!-- <div class="frontend-content-area">
+<div class="new-signup-page-outer">
+<div class="container">
+    <div class="new-signup-page-bx">
+      <form>
+        <div class="row">
+        <div class="col-sm-6">
+        <div class="form-group-new-bx">
+          <div class="input-bx-new">
+            <label>Username:</label>
+            <mat-form-field>
+                <input matInput required formControlName="password">
+              </mat-form-field>
+
+          </div>
+          <p>(Must be at least 8 characters)</p>
+        </div>
+      </div>
+      <div class="col-sm-6"></div>
+    </div>
+      </form>
+
+    </div>
+
+</div>
+
+</div>
+</div> -->
+<div class="light-bg-color signup-inner-page">
+<div class="frontend-content-area">
+  <div class="provider-signup-page">
+    <form [formGroup]="SignUpFormGroup">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-12 ">
+            <div class="pro-signup-bx white-bx-shadow mt-3 mb-2">
+              <div class="pro-comn-hdr ">
+                <h6>Sign Up</h6>
+              </div>
+              <div class="pro-cont-body p-a-15 ">
+                <div class="row ">
+                  <div class="col-sm-6">
+                      <mat-form-field>
+                          <input matInput placeholder="Username * " formControlName="Username" minlength="8" maxlength="50">
+                          <mat-error>Username must be at least 8 characters</mat-error>
+                        </mat-form-field>
+                        <p style="color: #737373;font-size: 13px;">If this needs to be changed you will need to contact the website admin or use Contact Us</p>
+                  </div>
+                  <!-- <div class="col-sm-6">
+                      <mat-form-field>
+                          <input matInput placeholder="Practice/Public phone number *" [textMask]="{mask: mask}" formControlName="phoneNumber1" name="phoneNumber1">
+                          <mat-error>Username must be at least 8 characters</mat-error>
+                        </mat-form-field>
+                  </div> -->
+                </div>
+                <div class="row ">
+                  <div class="col-sm-4">
+                    <mat-form-field>
+                      <input matInput placeholder="Firstname * " formControlName="FirstName" maxlength="20">
+                      <!-- <mat-error>Firstname must be at least 8 characters</mat-error> -->
+                    </mat-form-field>
+                  
+                  </div>
+                  <div class="col-sm-4">
+                    <mat-form-field>
+                      <input matInput placeholder="Middlename " formControlName="MiddleName" maxlength="20">
+                      <!-- <mat-error>Middlename must be at least 8 characters</mat-error> -->
+                    </mat-form-field>
+                  
+                  </div>
+                    <div class="col-sm-4">
+                      <mat-form-field>
+                        <input matInput placeholder="Lastname * " formControlName="LastName" maxlength="20">
+                        <!-- <mat-error>Lastname must be at least 8 characters</mat-error> -->
+                      </mat-form-field>
+                    
+                    </div>
+                </div>
+
+                <div class="row ">
+                <div class="col-sm-6">
+                    <mat-form-field>
+                        <input matInput placeholder="Password * " [type]="hide ? 'password' : 'text'" type="password" maxlength="20"
+                        name="password" formControlName="password" minlength="6">
+                        <mat-icon matSuffix (click)="hide = !hide" style="cursor:pointer">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+                        <mat-error>
+                          Password must be at least 6 characters long.
+                        </mat-error>
+                    </mat-form-field>
+                    <div class="mt-1 strength-signup-bar">
+                    <ng2-password-strength-bar [passwordToCheck]="this.SignUpFormGroup.value.password" [barLabel]="barLabel" [barColors]="myColors">
+                    </ng2-password-strength-bar>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                    <mat-form-field>
+                      <input matInput placeholder="Confirm Password * " type="password" maxlength="20" name="confirmpassword"
+                        formControlName="confirmpassword">
+                      <mat-error *ngIf="this.SignUpFormGroup.value.password!=this.SignUpFormGroup.value.confirmpassword">
+                        password not match
+                      </mat-error>
+                    </mat-form-field>
+                </div>
+                </div>
+                <div class="row ">
+                  <div class="col-sm-6">
+                    <mat-form-field>
+                      <input matInput placeholder="Private Email * " name="PrivateEmail" formControlName="PrivateEmail">
+                      <mat-error *ngIf="SignUpFormGroup.get('PrivateEmail').hasError('email') && !SignUpFormGroup.get('PrivateEmail').hasError('required')">
+                        Please enter a valid email address
+                      </mat-error>
+                    </mat-form-field>
+                    <p style="color: #737373;font-size: 13px;">Will be used for communications with Site Admin</p>
+                  </div>
+                  <div class="col-sm-6">
+                      <mat-form-field>
+                        <input matInput placeholder="Public Email" name="PublicEmail" formControlName="PublicEmail">
+                        <mat-error *ngIf="SignUpFormGroup.get('PublicEmail').hasError('email')">
+                          Please enter a valid email address
+                        </mat-error>
+                      </mat-form-field>
+                      <p style="color: #737373;font-size: 13px;">Will be visible on your Marketing Page</p>
+                    </div>
+                </div>
+                <div class="row ">
+                  <div class="col-sm-6">
+                    <mat-form-field>
+                      <input matInput placeholder="Email for Listserv" name="ListservEmail" formControlName="ListservEmail">
+                      <mat-error *ngIf="SignUpFormGroup.get('ListservEmail').hasError('email')">
+                        Please enter a valid email address
+                      </mat-error>
+                    </mat-form-field>
+                    <p style="color: #737373;font-size: 13px;">Will be used for members list-serve</p>
+                  </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="mt-2 ">
+                            <div class="">
+                                <div class="text-right ">
+                                  <!-- <button class="pro-btn1 " mat-button (click)="SaveProviderInfo() ">Save and Complete later</button> -->
+                                  <button mat-button class="pro-btn1" (click)="Save()">Sign Up</button>
+                                </div>
+                              </div>
+                            
+                          </div>
+                    </div>
+                  </div>
+                  
+              </div>
+
+              
+
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    </form>
+  </div>
+</div>
+
+<app-profooter></app-profooter>
+  <RegDialogComponent #registerProviderDiag>
+    <div class="thanks-msg-popup text-center">
+      <h5 class="">Thanks for Registering.</h5>
+      <h6 class="">You will be hearing from us after we review and approve your application.</h6>
+  
+      <h6 class="">Please use Contact Us if you have any questions or feedback</h6>
+      <button class="pro-btn1" mat-button (click)="redirectProvider()">Ok</button>
+    </div>
+  </RegDialogComponent>
+  <app-validate-form #validateSignUpForm>
+    <div class="login-dailog-logo text-center dlg-cls-ui">
+      <i class="popup-cls fa fa-close" (click)="CloseValidateForm()"></i>
+      <img src="assets/img/logo.png" alt="" />
+    </div>
+    <div class="vali-listing thanks-msg-popup text-center">
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.value.FirstName==""' class="">First Name is required</h6>
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.value.LastName==""' class="">Last Name is required</h6>
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.value.Username==""' class="">Username is required</h6>
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.value.PrivateEmail==""' class="">Private Email is required</h6>
+      <!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.controls.email.touched==true' class="">Enter a valid Email</h6> -->
+      <h6 style="color:red;" *ngIf="SignUpFormGroup.get('PrivateEmail').hasError('email')" class="">Enter a valid Private Email</h6>
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.controls.password.invalid==true' class="">Password is required</h6>
+      <h6 style="color:red;" *ngIf='this.SignUpFormGroup.value.confirmpassword==""' class="">Confirm password is required</h6>
+      <h6 style="color:red;" class="" *ngIf="this.SignUpFormGroup.value.password!=this.SignUpFormGroup.value.confirmpassword">Password not match</h6>
+    </div>
+    <div class="mt-1 mb-1 text-center">
+  
+      <button class="pro-btn1" mat-button (click)="CloseValidateForm()">Close</button>
+    </div>
+  </app-validate-form>
+    

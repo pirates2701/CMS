@@ -1,0 +1,169 @@
+<div #contentdivId class="db-add-blog-sec-in white-bx-shadow website-content-block">
+  <div class="pro-comn-hdr">
+    <h6>Add Website Content</h6>
+  </div>
+  <form [formGroup]="basicContentForm" novalidate>
+    <div class="pro-cont-body p-a-15">
+      <div class="row">
+        <div class="col-sm-12">
+          <mat-form-field>
+            <input matInput placeholder="Enter Title" name="Title" formControlName="title">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 db-blog-textarea">
+          <mat-form-field>
+            <textarea matInput [froalaEditor]="options" name="basicContentText"
+              formControlName="basicContentText"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="mus-col-outer">
+        <div class="row">
+          <div class="col-sm-6">
+            <mat-radio-group formControlName="showColumn">
+              <mat-radio-button value=1 [checked]="basicContentForm.value.showColumn === 1">One Column
+              </mat-radio-button>
+              <mat-radio-button value=2 [checked]="basicContentForm.value.showColumn === 2">Two Column
+              </mat-radio-button>
+            </mat-radio-group>
+          </div>
+          <div class="col-sm-6">
+            <div class="height-bx">
+              <label>Height</label>
+              <mat-form-field>
+                <input type="number" matInput name="height" maxlength="5" formControlName="height">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="margin-bx">
+              <label>Left Margin</label>
+              <mat-form-field>
+                <input (blur)="LeftMargin($event)" type="number" matInput name="LMargin" min="10" maxlength="5"
+                  formControlName="LMargin">
+              </mat-form-field>
+            </div>
+
+          </div>
+          <div class="col-sm-6">
+            <div class="margin-bx">
+              <label>Right Margin</label>
+              <mat-form-field>
+                <input (blur)="RightMargin($event)" type="number" matInput name="RMargin" maxlength="5"
+                  formControlName="RMargin">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="add-blg-sec-ftr two-btn-group mt-2">
+        <button mat-button class="pro-btn1" [routerLink]="['/mus-module/musdasbhoard']">Cancel</button>
+        <button mat-button class="pro-btn1" *ngIf="isContentEdit === false" (click)="AddMUSContents()">Save</button>
+        <button mat-button class="pro-btn1" *ngIf="isContentEdit" (click)="UpdateMUSContents()">Update</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<div [innerHTML]="mainDiv.innerHTML | safeHtml">
+  <div [innerHTML]="footer.innerHTML">
+  </div>
+</div>
+
+
+<!-- <div class="row">
+  <div class="col-sm-6">
+    1 
+    3
+  </div>
+  <div class="col-sm-6">
+    2
+    4
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm-12">12</div>
+</div> -->
+
+<!-- 
+<div class="row">
+  <div [ngClass]="item.ShowColumn === 1 ? 'col-sm-12': 'col-sm-6'" *ngFor="let item of contentListModel" [id]="item.ContentId" draggable="true"
+    (dragstart)="onDragStart(item.ContentId, item.RowNumber, item.ShowColumn)" (drop)="onDrop($event, item)"
+    (dragover)="allowDrop($event)">
+    <a href="javascript:void(0)">
+      <div class="basic-content-bx white-bx-shadow mt-2">
+        <div class="basic-content-hdr">
+         
+          <h6>{{item.Title}}</h6>
+        </div>
+         <div class="basic-content-bdy margin-img-portion-only" [ngStyle]="{'height': item.Height,  'padding-left': item.LeftMargin ,'padding-right': item.RightMargin}">
+         <div class="fr-view" [innerHTML]="item.ContentText | safeHtml"></div>
+        </div> 
+        
+        <div class="basic-content-ftr">
+          <ul>
+            <li (click)="editContent(item, contentdivId)"><i class="fa fa-edit"></i></li>
+            <li (click)="copyContent(item.ContentId)"><i class="fa fa-files-o"></i></li>
+            <li (click)="DeleteContent(item.ContentId)"><i class="fa fa-trash"></i></li>
+            <li (click)="openActivePopup(item)"><span>{{item.ActiveDeAvtive}}</span></li>
+            <li (click)="readmore(item.ContentId,item.TitleDash)"><span>See Full Page</span></li>
+          </ul>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>  -->
+
+
+<smallDialogComponent #DeletePopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Delete Website Content</h4>
+    <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to delete this Content?</h6>
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="Yes()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>
+
+<smallDialogComponent #copyPopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Copy Website Content</h4>
+    <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to copy this Content?</h6>
+
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="copyContentSave()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>
+
+<smallDialogComponent #activatePopup>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Website Content</h4>
+    <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to {{activeDeActive}} this Content?</h6>
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="ActiveDeActiveContents()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>
+
+<app-shareblogform #TemplateShare>
+</app-shareblogform>

@@ -1,0 +1,46 @@
+<div class="">
+  <div class="modal-header">
+    <h5 class="modal-title" id="importantNoteTitle">Set Up your Domain </h5>
+    <button type="button" class="close" (click)="closePopup()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <!-- <div class="modal-body">
+    Remember, in order for your websites to become live on the web you must delegate access to our technician who
+    can access your domain Registrar's [A record] for your domain name. The technician will point your domain name
+    to your assigned server [13.66.241.134, mus-service.azurewebsites.net]. There is a video on how to delegate
+    access in <b>[?Help]</b> located in the tool bar on the left. Please do that now if you have not done that for
+    the websites. 
+  </div> -->
+  <div class="modal-body">
+    <div><b>STEP 1</b> – Point your domain name to your assigned webserver.
+      <p>You must have a www.Godaddy.com account. Each domain names must also be registered with Godaddy as the official domain
+    name Registrar. For any website created on the MUS you can use only domain names that</p>
+    <p>(a) you already have registered</p>
+    at Godaddy, or (b) you can purchase a new domain from Godaddy.com, or (c) you can transfer your domains for a another
+    domain name registrar to your Godaddy account. Godaddy provides domain name technical support to purchase and point a
+    domain name to a website.<br />
+    Remember, before we can make your website live on the web you must first point your domain name’s [A record] for each
+    domain name to your assigned server. You can do this yourself but it can be difficult if you have not done this
+    before. There is a video on how to do this in [ ? Help ]. We highly recommend you ask Godaddy.com for technical
+    instructions and to talk you through that process of pointing each domain name you will need following information:<br />
+    Your Godaddy domain name - e.g. MyDomainName.com<br />
+    Type A - 13.66.241.134<br />
+    Type TEXT - mus-service.azurewebsites.net<br /><br />
+    <b>STEP 2</b>
+     – Connect your website to the web.
+    After your domain name is pointed to your assigned server, you can press the email envelop icon. That will send a
+    notice to make your website live on the web. It can about 3 days to make your website live.
+    There is a video on how to delegate access to our administrator [ ? Help] located in the tool bar on the left. Please
+    watch the video now if you have not done that for your website. You need to point your domain name for each new
+    website. You do this only once for each new website. After your domain name is pointed to your assigned server you may
+    activate your site.</div>
+  
+  </div>
+  <div class="modal-footer pddng-extra">
+    <mat-checkbox class="pull-left" (change)="UpdateIsImportant()"> Do not Display this message again
+    </mat-checkbox>
+    <button type="button" class="btn mat-button pro-btn1" (click)="closePopup()">OK</button>
+
+  </div>
+</div>

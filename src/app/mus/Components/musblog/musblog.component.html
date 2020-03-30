@@ -1,0 +1,118 @@
+<div class="dbmemberplan-page">
+  <p>We encourage our members to write blogs. If you're interested in and have a knack for writing, this is the place
+    where we can get information out and gather a positive following of readers.</p>
+  <div class="db-add-blog-sec" *ngIf="AddBlogShow">
+    <div class="db-add-blog-sec-in white-bx-shadow">
+      <div class="pro-comn-hdr">
+        <h6>Add Blog</h6>
+      </div>
+      <form [formGroup]="BlogDataForm" (ngSubmit)="BlogDataForm.valid && AddBlogData(BlogDataForm.value)" novalidate>
+        <div class="pro-cont-body p-a-15">
+          <figure>
+            <img src="{{currentImage}}" alt="" />
+          </figure>
+          <div class="row mt-2">
+            <div class="col-sm-12">
+              <div class="drag-pic-bx">
+                <img [src]="croppedImage" alt="" />
+                <div class="upload-btn-cust">
+                  <span>Choose Image File</span>
+                  <input type="file" #fileInput (change)="fileChangeEvent($event)" />
+                </div>
+                <div>
+                  <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="false"
+                    [resizeToWidth]="400" format="png" (imageCropped)="imageCropped($event)"></image-cropper>
+                </div>
+              </div>
+            </div>
+          </div>
+           <div class="row mt-2">
+            <div class="col-sm-12">
+              <mat-form-field>
+                <input matInput placeholder="Enter Title" name="Title" formControlName="Title">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-12 db-blog-textarea">
+              <mat-form-field>
+                <textarea matInput [froalaEditor]="options" name="BlogText" formControlName="BlogText"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="add-blg-sec-ftr two-btn-group">
+            <button mat-button class="pro-btn1" (click)="cancel()">Cancel</button>
+            <button mat-button class="pro-btn1">Post</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-4" (click)="ToggleAdd()">
+      <div class="db-add-blog-bx blog-bx add-blog-bx db-blog-bx">
+        <div class="add-blog-bx-in text-center">
+          <div class="add-blog-txt">
+            <h4>Add your new Blog</h4>
+            <div class="add-blog-plus"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-4" *ngFor="let item of BlogListResult">
+      <!-- <div class="blog-bx db-blog-bx"> -->
+        <div [ngClass]="item.emptyImage==true?'blog-bx db-blog-bx cstom-hgt-block':'blog-bx db-blog-bx'">
+        <div class="blog-bx-hdr">
+          <div class="blog-bx-hdr-name">
+            <div class="blog-name-left">
+              <figure>
+                <img src="{{item.providerImage}}" alt="" />
+              </figure>
+              <p>{{item.Name}}</p>
+            </div>
+            <div class="blog-name-right">
+            </div>
+          </div>
+          <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+        </div>
+        <div class="blog-bx-body blog-bdy-act nw-search-body-count db-blg-article-body">
+          <h6>{{item.Title}}</h6>
+            <!-- <span class="act-blg" *ngIf="item.IsActive">Active</span>
+            <span class="inact-blg" *ngIf="item.IsInActive">Inactive</span> -->
+          <div class="pera-graph height87 fr-view fr-view" [innerHTML]="item.Description | safeHtml"></div>
+          <figure>
+            <img src="{{item.ImagePath}}" alt="" />
+          </figure>
+        </div>
+        <div class="blog-bx-ftr">
+          <button (click)="Share(item.Id)">
+            <i class="fa fa-share-alt"></i>Share</button>
+          <button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
+        </div>
+        <div class="blog-bx-bot-btn blog-bx-two-bot-btn ">
+          <ul>
+            <li (click)="EditBlog(item)"><i class="fa fa-edit"></i></li>
+            <li (click)="DeleteBlog(item.Id)"><i class="fa fa-trash"></i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<smallDialogComponent #DeletePopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Delete Blog</h4>
+    <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to delete this Blog?</h6>
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="Yes()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>
+<app-shareblogform #TemplateShare>
+</app-shareblogform>

@@ -1,0 +1,31 @@
+<div class="mus-page-outer mus-page-outer-inner" *ngIf="showContent" [style.background]="backgroundColor !== 'none' ? backgroundColor : '#f5f5fa'">
+  <div class="mus-page-inside">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 text-left mb-1">
+          <button class="pro-btn1" (click)="onBackClick()" mat-button>
+            <i class="fa fa-arrow-left"></i>
+            Back
+          </button>
+        </div>
+        <div class="col-sm-12">
+          <a href="javascript:void(0)">
+            <div class="basic-content-bx white-bx-shadow">
+              <div class="basic-content-hdr">
+                <h6>Videos</h6>
+              </div>
+              <div class="">
+                <div class="fr-view" [innerHTML]="musVideoPath"></div>
+              </div>
+              <div class="basic-content-ftr">
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="mus-frontfooter">
+    <p>Copyright 2018, Private Practice Cloud, LLC.</p>
+  </div> -->
+</div>

@@ -1,0 +1,8 @@
+<div class="db-main-outer" [ngClass]="{'sidebar-closed': show }">
+<app-adminheader (showToggle)="showToggle($event)"></app-adminheader>
+<app-adminsidebar></app-adminsidebar>
+<div class="db-main-content-area"> 
+	<router-outlet></router-outlet>
+</div>
+<app-adminfooter></app-adminfooter>
+</div> 

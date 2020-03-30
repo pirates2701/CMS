@@ -1,0 +1,121 @@
+<form [formGroup]="basicInfo">
+  <div class="dbbasicinfo-page">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="pro-signup-bx white-bx-shadow">
+          <div class="pro-comn-hdr">
+            <h6>Basic Info</h6>
+          </div>
+          <div class="pro-cont-body p-a-15">
+            <div class="row">
+              <div class="col-sm-3">
+                <mat-form-field>
+                  <input matInput placeholder="First name *" formControlName="firstName" maxlength="20" name="firstName">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-2">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Middle Name" formControlName="middleName" maxlength="20" name="middleName">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-2">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Last Name *" name="lastName" maxlength="20" formControlName="lastName">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-2">
+                  <mat-form-field class="example-full-width">
+                    <input matInput placeholder="Letters, i.e. MA, LPC" maxlength="20" formControlName="Postnominalletters">
+                  </mat-form-field>
+                </div>
+              <div class="col-sm-3">
+                <mat-form-field>
+                  <mat-select placeholder="Licensed as *" name="licencedAs" formControlName="licencedAs">
+                    <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
+                      {{lic.MasterName}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="License Number *" name="licencedNumber" maxlength="20" formControlName="licencedNumber">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field>
+                  <mat-select placeholder="Gender *" name="gender" formControlName="gender">
+                    <mat-option *ngFor="let age of Age" [value]="age.MasterName">
+                      {{age.MasterName}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="NPI" name="npi" maxlength="20" formControlName="npi">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="EIN" name="ein" maxlength="20" formControlName="ein">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Tax ID" name="taxId" maxlength="20" formControlName="taxId">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Your Private Email *" name="email" formControlName="email" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width">
+                  <input matInput placeholder="Link to Practice web site" formControlName="websiteLink" name="websiteLink">
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-form-field>
+                  <mat-select placeholder="Language *" name="language" formControlName="language" multiple>
+                    <mat-option *ngFor="let lang of Language" [value]="lang.MasterCode"  (change)="OnToggleType($event)">
+                      {{lang.MasterName}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                  <mat-form-field>
+                    <textarea matInput placeholder="Brief Description for Provider Search Results" formControlName="BriefDescription" name="BriefDescription"></textarea>
+                  </mat-form-field>
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-12">
+                <!-- <mat-form-field>
+                  <textarea matInput placeholder="About" name="about" maxlength="2500" formControlName="about"></textarea>
+                </mat-form-field> -->
+                <!-- <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...</div> -->
+                <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...  If you are an intern or resident, please add required information pertaining to this below.</div>
+                <mat-form-field>
+                    <textarea matInput [froalaEditor]="options" name="about" formControlName="about" ></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="save-btn-admin save-can-btn text-right mt-3">
+              <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+              <button type="submit" class="pro-btn1" mat-button (click)="SaveBasicInfo()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

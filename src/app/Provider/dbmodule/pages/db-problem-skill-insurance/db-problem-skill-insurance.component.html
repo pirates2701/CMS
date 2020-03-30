@@ -1,0 +1,138 @@
+<form [formGroup]="problemSkillsForm">
+  <div class="row">
+    <div class="col-sm-12 ">
+        <div class="save-btn-admin text-right mt-3">
+            <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+          <button mat-button class="pro-btn1" (click)="updatePrblmSkillIns()">Save</button>
+        </div>
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>Select Problems you Treat</h6>
+        </div>
+        <!-- <div class="pro-cont-body p-a-15 ">
+          <mat-form-field>
+            <mat-select placeholder="Problems" name="problem" formControlName="problem" multiple>
+              <mat-option *ngFor="let problem of Problems" [value]="problem.MasterCode">
+                {{problem.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div> -->
+        <div class="pro-cont-body p-a-15 ">
+          <!-- <mat-form-field>
+            <mat-select placeholder="Common Problems" name="commonproblem" formControlName="commonproblem" multiple>
+              <mat-option *ngFor="let CommonProblems of CommonProblems" [value]="CommonProblems.MasterCode">
+                {{CommonProblems.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <div class="new-cust-dropdown">
+            <p>Common Problems</p>
+            <ng-multiselect-dropdown [placeholder]="'Select Common Problems'" [data]="CommonProblemAllList" [(ngModel)]="CommonProblemSelectedItemList"
+              formControlName="commonproblem" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <!-- <mat-form-field>
+            <mat-select placeholder="Less Common Problems" name="UncommonProblems" formControlName="UncommonProblems" multiple>
+              <mat-option *ngFor="let UncommonProblems of UncommonProblems" [value]="UncommonProblems.MasterCode">
+                {{UncommonProblems.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <div class="new-cust-dropdown">
+            <p>Less Common Problems</p>
+            <ng-multiselect-dropdown [placeholder]="'Select Less Common Problems'" [data]="UncommonProblemsAllList" [(ngModel)]="UncommonProblemsSelectedItemList"
+              formControlName="UncommonProblems" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <!-- <mat-form-field>
+            <mat-select placeholder="Social Problems" name="SocialProblems" formControlName="SocialProblems" multiple>
+              <mat-option *ngFor="let SocialProblems of SocialProblems" [value]="SocialProblems.MasterCode">
+                {{SocialProblems.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <div class="new-cust-dropdown">
+            <p>Social Problems</p>
+            <ng-multiselect-dropdown [placeholder]="'Select Social Problems'" [data]="SocialProblemsAllList" [(ngModel)]="SocialProblemsSelectedItemList"
+              formControlName="SocialProblems" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row ">
+    <div class="col-sm-12 ">
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>Select Skills & Methods</h6>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <!-- <mat-form-field>
+            <mat-select placeholder="Skills & Methods" name="skill" formControlName="skill" multiple>
+              <mat-option *ngFor="let skill of Skills " [value]="skill.MasterCode">
+                {{skill.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <div class="new-cust-dropdown">
+            <ng-multiselect-dropdown [placeholder]="'Select Skills & Methods'" [data]="skillAllList" [(ngModel)]="skillSelectedItemList"
+              formControlName="skill" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row ">
+    <div class="col-sm-12 ">
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>Select Type Of Service</h6>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <!-- <mat-form-field>
+            <mat-select placeholder="TypeOfService" name="TypeOfService" formControlName="TypeOfService" multiple>
+              <mat-option *ngFor="let tos of TypeOfService " [value]="tos.MasterCode">
+                {{tos.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <div class="new-cust-dropdown">
+            <ng-multiselect-dropdown [placeholder]="'Select TypeOfService'" [data]="TypeOfServiceAllList" [(ngModel)]="TypeOfServiceSelectedItemList"
+              formControlName="TypeOfService" [settings]="dropdownSettings">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Start -->
+  <div class="row ">
+    <div class="col-sm-12 ">
+      <div class="pro-signup-bx white-bx-shadow mt-3 ">
+        <div class="pro-comn-hdr ">
+          <h6>What type of client/patient do you treat</h6>
+        </div>
+        <div class="pro-cont-body p-a-15 ">
+          <ul class="checkbx-listing-4 ">
+            <li *ngFor="let type of CheckedAge">
+              <mat-checkbox [value]="type" *ngIf="type.Status=='Checked'" (change)="OnToggleTag($event)" [checked]="true">{{type.MasterName}}</mat-checkbox>
+              <mat-checkbox [value]="type" *ngIf="type.Status=='Unchecked'" (change)="OnToggleTag($event) ">{{type.MasterName}}</mat-checkbox>          
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End -->
+  <div class="save-btn-admin text-right mt-3">
+      <button type="button" class="pro-btn1" mat-button [routerLink]="['/dbmodule/dbmain']">Cancel</button>
+    <button mat-button class="pro-btn1" (click)="updatePrblmSkillIns()">Save</button>
+  </div>
+</form>

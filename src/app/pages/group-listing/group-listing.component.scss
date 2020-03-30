@@ -1,0 +1,15 @@
+.practices-block{ background-color: #f5f5fa;font-family: 'Roboto', sans-serif;margin-top: 55px;padding-top: 30px;}
+.practices-block h1{font-size: 22px;font-weight: 600;margin-bottom: 26px; color: #000;}
+.g-block{display: block;box-shadow: 0 0 8px #c0bfbf;padding: 20px;border-radius: 4px;background-color: #fff; margin-bottom: 30px;height: 495px;overflow-y: auto;
+    &.fr-view{
+        p{display: inline-block; width: 100%;}
+    }
+}
+.g-block a{ color: #3375f9;text-overflow: ellipsis;word-break: break-word;}
+.g-block h3{font-size: 18px;font-weight: 600;margin-top: 5px; color: #000; margin-bottom: 14px;}
+.g-block p{overflow: hidden;display: -webkit-box;-webkit-line-clamp: 7;-webkit-box-orient: vertical; margin-top: 10px;}
+.g-block b{ color:#000; margin-bottom: 15px;}
+.g-block .read-txt{ text-decoration: underline;}
+@media all and (max-width:991px){
+    .practices-block{ margin-top: 0;}
+}
