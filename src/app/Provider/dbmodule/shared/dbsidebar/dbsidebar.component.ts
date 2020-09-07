@@ -12,8 +12,8 @@ export class DbsidebarComponent implements OnInit {
 
   isMusLink = false;
   constructor(private router: Router, private providerService: ProviderService, private setting: AppSettingsService) {
-   
-   }
+
+  }
 
   ngOnInit() {
     this.GetMusFlag();
@@ -35,4 +35,9 @@ export class DbsidebarComponent implements OnInit {
       this.isMusLink = response.responseData.isMusLink;
     });
   }
+
+  openEHRLink() {
+    window.open('https://lightq.co/Login/Login', '_blank');
+  }
+
 }

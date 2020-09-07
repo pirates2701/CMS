@@ -6,7 +6,8 @@
 					<a [routerLink]="['/dbmodule/dbmain']"><i class=""><img src="assets/img/sidebar-db-icon.png" alt="" /></i> Provider Dashboard</a>
 				</li>
 				<li>
-					<a [routerLink]="['/dbmodule/dbehr']"><i class="fa fa-plus"></i> EHR</a>
+					<!-- <a [routerLink]="['/dbmodule/dbehr']"><i class="fa fa-plus"></i> EHR</a> -->
+					<a (click)="openEHRLink()"><i class="fa fa-plus"></i> EHR</a>
 				</li>
 				<!-- <li>
 					<a [routerLink]="['/dbmodule/dbAppointment']" ><i class=""><img src="assets/img/sidebar-icon-2.png" alt="" /></i> Appointments</a>
