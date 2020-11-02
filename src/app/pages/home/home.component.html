@@ -136,42 +136,149 @@
 
 
         </div>
+        
+          <div class="home-page-options-bx">
+            <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/providerlisting']">View all Counselors &
+              Therapists</button>
+            <!-- <button class="pro-btn1 mat-button" mat-button="" onClick="window.open('http://panicandanxietyclinic.com')">View
+              all Group Practices</button> -->
+              <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/GroupListing']">View
+                all Group Practices</button>
+          </div>
+  
+          <div class="home-ban-search-bx2">
+            <!-- Listing start -->
+            <h6>Locate Provider by</h6>
+            <div class="new-search-listing">
+              <ul>
+                <li>City & zip code</li>
+                <li>Problem</li>
+                <li>Type of service</li>
+                <li>Specialty</li>
+                <li>Office hours</li>
+                <li>Insurance</li>
+                <li>Out of pocket</li>
+                <li>Language</li>
+              </ul>
+              <button class="pro-btn1" mat-button [routerLink]="['/searchresult']">Go to Advanced Search -></button>
+            </div>
+            <div>
+            </div>
+          </div>
 
 
+      </div>
+      
+    </section>
+    <section class="home-blog">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-8 col-md-offset-2">
+            <div class="border-hdd-center primary-hdd">
+              <h2>Good Blogs</h2>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+							<ngx-tile NgxCarouselItem *ngFor="let tile of carouselTileOneItems; let i = index;">
+							<div class="wBg">
+								<div class="home-slider-img tile" [style.background]="'url(' + tile.img + ')'">
+								</div>
+								
+			<div class=" search-result-bx-outer">
+									<div class="search-result-bx">
+										<figure>
+											<img src="assets/img/search-result-pic-2.jpg" alt="" />
+										</figure>
+										<div class="search-result-bx-body">
+											<h6>{{tile.text}}</h6>
+											<small>{{tile.text}}</small>
+											<span>{{tile.text}}</span>
+											<p>{{tile.text}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							</ngx-tile>
+							<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
+							<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
+							</ngx-carousel> -->
+          <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
+            <ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:200">
+              <div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
+                <div class="blog-bx-hdr">
+                  <div class="blog-bx-hdr-name">
+                    <div class="blog-name-left">
+                      <figure>
+                        <a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
+                      </figure>
+                      <p>{{item.Name}}</p>
+                    </div>
+                    <div class="blog-name-right">
+                     
+                      <p>{{item.letters}}</p>
+                    </div>
+                  </div>
+                  <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+                  
+                </div>
+                <div class="blog-bx-body nw-search-body-count no-margn">
+                  <h6>{{item.Title}}</h6>
+                  <div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
+                  <figure>
+                    <img src="{{item.ImagePath}}" alt="" />
+                  </figure>
+                </div>
+                <div class="blog-bx-ftr">
+                  <button (click)="Share(item.Id)">
+                    <i class="fa fa-share-alt"></i>Share</button>
+                  <button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read more..</button>
+                </div>
+              </div>
+            </ngx-tile>
+            <button NgxCarouselPrev class="leftRs">
+              <i class="fa fa-angle-left"></i>
+            </button>
+            <button NgxCarouselNext class="rightRs">
+              <i class="fa fa-angle-right"></i>
+            </button>
+          </ngx-carousel>
+          <!-- <div class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:6">
+					<div class="blog-bx">
+						<div class="blog-bx-hdr">
+							<div class="blog-bx-hdr-name">
+								<div class="blog-name-left">
+									<figure>
+										<img src="assets/img/blog-dp-1.jpg" alt="" />
+									</figure>
+									<p>{{item.Name}}</p>
+								</div>
+								<div class="blog-name-right">
+									<p>{{item.degreename}}</p>
+								</div>
+							</div>
+							<small class="text-right">Posted on: {{item.PostedDate | date}}</small>
+						</div>
+						<div class="blog-bx-body">
+							<h6>{{item.Title}}</h6>
+							<p>{{item.Description | slice:0:100}}</p>
+							<figure>
+								<img src="assets/img/blog-1.jpg" alt="" />
+							</figure>
+						</div>
+						<div class="blog-bx-ftr">
+							<button>
+								<i class="fa fa-share-alt"></i>Share</button>
+							<button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
+						</div>
+					</div>
+				</div> -->
+        </div>
       </div>
     </section>
-
     <section class="home-featured-theapist text-center" id='featuredtheapist'>
-      <div class="container">
-        <div class="home-page-options-bx">
-          <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/providerlisting']">View all Counselors &
-            Therapists</button>
-          <!-- <button class="pro-btn1 mat-button" mat-button="" onClick="window.open('http://panicandanxietyclinic.com')">View
-            all Group Practices</button> -->
-            <button class="pro-btn1 mat-button" mat-button="" [routerLink]="['/GroupListing']">View
-              all Group Practices</button>
-        </div>
-
-        <div class="home-ban-search-bx2">
-          <!-- Listing start -->
-          <h6>Locate Provider by</h6>
-          <div class="new-search-listing">
-            <ul>
-              <li>City & zip code</li>
-              <li>Problem</li>
-              <li>Type of service</li>
-              <li>Specialty</li>
-              <li>Office hours</li>
-              <li>Insurance</li>
-              <li>Out of pocket</li>
-              <li>Language</li>
-            </ul>
-            <button class="pro-btn1" mat-button [routerLink]="['/searchresult']">Go to Advanced Search -></button>
-          </div>
-          <div>
-          </div>
-        </div>
-      </div>
+      
       <div class="container wow fadeIn">
         <div class="border-hdd-center">
           <h2>Featured Therapists & Counselors</h2>
@@ -306,113 +413,7 @@
         </div>
       </div>
     </section>
-    <section class="home-blog">
-      <div class="container wow fadeIn">
-        <div class="row">
-          <div class="col-sm-12 col-md-8 col-md-offset-2">
-            <div class="border-hdd-center primary-hdd">
-              <h2>Good Blogs</h2>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <!-- <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
-							<ngx-tile NgxCarouselItem *ngFor="let tile of carouselTileOneItems; let i = index;">
-							<div class="wBg">
-								<div class="home-slider-img tile" [style.background]="'url(' + tile.img + ')'">
-								</div>
-								
-			<div class=" search-result-bx-outer">
-									<div class="search-result-bx">
-										<figure>
-											<img src="assets/img/search-result-pic-2.jpg" alt="" />
-										</figure>
-										<div class="search-result-bx-body">
-											<h6>{{tile.text}}</h6>
-											<small>{{tile.text}}</small>
-											<span>{{tile.text}}</span>
-											<p>{{tile.text}}</p>
-										</div>
-									</div>
-								</div>
-							</div>
-							</ngx-tile>
-							<button NgxCarouselPrev class="leftRs"><i class="fa fa-angle-left"></i></button>
-							<button NgxCarouselNext class="rightRs"><i class="fa fa-angle-right"></i></button>
-							</ngx-carousel> -->
-          <ngx-carousel [inputs]="carouselTileOne" (carouselLoad)="carouselTileOneLoad()">
-            <ngx-tile NgxCarouselItem class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:200">
-              <div [ngClass]="item.emptyImage==true?'blog-bx cstom-hgt-block':'blog-bx'">
-                <div class="blog-bx-hdr">
-                  <div class="blog-bx-hdr-name">
-                    <div class="blog-name-left">
-                      <figure>
-                        <a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}" alt="" /></a>
-                      </figure>
-                      <p>{{item.Name}}</p>
-                    </div>
-                    <div class="blog-name-right">
-                     
-                      <p>{{item.letters}}</p>
-                    </div>
-                  </div>
-                  <small class="text-right">Posted on: {{item.PostedDate | date}}</small>
-                  
-                </div>
-                <div class="blog-bx-body nw-search-body-count no-margn">
-                  <h6>{{item.Title}}</h6>
-                  <div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
-                  <figure>
-                    <img src="{{item.ImagePath}}" alt="" />
-                  </figure>
-                </div>
-                <div class="blog-bx-ftr">
-                  <button (click)="Share(item.Id)">
-                    <i class="fa fa-share-alt"></i>Share</button>
-                  <button class="read-more-link" (click)="FullBlog(item.Id,item.Title)">Read more..</button>
-                </div>
-              </div>
-            </ngx-tile>
-            <button NgxCarouselPrev class="leftRs">
-              <i class="fa fa-angle-left"></i>
-            </button>
-            <button NgxCarouselNext class="rightRs">
-              <i class="fa fa-angle-right"></i>
-            </button>
-          </ngx-carousel>
-          <!-- <div class="col-sm-4" *ngFor="let item of BlogsResult|slice:0:6">
-					<div class="blog-bx">
-						<div class="blog-bx-hdr">
-							<div class="blog-bx-hdr-name">
-								<div class="blog-name-left">
-									<figure>
-										<img src="assets/img/blog-dp-1.jpg" alt="" />
-									</figure>
-									<p>{{item.Name}}</p>
-								</div>
-								<div class="blog-name-right">
-									<p>{{item.degreename}}</p>
-								</div>
-							</div>
-							<small class="text-right">Posted on: {{item.PostedDate | date}}</small>
-						</div>
-						<div class="blog-bx-body">
-							<h6>{{item.Title}}</h6>
-							<p>{{item.Description | slice:0:100}}</p>
-							<figure>
-								<img src="assets/img/blog-1.jpg" alt="" />
-							</figure>
-						</div>
-						<div class="blog-bx-ftr">
-							<button>
-								<i class="fa fa-share-alt"></i>Share</button>
-							<button class="read-more-link" (click)="FullBlog(item.Id)">Read more..</button>
-						</div>
-					</div>
-				</div> -->
-        </div>
-      </div>
-    </section>
+    
     <section class="home-our-providers">
         <div class="row">
           <div class="col-sm-12">

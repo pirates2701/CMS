@@ -11,7 +11,7 @@ agm-map {
 .home-featured-theapist .container{position: relative;}
   .home-page-options-bx {
     position: relative;
-    top: -120px;
+    top: 0;
     left: 100px;
     max-width: 290px;
     text-align: center;
@@ -32,8 +32,17 @@ agm-map {
     border-radius: 4px;
   }
 }
+.home-ban-search-bx2{
+  top: 0;
+}
+.home-ban-search{
+  background-color: #f5f5fa;
+}
 @media all and (max-width:768px){
-  .home-page-options-bx{top: -85px;left: 32px;}
+  .home-page-options-bx{top: 0;left: 32px;}
+  .home-ban-search-bx2{
+    margin-top: 0;
+  }
 }
 @media all and (max-width:360px){
   .home-page-options-bx{left: 0;}
