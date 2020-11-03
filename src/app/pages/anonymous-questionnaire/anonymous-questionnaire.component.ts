@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-anonymous-questionnaire',
@@ -7,7 +9,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AnonymousQuestionnaireComponent implements OnInit {
 
-  constructor() { }
+  anonymousURL: string;
+  routeURL: any;
+  urlSafe: SafeResourceUrl;
+  constructor(private route: ActivatedRoute, public sanitizer: DomSanitizer) {
+    this.routeURL = this.route;
+    this.anonymousURL = 'https://lightq.co/AnonymousQuestionnaire?QuestionnaireName=' + this.routeURL.params.value.QuestionnaireName;
+    this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(this.anonymousURL);
+  }
 
   ngOnInit() {
   }

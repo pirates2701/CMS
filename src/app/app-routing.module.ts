@@ -108,6 +108,7 @@ const routes: Routes = [
     { path: 'ConsumerStaticpage', component: ConsumerStaticpageComponent },
     { path: 'ConsumerStaticpage/:PageContent', component: ConsumerStaticpageComponent },
     { path: 'AnonymousQuestionnaire', component: AnonymousQuestionnaireComponent },
+    { path: 'AnonymousQuestionnaire/:QuestionnaireName', component: AnonymousQuestionnaireComponent },
     { path: 'PaymentRedirection', component: PaymentRedirectionComponent },
     { path: 'PaymentRedirectionSuccess', component: PaymentRedirectionSuccessComponent },
     { path: 'PaymentRedirection/:token', component: PaymentRedirectionComponent },
