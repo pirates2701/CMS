@@ -402,12 +402,12 @@
                   <small>(Providers cannot retrieve your code if you lose it.)</small>
                 </p>
                 <!-- <a  href="https://lightq.co/AnonymousQuestionnaire"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a> -->
-                <button class="pro-btn1" mat-button [routerLink]="['/AnonymousQuestionnaire', 'AMHA Comprehensive Mental Health Screening v1.3']">Comprehensive Screening</button>
-                <button class="pro-btn1" mat-button [routerLink]="['/AnonymousQuestionnaire', 'COVID-19 Comprehensive Infection Risk Screening v1.33']">COVID-19 Screening</button>
+                <a [routerLink]="['/AnonymousQuestionnaire', 'AMHA Comprehensive Mental Health Screening v1.3']"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a>
+                <a [routerLink]="['/AnonymousQuestionnaire', 'COVID-19 Comprehensive Infection Risk Screening v1.33']"><button class="pro-btn1" mat-button>COVID-19 Screening</button></a>
                 
                 <!-- <a href="https://lightq.co/AnonymousQuestionnaireACE"><button class="pro-btn1" mat-button>Adverse Childhood Experience</button></a> -->
-                <button class="pro-btn1" mat-button [routerLink]="['/Screening']">Use Provider Access Code for
-                  Screening</button>
+                <a [routerLink]="['/Screening']"><button class="pro-btn1" mat-button>Use Provider Access Code for
+                  Screening</button></a>
               </div>
             </div>
           </div>
