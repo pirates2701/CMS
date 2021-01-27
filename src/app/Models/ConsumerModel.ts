@@ -56,6 +56,9 @@ export interface MasterTagResult {
     lng?: number;
     label?: string;
     draggable?: boolean;
+    providerName?: string;
+    providerId?: string;
+    providerURL?: string;
   }
   export interface ProviderModelForGettingInfo
     {

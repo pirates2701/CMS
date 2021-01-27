@@ -333,6 +333,43 @@
       </div>
     </section>
     <div class="clearfix"></div>
+    <section class="useful-valid-sec" id="screeningandoutcomes">
+      <div class="container wow fadeIn">
+        <div class="row">
+          <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <div class="row">
+              <div class=" col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7 wow fadeInRight">
+                <img src="assets/img/chart-pic.png" alt="" />
+              </div>
+              <div class=" col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 wow fadeInLeft">
+                <div class="border-hdd">
+                  <h2>Screening & Outcomes</h2>
+                  <h3>We Offer Valid Screening and Progress Measures</h3>
+                </div>
+                <ol>
+                  <li>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden
+                    that
+                    you can give to your physician or a mental health professional.</li>
+                  <li>Screening for Adverse Childhood Experience (ACE) that can cause health problems, substance abuse,
+                    emotional
+                    and relationship difficulty.</li>
+                </ol>
+                <p>Write down your access code and share with any provider on this site.
+                  <small>(Providers cannot retrieve your code if you lose it.)</small>
+                </p>
+                <!-- <a  href="https://lightq.co/AnonymousQuestionnaire"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a> -->
+                <a [routerLink]="['/AnonymousQuestionnaire', 'AMHA Comprehensive Mental Health Screening v1.3']" target="_blank"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a>
+                <a [routerLink]="['/AnonymousQuestionnaire', 'COVID-19 Comprehensive Infection Risk Screening v1.33']" target="_blank"><button class="pro-btn1" mat-button>COVID-19 Screening</button></a>
+                
+                <!-- <a href="https://lightq.co/AnonymousQuestionnaireACE"><button class="pro-btn1" mat-button>Adverse Childhood Experience</button></a> -->
+                <a [routerLink]="['/Screening']" target="_blank"><button class="pro-btn1" mat-button>Use Provider Access Code for
+                  Screening</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="home-book-app-sec" id="BookInitialappointment">
       <div class="container wow fadeIn">
         <div class="row">
@@ -377,43 +414,7 @@
         </div>
       </div>
     </section>
-    <section class="useful-valid-sec" id="screeningandoutcomes">
-      <div class="container wow fadeIn">
-        <div class="row">
-          <div class="col-sm-12 col-md-10 col-md-offset-1">
-            <div class="row">
-              <div class=" col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7 wow fadeInRight">
-                <img src="assets/img/chart-pic.png" alt="" />
-              </div>
-              <div class=" col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 wow fadeInLeft">
-                <div class="border-hdd">
-                  <h2>Screening & Outcomes</h2>
-                  <h3>We Offer Valid Screening and Progress Measures</h3>
-                </div>
-                <ol>
-                  <li>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden
-                    that
-                    you can give to your physician or a mental health professional.</li>
-                  <li>Screening for Adverse Childhood Experience (ACE) that can cause health problems, substance abuse,
-                    emotional
-                    and relationship difficulty.</li>
-                </ol>
-                <p>Write down your access code and share with any provider on this site.
-                  <small>(Providers cannot retrieve your code if you lose it.)</small>
-                </p>
-                <!-- <a  href="https://lightq.co/AnonymousQuestionnaire"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a> -->
-                <a [routerLink]="['/AnonymousQuestionnaire', 'AMHA Comprehensive Mental Health Screening v1.3']" target="_blank"><button class="pro-btn1" mat-button>Comprehensive Screening</button></a>
-                <a [routerLink]="['/AnonymousQuestionnaire', 'COVID-19 Comprehensive Infection Risk Screening v1.33']" target="_blank"><button class="pro-btn1" mat-button>COVID-19 Screening</button></a>
-                
-                <!-- <a href="https://lightq.co/AnonymousQuestionnaireACE"><button class="pro-btn1" mat-button>Adverse Childhood Experience</button></a> -->
-                <a [routerLink]="['/Screening']" target="_blank"><button class="pro-btn1" mat-button>Use Provider Access Code for
-                  Screening</button></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+
     
     <section class="home-our-providers">
         <div class="row">
@@ -512,7 +513,7 @@
         <agm-map [latitude]="lat" [longitude]="lng" [zoom]="zoom" [disableDefaultUI]="false" [zoomControl]="true">
           <agm-marker *ngFor="let m of markers" [latitude]="m.lat" [longitude]="m.lng" [markerDraggable]="m.draggable">
             <agm-info-window>
-              <strong>{{m.label}}</strong>
+              <a (click)="ShowProviderInformation(m.providerId,m.providerURL)"><strong style="color :blue;">{{m.providerName}} </strong></a> <strong>{{m.label}}</strong>
             </agm-info-window>
           </agm-marker>
         </agm-map>

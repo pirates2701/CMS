@@ -141,8 +141,15 @@ export class DbusernamepasswordComponent implements OnInit {
             else {
               this.spinnerService.hide();
               this.toasterService.error('Something went wrong');
+              this.changePassword = this.formBuilder.group({
+                password: [this.model.Password, [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
+                confirmpassword: [this.model.ConfirmPassword, Validators.compose([Validators.required, this.validationService.ConfirmPassword, Validators.minLength(6), Validators.maxLength(20)])],
+          
+              }
+              )
             }
           });
+          this.changePassword.reset();
     }
   }
 

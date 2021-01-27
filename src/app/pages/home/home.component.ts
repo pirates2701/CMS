@@ -22,10 +22,10 @@ import { parse } from 'url';
 import { AdminService } from '../../Services/AdminService';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { ShareblogformComponent} from '../../components/shareblogform/shareblogform.component';
-import{SignupPopupComponent} from '../../components/signup-popup/signup-popup.component';
+import { ShareblogformComponent } from '../../components/shareblogform/shareblogform.component';
+import { SignupPopupComponent } from '../../components/signup-popup/signup-popup.component';
 import { DOCUMENT } from '@angular/platform-browser';
-import { Meta,Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 //import { scrollTo } from 'ng2-utils';
 @Component({
   selector: 'app-home',
@@ -34,7 +34,7 @@ import { Meta,Title } from '@angular/platform-browser';
 })
 export class HomeComponent implements OnInit {
   //#region "Scroll"
-   @ViewChild("searchmap")
+  @ViewChild("searchmap")
   public searchElementRefMap: ElementRef;
   // lat: number = 51.678418;
   // lng: number = 7.809007;
@@ -82,22 +82,22 @@ export class HomeComponent implements OnInit {
   insuranceDropdown: Observable<any[]>;
   BlogseData: BlogsResult[];
   BlogsResult = [];
-  ShareBlogEmail:any;
+  ShareBlogEmail: any;
   QuickSearch: FormGroup;
   public href: string = "";
-  public link:string="";
-  BlogId:any;
-  TherapistList=[];
-  ProblemMasterCodeID=[];
-  InsuranceMasterCodeID=[];
+  public link: string = "";
+  BlogId: any;
+  TherapistList = [];
+  ProblemMasterCodeID = [];
+  InsuranceMasterCodeID = [];
   pagecontentid: string = null;
   pageid: string = null;
   @ViewChild('TemplateScreeningWithoutCode') diagScreening: DialogContentExample;
   @ViewChild('TemplateShare') diagForgetPass: ShareblogformComponent;
   @ViewChild('signupPopup') diagSignup: SignupPopupComponent;
-  
-  constructor(@Inject(DOCUMENT) private document: Document,private ConsumerService: ConsumerService, private setting: AppSettingsService, private router: Router, private mapsAPILoader: MapsAPILoader,
-    private ngZone: NgZone, private fb: FormBuilder,private AdminService: AdminService,private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService,private meta: Meta,private title: Title) {
+
+  constructor(@Inject(DOCUMENT) private document: Document, private ConsumerService: ConsumerService, private setting: AppSettingsService, private router: Router, private mapsAPILoader: MapsAPILoader,
+    private ngZone: NgZone, private fb: FormBuilder, private AdminService: AdminService, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private meta: Meta, private title: Title) {
     localStorage.setItem("ProblemMasterCode", "")
     localStorage.setItem("InsuranceMasterCode", "")
     localStorage.setItem("latitude", "")
@@ -117,13 +117,13 @@ export class HomeComponent implements OnInit {
           MasterName: element.MasterName,
           MasterCode: element.MasterCode
         })
-        if (element.TypeCode ==MasterTags.CommonProblems) {
+        if (element.TypeCode == MasterTags.CommonProblems) {
           this.ProblemList.push(element);
         }
         if (element.TypeCode == MasterTags.Insurance) {
           this.Insurance.push(element);
         }
-   
+
       })
 
       response.data.BlogData.forEach(element => {
@@ -138,11 +138,11 @@ export class HomeComponent implements OnInit {
             ImagePath: this.setting.getImageUrl() + "/" + element.ImagePath,
             Id: element.Id,
             providerImage: this.setting.getImageUrl() + "/" + element.providerImage,
-            letters:element.letters,
-            ProviderUrl:this.setting.webUrl() +"providerinfo"+"/"+element.URL,
-            emptyImage:element.ImagePath==null?true:false
+            letters: element.letters,
+            ProviderUrl: this.setting.webUrl() + "providerinfo" + "/" + element.URL,
+            emptyImage: element.ImagePath == null ? true : false
           }
-          
+
 
         )
       });
@@ -150,15 +150,18 @@ export class HomeComponent implements OnInit {
     });
     this.ConsumerService.GetLatitudelongitude(this.setting.getBaseUrl() + 'ConsumerHome/GetProvidersLatitudeLongitude').subscribe(response => {
       response.data.ProviderLocationModel.forEach(element => {
-       
+        debugger
         //this.lat.push(element.Latitude);
         //this.lng.push(element.Longitude);
         this.initialize();
         this.markers.push({
           lat: parseFloat(element.Latitude),
           lng: parseFloat(element.Longitude),
-          label: element.Address1+' '+element.City1+' '+element.State1Id,
-          draggable: true,
+          label: element.Address1 + ' ' + element.City1 + ' ' + element.State,
+          providerName: element.ProviderName,
+          providerId: element.ProviderId,
+          providerURL: element.URL,
+          draggable: true
         });
       });
     });
@@ -177,8 +180,8 @@ export class HomeComponent implements OnInit {
       ZipCode: [null],
       InsuranceModel: [null],
       MasterNameModel: [null],
-      FirstName:[null],
-      LastName:[null]
+      FirstName: [null],
+      LastName: [null]
     });
     this.GetTherapist();
 
@@ -190,18 +193,18 @@ export class HomeComponent implements OnInit {
     // ]);
     // this.setTitle('Home Page');
   }
-  public setTitle( newTitle: string) {
-    this.title.setTitle( newTitle );
-    }
+  public setTitle(newTitle: string) {
+    this.title.setTitle(newTitle);
+  }
   filterInsuranceDropdown(MasterName: string) {
     return this.Insurance.filter(ins =>
       ins.MasterName.toLowerCase().indexOf(MasterName.toLowerCase()) === 0);
   }
   filterStates(MasterName: string) {
-     
-    
+
+
     return this.ProblemList.filter(prbl =>
-     prbl.MasterName !=null && prbl.MasterName.toLowerCase().indexOf(MasterName.toLowerCase()) === 0);
+      prbl.MasterName != null && prbl.MasterName.toLowerCase().indexOf(MasterName.toLowerCase()) === 0);
   }
   // Share(id){
   //   this.href = window.location.href;  
@@ -211,29 +214,28 @@ export class HomeComponent implements OnInit {
   // this.diagForgetPass.openDialog();
   // }
 
- Share(id){
-     
-      //  this.initialize();
+  Share(id) {
+
+    //  this.initialize();
     this.href = window.location.href;
     localStorage.setItem("BlogId", id);
-    this.link=this.href+"/"+id;
+    this.link = this.href + "/" + id;
 
-  //  this.shareBlogform.setValue({
-  //    FirstName:null,LastName:null,ShareBlogEmail:null,SenderName:null,IsRobot:true,Message:null
-  //   });
-  //this.router.navigate([]);
-    
-  this.diagForgetPass.openDialog(id);
-  
+    //  this.shareBlogform.setValue({
+    //    FirstName:null,LastName:null,ShareBlogEmail:null,SenderName:null,IsRobot:true,Message:null
+    //   });
+    //this.router.navigate([]);
+
+    this.diagForgetPass.openDialog(id);
+
   }
-OpenSignupPopup()
-{
-  this.diagSignup.openDialog();
-}
+  OpenSignupPopup() {
+    this.diagSignup.openDialog();
+  }
   SendEmail() {
     this.spinnerService.show();
-    this.BlogId=localStorage.getItem("BlogId");
-    this.ConsumerService.SendBlogEmail(this.setting.getBaseUrl() + 'ConsumerHome/BlogShareSendEmail?Email='+this.ShareBlogEmail+'&BlogId='+this.BlogId
+    this.BlogId = localStorage.getItem("BlogId");
+    this.ConsumerService.SendBlogEmail(this.setting.getBaseUrl() + 'ConsumerHome/BlogShareSendEmail?Email=' + this.ShareBlogEmail + '&BlogId=' + this.BlogId
     ).subscribe(data => {
       if (data.StatusCode == 200) {
         this.spinnerService.hide();
@@ -249,7 +251,7 @@ OpenSignupPopup()
       //   //this.spinnerService.hide();
       //   //this.showEmailErrorMessage = true;
       // }
-      else{
+      else {
         this.toastr.success("Error occured");
         this.spinnerService.hide();
       }
@@ -271,9 +273,9 @@ OpenSignupPopup()
   }
   ngOnInit() {
 
-        //set current position
+    //set current position
     //this.setCurrentPosition();
-    
+
     //load Places Autocomplete
     this.mapsAPILoader.load().then(() => {
 
@@ -284,12 +286,12 @@ OpenSignupPopup()
         this.ngZone.run(() => {
           //get the place result
           let place: google.maps.places.PlaceResult = autocomplete.getPlace();
-  
+
           //verify result
           if (place.geometry === undefined || place.geometry === null) {
             return;
           }
-          
+
           //set latitude, longitude and zoom
           this.lat = place.geometry.location.lat();
           this.lng = place.geometry.location.lng();
@@ -413,28 +415,28 @@ OpenSignupPopup()
 
   // }
   QuickSearchSubmit(model) {
-     
-     
+
+
     if (model.InsuranceModel != "") {
-    this.ProblemMasterCodeID = this.ProblemList.filter(function (element) {
-      // if (element.TypeCode == 1)
-      return (element.MasterName === model.InsuranceModel)
-    });
-  }
-  if ( model.MasterNameModel != "") {
-    this.InsuranceMasterCodeID = this.Insurance.filter(function (element) {
-      return (element.MasterName === model.MasterNameModel)
-    });
-  }
+      this.ProblemMasterCodeID = this.ProblemList.filter(function (element) {
+        // if (element.TypeCode == 1)
+        return (element.MasterName === model.InsuranceModel)
+      });
+    }
+    if (model.MasterNameModel != "") {
+      this.InsuranceMasterCodeID = this.Insurance.filter(function (element) {
+        return (element.MasterName === model.MasterNameModel)
+      });
+    }
     if (this.ProblemMasterCodeID.length > 0)
       localStorage.setItem("ProblemMasterCode", this.ProblemMasterCodeID[0].MasterCode)
     localStorage.setItem("ProblemMasterName", model.InsuranceModel)
     if (this.InsuranceMasterCodeID.length > 0)
       localStorage.setItem("InsuranceMasterCode", this.InsuranceMasterCodeID[0].MasterCode)
-      localStorage.setItem("InsuranceMasterName", model.MasterNameModel)
-      if(model.FirstName !=null)
+    localStorage.setItem("InsuranceMasterName", model.MasterNameModel)
+    if (model.FirstName != null)
       localStorage.setItem("QSearchFirstName", model.FirstName);
-       if(model.LastName !=null)
+    if (model.LastName != null)
       localStorage.setItem("QSearchLastName", model.LastName)
     // if(this.latitude!=undefined)
     // localStorage.setItem("latitude",(this.latitude).toString())
@@ -445,14 +447,14 @@ OpenSignupPopup()
     if (this)
       this.router.navigate(['/searchresult']);
   }
-  FullBlog(id,Title) {
-    var DashTitle=Title.replace(/\s/g , "-");
+  FullBlog(id, Title) {
+    var DashTitle = Title.replace(/\s/g, "-");
     // var DashTitle = DashTitle1.split(' ').filter(function(item) {
     //   item = item ? item.replace(/' '/g, ''): item
     //   return item;
     // }).join('-');
     localStorage.setItem("BlogId", id);
-    this.router.navigate(['/blogdetail/'+id+'/'+DashTitle]);
+    this.router.navigate(['/blogdetail/' + id + '/' + DashTitle]);
   }
   ScreeningWithoutCode() {
     this.diagScreening.openDialog();
@@ -481,67 +483,64 @@ OpenSignupPopup()
     //   draggable: true
     // }
   ]
-OpenStaticPage(PageContent)
-{
-  // localStorage.setItem('PageContent',PageContent);
-  // let url: string = "ConsumerStaticpage/" + PageContent;
-  // this.router.navigateByUrl(url);
-  this.spinnerService.show();
-  this.pageid = this.getPageContentId(PageContent);
+  OpenStaticPage(PageContent) {
+    // localStorage.setItem('PageContent',PageContent);
+    // let url: string = "ConsumerStaticpage/" + PageContent;
+    // this.router.navigateByUrl(url);
+    this.spinnerService.show();
+    this.pageid = this.getPageContentId(PageContent);
     //localStorage.setItem('PageContent', PageContent);
     localStorage.setItem('PageContent', this.pageid);
     let url: string = "ConsumerStaticpage/" + PageContent;
     this.router.navigateByUrl(url);
-}
-getPageContentId(PageContent) {
-  this.pagecontentid = null;
-  switch (PageContent) {
-    
-    case 'Finding-a-Therapist':
-    this.pagecontentid = '1';
-    break;
-    case 'No-Cost-Screening':
-    this.pagecontentid = '2';
-    break;
-    case 'Book-Initial-Appointment-Now':
-    this.pagecontentid = '3';
-    break;
-    case 'Urgent-Appointments':
-    this.pagecontentid = '100';
-    break;
-    default: 0;
   }
-  return this.pagecontentid;
-}
-GetTherapist()
-{
-  this.AdminService.GetFeatureTherapist(this.setting.getBaseUrl() + 'StaticPages/GetFeatureTherapist').subscribe(response => {
-    response.data.FeatureTherapistModel.forEach(element => {
-     
-      this.TherapistList.push(
-       {
-        ProviderUsersId: element.ProviderUsersId,
-        Id: element.Id,
-        About:element.About,
-        Photo:this.setting.getImageUrl() +"/"+element.Photo,
-        Name:element.Name,
-        Url:element.Url
-      }
+  getPageContentId(PageContent) {
+    this.pagecontentid = null;
+    switch (PageContent) {
 
-      )
+      case 'Finding-a-Therapist':
+        this.pagecontentid = '1';
+        break;
+      case 'No-Cost-Screening':
+        this.pagecontentid = '2';
+        break;
+      case 'Book-Initial-Appointment-Now':
+        this.pagecontentid = '3';
+        break;
+      case 'Urgent-Appointments':
+        this.pagecontentid = '100';
+        break;
+      default: 0;
+    }
+    return this.pagecontentid;
+  }
+  GetTherapist() {
+    this.AdminService.GetFeatureTherapist(this.setting.getBaseUrl() + 'StaticPages/GetFeatureTherapist').subscribe(response => {
+      response.data.FeatureTherapistModel.forEach(element => {
+
+        this.TherapistList.push(
+          {
+            ProviderUsersId: element.ProviderUsersId,
+            Id: element.Id,
+            About: element.About,
+            Photo: this.setting.getImageUrl() + "/" + element.Photo,
+            Name: element.Name,
+            Url: element.Url
+          }
+
+        )
+      });
+
     });
 
-  });
-  
-}
-Close()
-{
-  this.diagForgetPass.onNoClick();
-}
-FullTherapist(id,url) {
-  localStorage.setItem("TherapistId", id);
-  this.router.navigate(['/featuredfulldetails/'+id+'/'+url]);
-}
+  }
+  Close() {
+    this.diagForgetPass.onNoClick();
+  }
+  FullTherapist(id, url) {
+    localStorage.setItem("TherapistId", id);
+    this.router.navigate(['/featuredfulldetails/' + id + '/' + url]);
+  }
   private setCurrentPosition() {
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition((position) => {
@@ -550,6 +549,12 @@ FullTherapist(id,url) {
         this.zoom = 18;
       });
     }
+  }
+
+  ShowProviderInformation(id, URL) {
+    localStorage.setItem("ProviderInfoId", id)
+    let url = "providerinfo/" + URL;
+    this.router.navigateByUrl(url);
   }
 
 
@@ -573,7 +578,7 @@ FullTherapist(id,url) {
   //       });
   //     });
   //   });
-   
+
   // }
 }
 
