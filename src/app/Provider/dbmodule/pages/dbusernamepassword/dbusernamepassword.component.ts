@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl, FormControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { ProviderService } from '../../../../Services/Provider.Service';
 import { ToastrService } from 'ngx-toastr';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
@@ -10,12 +10,26 @@ import { EqualTextValidator } from "angular2-text-equality-validator";
 import { CustomValidationService } from '../../../../Services/custom-validation.service';
 import { ProviderInformation } from '../../../../Models/Provider/ProviderModel';
 import { ChangePasswordModel } from '../../../../Models/Provider/LoginProvider';
+import { ErrorStateMatcher } from '@angular/material';
+import { ValidatorFn } from '@angular/forms';
+
+
+export class MyErrorStateMatcher implements ErrorStateMatcher {
+  isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null): boolean {
+    const invalidCtrl = !!(control && control.invalid && control.parent.dirty);
+    const invalidParent = !!(control && control.parent && control.parent.invalid && control.parent.dirty);
+    return (invalidCtrl || invalidParent);
+  }
+}
+
 @Component({
   selector: 'app-dbusernamepassword',
   templateUrl: './dbusernamepassword.component.html',
   styleUrls: ['./dbusernamepassword.component.scss']
 })
 export class DbusernamepasswordComponent implements OnInit {
+  matcher = new MyErrorStateMatcher();
+
   changePassword: FormGroup;
   providerUserId = localStorage.getItem("providerUserId");
   currentPassword: string;
@@ -27,6 +41,7 @@ export class DbusernamepasswordComponent implements OnInit {
   providerModel: ProviderInformation;
   providerInformation: any = {};
   public model: ChangePasswordModel = {};
+  confirmpassword: string;
   //providerInfo: ProviderNewInformation;
   constructor(private providerService: ProviderService, private toasterService: ToastrService, private spinnerService: Ng4LoadingSpinnerService, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private authenticationService: AuthenticationService, private formBuilder: FormBuilder, private validationService: CustomValidationService) {
     this.spinnerService.show();
@@ -103,12 +118,38 @@ export class DbusernamepasswordComponent implements OnInit {
   createPasswordForm() {
     this.changePassword = this.formBuilder.group({
       //currentPassword: ['', Validators.required],
-      password: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
-      confirmpassword: [null, Validators.compose([Validators.required, this.validationService.ConfirmPassword, Validators.minLength(6), Validators.maxLength(20)])],
-
-    }
-    )
+      // password: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
+      // confirmpassword: [null, Validators.compose([Validators.required, this.validationService.ConfirmPassword, Validators.minLength(6), Validators.maxLength(20)])],
+      password: [null, Validators.compose([Validators.required, this.validationService.passwordPatternValidator()])],
+      confirmpassword: [null],
+      ProviderUserId: null
+    }, { validator: this.checkPasswords }
+    );
   }
+
+  checkPasswords(group: FormGroup) { // here we have the 'passwords' group
+    let password = group.controls.password.value;
+    let confirmPass = group.controls.confirmpassword.value;
+
+    return password === confirmPass ? null : { notSame: true }
+  }
+
+  somethingChanged()
+  {
+    this.confirmpassword = null;
+  }
+
+  // patternValidator1(): ValidatorFn {
+  //   return (control: AbstractControl): { [key: string]: any } => {
+  //     if (!control.value) {
+  //       return null;
+  //     }
+  //     const regex = new RegExp('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$');
+  //     const valid = regex.test(control.value);
+  //     return valid ? null : { invalidPassword: true };
+  //   };
+  // }
+
   private matchPassword(AC: AbstractControl) {
     // return AC.get('enterPassword').value === AC.get('confirmPassword').value ? null : { mailmismatch: true };
     return AC.get('password').value === AC.get('confirmPassword').value ? null : { mailmismatch: true };
@@ -142,14 +183,13 @@ export class DbusernamepasswordComponent implements OnInit {
               this.spinnerService.hide();
               this.toasterService.error('Something went wrong');
               this.changePassword = this.formBuilder.group({
-                password: [this.model.Password, [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
-                confirmpassword: [this.model.ConfirmPassword, Validators.compose([Validators.required, this.validationService.ConfirmPassword, Validators.minLength(6), Validators.maxLength(20)])],
-          
-              }
+                password: [this.model.Password, Validators.compose([Validators.required, this.validationService.passwordPatternValidator()])],
+                confirmpassword: [this.model.ConfirmPassword],
+              }, { validator: this.checkPasswords }
               )
             }
           });
-          this.changePassword.reset();
+      this.changePassword.reset();
     }
   }
 

@@ -44,6 +44,7 @@ export class ProsignupComponent implements OnInit {
   croppedHeight: number;
   //
   hide = true;
+  hideP2 = true;
   AddEducation: boolean;
   AddEducation2: boolean;
   AddExperience2: boolean;
@@ -51,7 +52,7 @@ export class ProsignupComponent implements OnInit {
   AddExperience4: boolean;
 
   [x: string]: any;
-  flag:boolean=false;
+  flag: boolean = false;
   @ViewChild("search") searchElementRef: ElementRef;
 
   @ViewChild("registerProviderDiag") regProvDiag: RegDialogComponent;
@@ -120,11 +121,12 @@ export class ProsignupComponent implements OnInit {
   imageChangedEvent: any = '';
   croppedImage: any = '';
   cropperReady = false;
-  TypeOfServiceCurrentProvider=[];
-  TypeOfServiceCurrentProviderCode=[];
-  TypeOfService=[];
-  validateUserNameEmailModel : ValidateUserNameEmailModel = {};
-  isvalidate=true;
+  TypeOfServiceCurrentProvider = [];
+  TypeOfServiceCurrentProviderCode = [];
+  TypeOfService = [];
+  validateUserNameEmailModel: ValidateUserNameEmailModel = {};
+  isvalidate = true;
+  confirmpassword: string;
   options =
     {
       placeholder: "Edit Me",
@@ -195,20 +197,20 @@ export class ProsignupComponent implements OnInit {
       //fontFamilySelection: true
     }
   fileChangeEvent(event: any): void {
-      this.imageChangedEvent = event;
+    this.imageChangedEvent = event;
   }
   imageCropped(image: string) {
-      this.croppedImage = image;
-      //this.currentAdminImage="";
+    this.croppedImage = image;
+    //this.currentAdminImage="";
   }
   imageLoaded() {
     this.cropperReady = true;
   }
-  imageLoadFailed () {
+  imageLoadFailed() {
     console.log('Load failed');
   }
   constructor(private _formBuilder: FormBuilder, private router: Router, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private providerService: ProviderService, private mapsAPILoader: MapsAPILoader,
-    private ngZone: NgZone, private spinnerService: Ng4LoadingSpinnerService,private toasterService: ToastrService,private validationService: CustomValidationService) {
+    private ngZone: NgZone, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService, private validationService: CustomValidationService) {
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
       response.data.MasterData.forEach(element => {
         this.MasterTagResult.push({
@@ -226,15 +228,14 @@ export class ProsignupComponent implements OnInit {
         // if (element.TypeCode == MasterTags.UncommonProblems || element.TypeCode == MasterTags.CommonProblems || element.TypeCode == MasterTags.SocialProblems) {
         //   this.Problems.push(element); 
         // }
-        if (element.TypeCode == MasterTags.UncommonProblems) 
-        {
+        if (element.TypeCode == MasterTags.UncommonProblems) {
           this.UProblems.push(element);
         }
         if (element.TypeCode == MasterTags.CommonProblems) {
-          this.CProblems.push(element); 
+          this.CProblems.push(element);
         }
         if (element.TypeCode == MasterTags.SocialProblems) {
-          this.SProblems.push(element); 
+          this.SProblems.push(element);
         }
         if (element.TypeCode == MasterTags.Speciality) {
           this.Speciality.push(element);
@@ -258,20 +259,20 @@ export class ProsignupComponent implements OnInit {
           this.CashOnly.push(element);
         }
         if (element.TypeCode == MasterTags.Scheduling) {
-          if(element.MasterCode==454||element.MasterCode==450||element.MasterCode==453){
-           
-           this.flag=true;
+          if (element.MasterCode == 454 || element.MasterCode == 450 || element.MasterCode == 453) {
+
+            this.flag = true;
           }
-          else
-          {
-            this.flag=false;
+          else {
+            this.flag = false;
           }
           this.Scheduling.push({
             MasterCode: element.MasterCode,
             MasterName: element.MasterName,
             TypeCode: element.TypeCode,
             TypeName: element.TypeName,
-            flag:this.flag});
+            flag: this.flag
+          });
         }
         if (element.TypeCode == MasterTags.Telehealth) {
           this.Telehealth.push(element);
@@ -361,11 +362,11 @@ export class ProsignupComponent implements OnInit {
         value: currentYear.toString()
       })
     }
-   
+
     //this.loader.Stop();
 
   }
-  
+
   // public options: Object = {
   //   placeholder: "Edit Me",
   //   events : {
@@ -432,7 +433,7 @@ export class ProsignupComponent implements OnInit {
       firstName: ['', Validators.required],
       middleName: [''],
       lastName: ['', Validators.required],
-      Postnominalletters:[''],
+      Postnominalletters: [''],
       licencedAs: this._formBuilder.control('', Validators.required),
       licencedNumber: ['', Validators.required],
       npi: [''],
@@ -444,7 +445,7 @@ export class ProsignupComponent implements OnInit {
       websiteLink: [''],// Validators.required],
       language: this._formBuilder.control('', Validators.required),
       about: [''],
-      BriefDescription:[''],
+      BriefDescription: [''],
       gender: this._formBuilder.control('', Validators.required),
       location: [''],
       address1: ['', Validators.required],
@@ -460,14 +461,14 @@ export class ProsignupComponent implements OnInit {
       zip2: [''],
       imageProvider: [''],
       fax2: [''],
-      password: ['', Validators.compose([Validators.required,Validators.minLength(6), Validators.maxLength(20)])],
-      confirmpassword: ['', Validators.compose([this.validationService.ConfirmPassword,Validators.required,Validators.minLength(6), Validators.maxLength(20)])],
+      password: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(20)])],
+      confirmpassword: ['', Validators.compose([this.validationService.ConfirmPassword, Validators.required, Validators.minLength(6), Validators.maxLength(20)])],
       education: [''],
       university: [''],
       qualificationCategory: this._formBuilder.control(''),
       startYearEdu: this._formBuilder.control(''),
       endYearEdu: this._formBuilder.control(''),
-      pastRole: [''], 
+      pastRole: [''],
       pastMedOrg: [''],
       startYearExp: this._formBuilder.control(''),
       endYearExp: this._formBuilder.control(''),
@@ -477,8 +478,8 @@ export class ProsignupComponent implements OnInit {
       education2: [''],
       qualification2Category2: this._formBuilder.control(''),
       university2: [''],
-      startYearEdu2:  this._formBuilder.control(''),
-      endYearEdu2:this._formBuilder.control(''),
+      startYearEdu2: this._formBuilder.control(''),
+      endYearEdu2: this._formBuilder.control(''),
       education3: [''],
       qualification3Category3: this._formBuilder.control(''),
       university3: [''],
@@ -501,18 +502,18 @@ export class ProsignupComponent implements OnInit {
       startYearExp4: this._formBuilder.control(''),
       endYearExp4: this._formBuilder.control(''),
       description4: [''],
-      Username:['',Validators.required],
-      PublicEmail:[''],
-      ListservEmail:['']
+      Username: ['', Validators.required],
+      PublicEmail: [''],
+      ListservEmail: ['']
     }
     );
     this.secondFormGroup = this._formBuilder.group({
-    // problems: this._formBuilder.control('', Validators.required),
+      // problems: this._formBuilder.control('', Validators.required),
       Commonproblems: this._formBuilder.control(''),
       Uncommonproblems: this._formBuilder.control(''),
       Socialproblems: this._formBuilder.control(''),
       skill: this._formBuilder.control(''),
-      TypeOfServiceData:this._formBuilder.control('')
+      TypeOfServiceData: this._formBuilder.control('')
       //  typeAge: ['']//, Validators.required],
     });
     this.thirdFormGroup = this._formBuilder.group({
@@ -546,7 +547,7 @@ export class ProsignupComponent implements OnInit {
           //set latitude, longitude and zoom
           this.latitude = place.geometry.location.lat();
           this.longitude = place.geometry.location.lng();
-          this.location=place.formatted_address;
+          this.location = place.formatted_address;
           this.zoom = 12;
         });
       });
@@ -663,12 +664,12 @@ export class ProsignupComponent implements OnInit {
       ProviderTag: null,
       //  StateId: null,
       ManageHoursDaysViewModel: null,
-      DeleteManageHoursDaysViewModel:null,
-      DeleteProviderTag:null,
-      BriefDescription:null,
-      Username:null,
-      PublicEmail:null,
-      ListservEmail:null
+      DeleteManageHoursDaysViewModel: null,
+      DeleteProviderTag: null,
+      BriefDescription: null,
+      Username: null,
+      PublicEmail: null,
+      ListservEmail: null
     };
   }
 
@@ -710,7 +711,7 @@ export class ProsignupComponent implements OnInit {
         Zip2: this.firstFormGroup.value.zip2,
         PhoneNumber2: this.firstFormGroup.value.phoneNumber2,
         FaxNumber2: this.firstFormGroup.value.fax2,
-        Location:this.location,
+        Location: this.location,
       });
       this.__PushAllExperience.push({
         Description: this.firstFormGroup.value.description,
@@ -719,8 +720,8 @@ export class ProsignupComponent implements OnInit {
         // StartYear: this.firstFormGroup.value.startYearExp,
         // EndYear: this.firstFormGroup.value.endYearExp,
         PastMedicalOrganisation: '0',
-        StartYear:'0',
-        EndYear:'0',
+        StartYear: '0',
+        EndYear: '0',
       });
       //extra exp
       if (this.firstFormGroup.value.description2 != "" || this.firstFormGroup.value.pastRole2 != "" || this.firstFormGroup.value.pastMedOrg2 != "" || this.firstFormGroup.value.startYearExp2 != "" || this.firstFormGroup.value.endYearExp2 != "") {
@@ -731,8 +732,8 @@ export class ProsignupComponent implements OnInit {
           // StartYear: this.firstFormGroup.value.startYearExp2,
           // EndYear: this.firstFormGroup.value.endYearExp2,
           PastMedicalOrganisation: '0',
-          StartYear:'0',
-          EndYear:'0',
+          StartYear: '0',
+          EndYear: '0',
         });
       }
       if (this.firstFormGroup.value.description3 != "" || this.firstFormGroup.value.pastRole3 != "" || this.firstFormGroup.value.pastMedOrg3 != "" || this.firstFormGroup.value.startYearExp3 != "" || this.firstFormGroup.value.endYearExp3 != "") {
@@ -743,8 +744,8 @@ export class ProsignupComponent implements OnInit {
           // StartYear: this.firstFormGroup.value.startYearExp3,
           // EndYear: this.firstFormGroup.value.endYearExp3,
           PastMedicalOrganisation: '0',
-          StartYear:'0',
-          EndYear:'0',
+          StartYear: '0',
+          EndYear: '0',
         });
       }
       if (this.firstFormGroup.value.description4 != "" || this.firstFormGroup.value.pastRole4 != "" || this.firstFormGroup.value.pastMedOrg4 != "" || this.firstFormGroup.value.startYearExp4 != "" || this.firstFormGroup.value.endYearExp4 != "") {
@@ -755,8 +756,8 @@ export class ProsignupComponent implements OnInit {
           // StartYear: this.firstFormGroup.value.startYearExp4,
           // EndYear: this.firstFormGroup.value.endYearExp4,
           PastMedicalOrganisation: '0',
-          StartYear:'0',
-          EndYear:'0',
+          StartYear: '0',
+          EndYear: '0',
         });
       }
       //push education
@@ -765,8 +766,8 @@ export class ProsignupComponent implements OnInit {
         DegreeName: this.firstFormGroup.value.education,
         // EndYear: this.firstFormGroup.value.endYearEdu,
         // StartYear: this.firstFormGroup.value.startYearEdu,
-        StartYear:'0',
-        EndYear:'0',
+        StartYear: '0',
+        EndYear: '0',
         InstituteName: this.firstFormGroup.value.university
       });
       if (this.firstFormGroup.value.qualification2Category2.Id != "" || this.firstFormGroup.value.education2 != "" || this.firstFormGroup.value.endYearEdu2 != "" || this.firstFormGroup.value.startYearEdu2 != "" || this.firstFormGroup.value.university2 != "") {
@@ -775,8 +776,8 @@ export class ProsignupComponent implements OnInit {
           DegreeName: this.firstFormGroup.value.education2,
           // EndYear: this.firstFormGroup.value.endYearEdu2,
           // StartYear: this.firstFormGroup.value.startYearEdu2,
-          StartYear:'0',
-          EndYear:'0',
+          StartYear: '0',
+          EndYear: '0',
           InstituteName: this.firstFormGroup.value.university2
         });
       }
@@ -786,8 +787,8 @@ export class ProsignupComponent implements OnInit {
           DegreeName: this.firstFormGroup.value.education3,
           // EndYear: this.firstFormGroup.value.endYearEdu3,
           // StartYear: this.firstFormGroup.value.startYearEdu3,
-          StartYear:'0',
-          EndYear:'0',
+          StartYear: '0',
+          EndYear: '0',
           InstituteName: this.firstFormGroup.value.university3
         });
       }
@@ -835,8 +836,7 @@ export class ProsignupComponent implements OnInit {
       //     MasterCode: element.MasterCode
       //   })
       // })
-      if(this.secondFormGroup.value.Commonproblems!="")
-      {
+      if (this.secondFormGroup.value.Commonproblems != "") {
         this.secondFormGroup.value.Commonproblems.forEach(element => {
           this.__PushAllTagsInObject.push({
             TypeCode: element.TypeCode,
@@ -844,50 +844,45 @@ export class ProsignupComponent implements OnInit {
           })
         })
       }
-      if(this.secondFormGroup.value.Uncommonproblems!="")
-      {
-      this.secondFormGroup.value.Uncommonproblems.forEach(element => {
-        this.__PushAllTagsInObject.push({
-          TypeCode: element.TypeCode,
-          MasterCode: element.MasterCode
+      if (this.secondFormGroup.value.Uncommonproblems != "") {
+        this.secondFormGroup.value.Uncommonproblems.forEach(element => {
+          this.__PushAllTagsInObject.push({
+            TypeCode: element.TypeCode,
+            MasterCode: element.MasterCode
+          })
         })
-      })
       }
-      if(this.secondFormGroup.value.Socialproblems!="")
-      {
-      this.secondFormGroup.value.Socialproblems.forEach(element => {
-        this.__PushAllTagsInObject.push({
-          TypeCode: element.TypeCode,
-          MasterCode: element.MasterCode
+      if (this.secondFormGroup.value.Socialproblems != "") {
+        this.secondFormGroup.value.Socialproblems.forEach(element => {
+          this.__PushAllTagsInObject.push({
+            TypeCode: element.TypeCode,
+            MasterCode: element.MasterCode
+          })
         })
-      })
       }
-      if(this.secondFormGroup.value.skill!="")
-      {
-      this.secondFormGroup.value.skill.forEach(element => {
-        this.__PushAllTagsInObject.push({
-          TypeCode: element.TypeCode,
-          MasterCode: element.MasterCode
+      if (this.secondFormGroup.value.skill != "") {
+        this.secondFormGroup.value.skill.forEach(element => {
+          this.__PushAllTagsInObject.push({
+            TypeCode: element.TypeCode,
+            MasterCode: element.MasterCode
+          })
         })
-      })
       }
-      if(this.secondFormGroup.value.TypeOfServiceData!="")
-      {
-      this.secondFormGroup.value.TypeOfServiceData.forEach(element => {
-        this.__PushAllTagsInObject.push({
-          TypeCode: element.TypeCode,
-          MasterCode: element.MasterCode
+      if (this.secondFormGroup.value.TypeOfServiceData != "") {
+        this.secondFormGroup.value.TypeOfServiceData.forEach(element => {
+          this.__PushAllTagsInObject.push({
+            TypeCode: element.TypeCode,
+            MasterCode: element.MasterCode
+          })
         })
-      })
       }
-      if(this.thirdFormGroup.value.insurance!="")
-      {
-      this.thirdFormGroup.value.insurance.forEach(element => {
-        this.__PushAllTagsInObject.push({
-          TypeCode: element.TypeCode,
-          MasterCode: element.MasterCode
+      if (this.thirdFormGroup.value.insurance != "") {
+        this.thirdFormGroup.value.insurance.forEach(element => {
+          this.__PushAllTagsInObject.push({
+            TypeCode: element.TypeCode,
+            MasterCode: element.MasterCode
+          })
         })
-      })
       }
       this.TypeChangeCheckbox.forEach(element => {
         this.__PushAllTagsInObject.push({
@@ -953,12 +948,12 @@ export class ProsignupComponent implements OnInit {
       this.providerModel.FirstName = this.firstFormGroup.value.firstName;
       this.providerModel.MiddleName = this.firstFormGroup.value.middleName;
       this.providerModel.LastName = this.firstFormGroup.value.lastName;
-      this.providerModel.Postnominalletters=this.firstFormGroup.value.Postnominalletters;
+      this.providerModel.Postnominalletters = this.firstFormGroup.value.Postnominalletters;
       this.providerModel.LicensedAs = this.firstFormGroup.value.licencedAs.MasterName;
       this.providerModel.LicenseNumber = this.firstFormGroup.value.licencedNumber;
       this.providerModel.Gender = this.firstFormGroup.value.gender.MasterName;
-     // var res = this.firstFormGroup.value.language.MasterName;
-     // this.providerModel.Language = res.toString();
+      // var res = this.firstFormGroup.value.language.MasterName;
+      // this.providerModel.Language = res.toString();
       this.providerModel.Email = this.firstFormGroup.value.email;
       this.providerModel.NPI = this.firstFormGroup.value.npi;
       this.providerModel.EIN = this.firstFormGroup.value.ein;
@@ -968,10 +963,10 @@ export class ProsignupComponent implements OnInit {
       this.providerModel.PhotoPath = this.croppedImage;
       this.providerModel.VideoPath = this.firstFormGroup.value.videoPath;
       this.providerModel.Password = this.firstFormGroup.value.password;
-      this.providerModel.BriefDescription=this.firstFormGroup.value.BriefDescription;
-      this.providerModel.Username=this.firstFormGroup.value.Username;
-      this.providerModel.PublicEmail=this.firstFormGroup.value.PublicEmail;
-      this.providerModel.ListservEmail=this.firstFormGroup.value.ListservEmail;
+      this.providerModel.BriefDescription = this.firstFormGroup.value.BriefDescription;
+      this.providerModel.Username = this.firstFormGroup.value.Username;
+      this.providerModel.PublicEmail = this.firstFormGroup.value.PublicEmail;
+      this.providerModel.ListservEmail = this.firstFormGroup.value.ListservEmail;
       // this.providerModel.ProviderLocation.Latitude = this.latitude;
       // this.providerModel.ProviderLocation.Longitude = this.longitude;
 
@@ -1057,11 +1052,11 @@ export class ProsignupComponent implements OnInit {
     // }
   }
   removeEducation2() {
-     
+
     this.AddEducation2 = false;
   }
   removeEducation() {
-     
+
     this.AddEducation = false;
   }
   appendNewExperience() {
@@ -1079,15 +1074,15 @@ export class ProsignupComponent implements OnInit {
     }
   }
   removeExperience2() {
-     
+
     this.AddExperience2 = false;
   }
   removeExperience3() {
-     
+
     this.AddExperience3 = false;
   }
   removeExperience4() {
-     
+
     this.AddExperience4 = false;
   }
   // startLoadingSpinner() {
@@ -1186,12 +1181,11 @@ export class ProsignupComponent implements OnInit {
     this.regProvDiag.openDialog();
   }
   validateFirst() {
-    if (this.firstFormGroup.status == "INVALID" || (this.firstFormGroup.value.password!==this.firstFormGroup.value.confirmpassword)) {
+    if (this.firstFormGroup.status == "INVALID" || (this.firstFormGroup.value.password !== this.firstFormGroup.value.confirmpassword)) {
       this.validateProvDiag.openDialog();
       return false;
     }
-    else if (this.firstFormGroup.status == "VALID")
-    {
+    else if (this.firstFormGroup.status == "VALID") {
       debugger;
       this.validateUserNameEmailModel.UserName = this.firstFormGroup.value.Username;
       this.validateUserNameEmailModel.Email = this.firstFormGroup.value.email;
@@ -1200,35 +1194,35 @@ export class ProsignupComponent implements OnInit {
         if (response.StatusCode == 200) //Success
         {
           debugger;
-          this.isvalidate=true;
+          this.isvalidate = true;
           this.spinnerService.hide();
           //this.toasterService.success('Updated successfully');
           //this.regProvDiag.openDialog();
         }
         else if (response.StatusCode == 204) {
           debugger;
-          this.isvalidate=false;
+          this.isvalidate = false;
           this.spinnerService.hide();
           this.toasterService.error("Username already exist");
           return false;
         }
         else if (response.StatusCode == 201) {
           debugger;
-          this.isvalidate=false;
+          this.isvalidate = false;
           this.spinnerService.hide();
           this.toasterService.error("Email already exist");
           return false;
         }
         else if (response.StatusCode == 205) {
           debugger;
-          this.isvalidate=false;
+          this.isvalidate = false;
           this.spinnerService.hide();
           this.toasterService.error("Username and Email already exist");
           return false;
         }
         else {
           debugger;
-          this.isvalidate=false;
+          this.isvalidate = false;
           this.spinnerService.hide();
           this.toasterService.error("Something went wrong!!!");
           return false;
@@ -1239,9 +1233,8 @@ export class ProsignupComponent implements OnInit {
   CloseValidateForm() {
     this.validateProvDiag.closeDialog();
   }
-  validateBackSecond()
-  {
-    this.isvalidate=false;
+  validateBackSecond() {
+    this.isvalidate = false;
   }
   validateSecond() {
 
@@ -1258,52 +1251,55 @@ export class ProsignupComponent implements OnInit {
   }
   validateOnChangeFirst() {
     debugger
-       
-        if (this.firstFormGroup.value.Username != "" || this.firstFormGroup.value.email!="")
+
+    if (this.firstFormGroup.value.Username != "" || this.firstFormGroup.value.email != "") {
+      debugger;
+      this.validateUserNameEmailModel.UserName = this.firstFormGroup.value.Username;
+      this.validateUserNameEmailModel.Email = this.firstFormGroup.value.email;
+      this.providerService.Validateusername(this.appSettingService.getBaseUrl() + 'Account/ValidateUsernameEmail', this.validateUserNameEmailModel).subscribe(response => {
+        debugger
+        if (response.StatusCode == 200) //Success
         {
           debugger;
-          this.validateUserNameEmailModel.UserName = this.firstFormGroup.value.Username;
-          this.validateUserNameEmailModel.Email = this.firstFormGroup.value.email;
-          this.providerService.Validateusername(this.appSettingService.getBaseUrl() + 'Account/ValidateUsernameEmail', this.validateUserNameEmailModel).subscribe(response => {
-            debugger
-            if (response.StatusCode == 200) //Success
-            {
-              debugger;
-              this.isvalidate=true;
-              this.spinnerService.hide();
-              //this.toasterService.success('Updated successfully');
-              //this.regProvDiag.openDialog();
-            }
-            else if (response.StatusCode == 204) {
-              debugger;
-              this.isvalidate=false;
-              this.spinnerService.hide();
-              this.toasterService.error("Username already exist");
-              return false;
-            }
-            else if (response.StatusCode == 201) {
-              debugger;
-              this.isvalidate=false;
-              this.spinnerService.hide();
-              this.toasterService.error("Email already exist");
-              return false;
-            }
-            else if (response.StatusCode == 205) {
-              debugger;
-              this.isvalidate=false;
-              this.spinnerService.hide();
-              this.toasterService.error("Username and Email already exist");
-              return false;
-            }
-            else {
-              debugger;
-              this.isvalidate=false;
-              this.spinnerService.hide();
-              this.toasterService.error("Something went wrong!!!");
-              return false;
-            }
-          })
+          this.isvalidate = true;
+          this.spinnerService.hide();
+          //this.toasterService.success('Updated successfully');
+          //this.regProvDiag.openDialog();
         }
-      }
+        else if (response.StatusCode == 204) {
+          debugger;
+          this.isvalidate = false;
+          this.spinnerService.hide();
+          this.toasterService.error("Username already exist");
+          return false;
+        }
+        else if (response.StatusCode == 201) {
+          debugger;
+          this.isvalidate = false;
+          this.spinnerService.hide();
+          this.toasterService.error("Email already exist");
+          return false;
+        }
+        else if (response.StatusCode == 205) {
+          debugger;
+          this.isvalidate = false;
+          this.spinnerService.hide();
+          this.toasterService.error("Username and Email already exist");
+          return false;
+        }
+        else {
+          debugger;
+          this.isvalidate = false;
+          this.spinnerService.hide();
+          this.toasterService.error("Something went wrong!!!");
+          return false;
+        }
+      })
+    }
+  }
+
+  somethingChanged() {
+    this.confirmpassword = null;
+  }
 }
 

@@ -1,11 +1,10 @@
-
 <app-proheader></app-proheader>
 
 <div class="frontend-content-area">
 	<div class="provider-signup-page">
 		<section class="light-bg-color signup-inner-page">
 			<mat-horizontal-stepper [linear]=isLinear #stepper="matHorizontalStepper">
-				
+
 				<mat-step [stepControl]="firstFormGroup">
 					<form [formGroup]="firstFormGroup">
 						<ng-template matStepLabel>
@@ -23,7 +22,8 @@
 												<div class="col-sm-3">
 													<mat-form-field>
 														<!-- [(ngModel)]="ProviderInformation.FirstName" -->
-														<input matInput placeholder="First name *" name="firstName" maxlength="20" formControlName="firstName">
+														<input matInput placeholder="First name *" name="firstName"
+															maxlength="20" formControlName="firstName">
 													</mat-form-field>
 												</div>
 												<!-- [(ngModel)]="ProviderInformation.MiddleName" -->
@@ -35,17 +35,20 @@
 												<div class="col-sm-2">
 													<!-- [(ngModel)]="ProviderInformation.LastName" -->
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Last Name *" name="lastName" maxlength="20" formControlName="lastName">
+														<input matInput placeholder="Last Name *" name="lastName"
+															maxlength="20" formControlName="lastName">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-2">
-														<mat-form-field class="example-full-width">
-															<input matInput placeholder="Letters, i.e. MA, LPC" maxlength="20" formControlName="Postnominalletters">
-														</mat-form-field>
-													</div>
+													<mat-form-field class="example-full-width">
+														<input matInput placeholder="Letters, i.e. MA, LPC"
+															maxlength="20" formControlName="Postnominalletters">
+													</mat-form-field>
+												</div>
 												<div class="col-sm-3">
 													<mat-form-field>
-														<mat-select placeholder="Licensed as *" name="licencedAs" formControlName="licencedAs">
+														<mat-select placeholder="Licensed as *" name="licencedAs"
+															formControlName="licencedAs">
 															<mat-option *ngFor="let lic of LicensedAs" [value]="lic">
 																{{lic.MasterName}}
 															</mat-option>
@@ -57,12 +60,15 @@
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
 														<!-- [(ngModel)]="ProviderInformation.LicenceNumber" -->
-														<input matInput placeholder="License Number *" name="licencedNumber" maxlength="20" formControlName="licencedNumber">
+														<input matInput placeholder="License Number *"
+															name="licencedNumber" maxlength="20"
+															formControlName="licencedNumber">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field>
-														<mat-select placeholder="Gender *" name="gender" formControlName="gender">
+														<mat-select placeholder="Gender *" name="gender"
+															formControlName="gender">
 															<!-- <mat-option>-[(ngModel)]="ProviderInformation.Gender"-</mat-option> -->
 															<mat-option *ngFor="let age of Age" [value]="age">
 																{{age.MasterName}}
@@ -75,13 +81,15 @@
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
 														<!-- [(ngModel)]="ProviderInformation.NPI" -->
-														<input matInput placeholder="NPI " name="npi" maxlength="10" formControlName="npi">
+														<input matInput placeholder="NPI " name="npi" maxlength="10"
+															formControlName="npi">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<!-- [(ngModel)]="ProviderInformation.EIN" -->
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="EIN" name="ein" maxlength="9" formControlName="ein">
+														<input matInput placeholder="EIN" name="ein" maxlength="9"
+															formControlName="ein">
 													</mat-form-field>
 												</div>
 											</div>
@@ -89,26 +97,32 @@
 											<div class="row">
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Tax ID" name="taxId" formControlName="taxId" maxlength="30">
+														<input matInput placeholder="Tax ID" name="taxId"
+															formControlName="taxId" maxlength="30">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Your Private Email *" formControlName="email" (blur)="validateOnChangeFirst()" autocomplete="off">
-														<mat-error *ngIf="firstFormGroup.get('email').hasError('email') && !firstFormGroup.get('email').hasError('required')">
+														<input matInput placeholder="Your Private Email *"
+															formControlName="email" (blur)="validateOnChangeFirst()"
+															autocomplete="off">
+														<mat-error
+															*ngIf="firstFormGroup.get('email').hasError('email') && !firstFormGroup.get('email').hasError('required')">
 															Please enter a valid email address
 														</mat-error>
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Link to Practice web site" formControlName="websiteLink" name="websiteLink">
+														<input matInput placeholder="Link to Practice web site"
+															formControlName="websiteLink" name="websiteLink">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field>
-														<mat-select placeholder="Language *" name="language" formControlName="language" multiple>
-															<mat-option *ngFor="let lang of Language" [value]="lang" >
+														<mat-select placeholder="Language *" name="language"
+															formControlName="language" multiple>
+															<mat-option *ngFor="let lang of Language" [value]="lang">
 																{{lang.MasterName}}
 															</mat-option>
 														</mat-select>
@@ -144,34 +158,41 @@
 													</mat-form-field>
 													<p style="color: #737373;font-size: 13px;">If this needs to be changed you will need to contact the SuperAdmin</p>
 												</div> -->
-											
+
 												<div class="col-sm-4">
 													<mat-form-field>
-														<input matInput placeholder="Public Email" name="PublicEmail" formControlName="PublicEmail">
+														<input matInput placeholder="Public Email" name="PublicEmail"
+															formControlName="PublicEmail">
 														<!-- <mat-error *ngIf="SignUpFormGroup.get('PublicEmail').hasError('email')">
 															Please enter a valid email address
 														</mat-error> -->
 													</mat-form-field>
-													<p style="color: #737373;font-size: 13px;">Will be visible on your Marketing Page</p>
+													<p style="color: #737373;font-size: 13px;">Will be visible on your
+														Marketing Page</p>
 												</div>
-											
+
 												<div class="col-sm-4">
 													<mat-form-field>
-														<input matInput placeholder="Email for Listserv" name="ListservEmail" formControlName="ListservEmail">
+														<input matInput placeholder="Email for Listserv"
+															name="ListservEmail" formControlName="ListservEmail">
 														<!-- <mat-error *ngIf="SignUpFormGroup.get('ListservEmail').hasError('email')">
 															Please enter a valid email address
 														</mat-error> -->
 													</mat-form-field>
-													<p style="color: #737373;font-size: 13px;">Will be used for members list-serve</p>
+													<p style="color: #737373;font-size: 13px;">Will be used for members
+														list-serve</p>
 												</div>
-											
+
 											</div>
 											<div class="row">
-													<div class="col-sm-12">
-														<mat-form-field>
-															<textarea matInput placeholder="Brief Description for Provider Search Results" formControlName="BriefDescription" name="BriefDescription"></textarea>
-														</mat-form-field>
-													</div>
+												<div class="col-sm-12">
+													<mat-form-field>
+														<textarea matInput
+															placeholder="Brief Description for Provider Search Results"
+															formControlName="BriefDescription"
+															name="BriefDescription"></textarea>
+													</mat-form-field>
+												</div>
 											</div>
 
 											<div class="row">
@@ -180,15 +201,19 @@
 																									<textarea matInput placeholder="About *" formControlName="about" name="about"></textarea>
 																								</mat-form-field> -->
 													<!-- <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...</div> -->
-													<div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...  If you are an intern or resident, please add required information pertaining to this below.</div> 
+													<div class="abt-lbl">In the text box below tell the reader about
+														you, your experience, history, your training, how you work with
+														people, etc... If you are an intern or resident, please add
+														required information pertaining to this below.</div>
 													<div class="height-fix-about">
 														<mat-form-field>
-															<textarea matInput [froalaEditor]="options" name="about" formControlName="about"></textarea>
+															<textarea matInput [froalaEditor]="options" name="about"
+																formControlName="about"></textarea>
 														</mat-form-field>
 													</div>
 												</div>
 											</div>
-											</div>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -206,8 +231,11 @@
 												<div class="col-sm-12">
 													<div class="form-group">
 														<mat-form-field>
-															<input matInput placeholder="Put address of your office for Google Map location here" formControlName="location" name="location" autocorrect="off" autocapitalize="off"
-															 spellcheck="off" type="text" #search>
+															<input matInput
+																placeholder="Put address of your office for Google Map location here"
+																formControlName="location" name="location"
+																autocorrect="off" autocapitalize="off" spellcheck="off"
+																type="text" #search>
 														</mat-form-field>
 														<!-- <div class="container">
 															<div class="form-group">
@@ -219,12 +247,14 @@
 												</div>
 												<div class="col-sm-6">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Office address *" formControlName="address1" maxlength="50" name="address1">
+														<input matInput placeholder="Office address *"
+															formControlName="address1" maxlength="50" name="address1">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field>
-														<mat-select placeholder="State *" name="state1" formControlName="state1">
+														<mat-select placeholder="State *" name="state1"
+															formControlName="state1">
 															<mat-option *ngFor="let state of StateList" [value]="state">
 																{{state.StateName}}
 															</mat-option>
@@ -235,24 +265,29 @@
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="City *" formControlName="city1" maxlength="20" name="city1">
+														<input matInput placeholder="City *" formControlName="city1"
+															maxlength="20" name="city1">
 													</mat-form-field>
 												</div>
 											</div>
 											<div class="row">
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Zip *" formControlName="zip1" maxlength="7" name="zip1">
+														<input matInput placeholder="Zip *" formControlName="zip1"
+															maxlength="7" name="zip1">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Phone Number *" [textMask]="{mask: mask}" formControlName="phoneNumber1" name="phoneNumber1">
+														<input matInput placeholder="Phone Number *"
+															[textMask]="{mask: mask}" formControlName="phoneNumber1"
+															name="phoneNumber1">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Fax" [textMask]="{mask: mask}" formControlName="fax1" name="fax1">
+														<input matInput placeholder="Fax" [textMask]="{mask: mask}"
+															formControlName="fax1" name="fax1">
 													</mat-form-field>
 												</div>
 											</div>
@@ -262,12 +297,14 @@
 											<div class="row">
 												<div class="col-sm-6">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Office address" formControlName="address2" maxlength="50" name="address2">
+														<input matInput placeholder="Office address"
+															formControlName="address2" maxlength="50" name="address2">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field>
-														<mat-select placeholder="State" name="state2" formControlName="state2">
+														<mat-select placeholder="State" name="state2"
+															formControlName="state2">
 															<mat-option *ngFor="let state of StateList" [value]="state">
 																{{state.StateName}}
 															</mat-option>
@@ -278,24 +315,29 @@
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="City" formControlName="city2" maxlength="20" name="city2">
+														<input matInput placeholder="City" formControlName="city2"
+															maxlength="20" name="city2">
 													</mat-form-field>
 												</div>
 											</div>
 											<div class="row">
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Zip" formControlName="zip2" maxlength="7" name="zip2">
+														<input matInput placeholder="Zip" formControlName="zip2"
+															maxlength="7" name="zip2">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Phone Number" [textMask]="{mask: mask}" formControlName="phoneNumber2" name="phoneNumber2">
+														<input matInput placeholder="Phone Number"
+															[textMask]="{mask: mask}" formControlName="phoneNumber2"
+															name="phoneNumber2">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Fax" [textMask]="{mask: mask}" formControlName="fax2" name="fax2">
+														<input matInput placeholder="Fax" [textMask]="{mask: mask}"
+															formControlName="fax2" name="fax2">
 													</mat-form-field>
 												</div>
 											</div>
@@ -330,64 +372,68 @@
 												</div>
 											</div> -->
 											<div class="upload-btn-cust">
-													<span>Choose Image File</span>
-													<input type="file" (change)="fileChangeEvent($event)" />
+												<span>Choose Image File</span>
+												<input type="file" (change)="fileChangeEvent($event)" />
 											</div>
-											
+
 
 											<div>
-											  <image-cropper [imageChangedEvent]="imageChangedEvent"
-												  [resizeToWidth]="164"
-												  format="jpeg"
-												  (imageCropped)="imageCropped($event)"
-												  (imageLoaded)="imageLoaded()"
-												  (loadImageFailed)="imageLoadFailed()"
-												  style="max-height: 33vh"
-												  [style.display]="cropperReady ? null : 'none'"
-											  ></image-cropper>
+												<image-cropper [imageChangedEvent]="imageChangedEvent"
+													[resizeToWidth]="164" format="jpeg"
+													(imageCropped)="imageCropped($event)" (imageLoaded)="imageLoaded()"
+													(loadImageFailed)="imageLoadFailed()" style="max-height: 33vh"
+													[style.display]="cropperReady ? null : 'none'"></image-cropper>
 											</div>
 											<img [src]="croppedImage" />
-																		
+
 										</div>
 									</div>
 								</div>
 							</div>
-	<!-- Education and Experience start -->
-	<div class="row">
-			<div class="col-sm-12">
-				<div class="pro-signup-bx white-bx-shadow mt-3">
-					<div class="pro-comn-hdr">
-						<h6>Education & Experience</h6>
-					</div>
-					<div class="pro-cont-body add-education-listing">
+							<!-- Education and Experience start -->
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="pro-signup-bx white-bx-shadow mt-3">
+										<div class="pro-comn-hdr">
+											<h6>Education & Experience</h6>
+										</div>
+										<div class="pro-cont-body add-education-listing">
 
-						<div class="add-edu-bx">
-							<div class="add-edu-list">
-								<div class="add-edu-icon">
-									<i class="fa fa-graduation-cap"></i>
-								</div>
-								<div class="add-edu-input-bx">
-									<div class="row">
-										<div class="col-sm-4">
-											<mat-form-field>
-											<input matInput placeholder="Degree in.." name="education" maxlength="50" formControlName="education">
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4">
-											<mat-form-field>
-											<mat-select placeholder="Degree Type" name="qualificationCategory" formControlName="qualificationCategory">
-											<mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli">
-											{{qauli.QualificationCategoryName}}
-											</mat-option>
-											</mat-select>
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4">
-											<mat-form-field>
-											<input matInput placeholder="Institution" name="university" maxlength="50" formControlName="university">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-2">
+											<div class="add-edu-bx">
+												<div class="add-edu-list">
+													<div class="add-edu-icon">
+														<i class="fa fa-graduation-cap"></i>
+													</div>
+													<div class="add-edu-input-bx">
+														<div class="row">
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<input matInput placeholder="Degree in.."
+																		name="education" maxlength="50"
+																		formControlName="education">
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<mat-select placeholder="Degree Type"
+																		name="qualificationCategory"
+																		formControlName="qualificationCategory">
+																		<mat-option
+																			*ngFor="let qauli of QualificationCategory"
+																			[value]="qauli">
+																			{{qauli.QualificationCategoryName}}
+																		</mat-option>
+																	</mat-select>
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<input matInput placeholder="Institution"
+																		name="university" maxlength="50"
+																		formControlName="university">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-2">
 											
 											<mat-form-field>
 												<mat-select name="startYearEdu" formControlName="startYearEdu" (change)="CheckEndYear(firstFormGroup.controls.startYearEdu.value,firstFormGroup.controls.endYearEdu.value)">
@@ -411,36 +457,44 @@
 												<span style="color:red">End Date must be greater than start date!</span>
 											</span>
 										</div> -->
-									</div>
-								</div>
-							</div>
+														</div>
+													</div>
+												</div>
 
-							<div class="add-edu-list" *ngIf="AddEducation">
-								<div class="add-edu-icon">
-									<i class="fa fa-graduation-cap"></i>
-								</div>
-								<div class="add-edu-input-bx">
-									<div class="row">
-										<div class="col-sm-4">
-											<mat-form-field>
-											<input matInput placeholder="Degree in.." name="education2" maxlength="50" formControlName="education2">
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4">
-											<mat-form-field>
-											<mat-select placeholder="Degree Type" name="qualification2Category2" formControlName="qualification2Category2">
-											<mat-option *ngFor="let qauli of QualificationCategory" [value]="qauli">
-											{{qauli.QualificationCategoryName}}
-											</mat-option>
-											</mat-select>
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4">
-											<mat-form-field>
-											<input matInput placeholder="Institution" name="university2" maxlength="50" formControlName="university2">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-2">
+												<div class="add-edu-list" *ngIf="AddEducation">
+													<div class="add-edu-icon">
+														<i class="fa fa-graduation-cap"></i>
+													</div>
+													<div class="add-edu-input-bx">
+														<div class="row">
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<input matInput placeholder="Degree in.."
+																		name="education2" maxlength="50"
+																		formControlName="education2">
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<mat-select placeholder="Degree Type"
+																		name="qualification2Category2"
+																		formControlName="qualification2Category2">
+																		<mat-option
+																			*ngFor="let qauli of QualificationCategory"
+																			[value]="qauli">
+																			{{qauli.QualificationCategoryName}}
+																		</mat-option>
+																	</mat-select>
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4">
+																<mat-form-field>
+																	<input matInput placeholder="Institution"
+																		name="university2" maxlength="50"
+																		formControlName="university2">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-2">
 											
 											<mat-form-field>
 												<mat-select placeholder="Start Year" name="startYearEdu2" formControlName="startYearEdu2" (change)="CheckEndYear2(firstFormGroup.controls.startYearEdu2.value,firstFormGroup.controls.endYearEdu2.value)">
@@ -463,40 +517,48 @@
 												  <span style="color:red">End Date must be greater than start date!</span>
 											  </span> 
 										</div> -->
-									</div>
-									<div class="del-edu-bx">
-										<i class="fa fa-trash" (click)="removeEducation()"></i>
-									</div>
-								</div>
-							</div>
+														</div>
+														<div class="del-edu-bx">
+															<i class="fa fa-trash" (click)="removeEducation()"></i>
+														</div>
+													</div>
+												</div>
 
-							<div class="add-edu-list " *ngIf="AddEducation2 ">
-								<div class="add-edu-icon ">
-									<i class="fa fa-graduation-cap "></i>
-								</div>
+												<div class="add-edu-list " *ngIf="AddEducation2 ">
+													<div class="add-edu-icon ">
+														<i class="fa fa-graduation-cap "></i>
+													</div>
 
-								<div class="add-edu-input-bx ">
-									<div class="row ">
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Degree in.." name="education3" maxlength="50" formControlName="education3">
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<mat-select placeholder="Degree Type" name="qualification3Category3" formControlName="qualification3Category3">
-											<mat-option *ngFor="let qauli of QualificationCategory " [value]="qauli ">
-											{{qauli.QualificationCategoryName}}
-											</mat-option>
-											</mat-select>
-											</mat-form-field>
-										</div>
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Institution " name="university3" maxlength="50" formControlName="university3">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-2 ">
+													<div class="add-edu-input-bx ">
+														<div class="row ">
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput placeholder="Degree in.."
+																		name="education3" maxlength="50"
+																		formControlName="education3">
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<mat-select placeholder="Degree Type"
+																		name="qualification3Category3"
+																		formControlName="qualification3Category3">
+																		<mat-option
+																			*ngFor="let qauli of QualificationCategory "
+																			[value]="qauli ">
+																			{{qauli.QualificationCategoryName}}
+																		</mat-option>
+																	</mat-select>
+																</mat-form-field>
+															</div>
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput placeholder="Institution "
+																		name="university3" maxlength="50"
+																		formControlName="university3">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-2 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Start Year " name="startYearEdu3" formControlName="startYearEdu3" (change)="CheckEndYear3(firstFormGroup.controls.startYearEdu3.value,firstFormGroup.controls.endYearEdu3.value)">
@@ -519,34 +581,39 @@
 												  <span style="color:red">End Date must be greater than start date!</span>
 											  </span>
 										</div> -->
-									</div>
-									<div class="del-edu-bx ">
-										<i class="fa fa-trash " (click)="removeEducation2() "></i>
-									</div>
-								</div>
-							</div>
+														</div>
+														<div class="del-edu-bx ">
+															<i class="fa fa-trash " (click)="removeEducation2() "></i>
+														</div>
+													</div>
+												</div>
 
-							<div class="add-edu-list ">
-								<button mat-button class="pro-btn-border " (click)="appendNewEducation() ">+ Add Additional Bachelor, Masters or Doctoral Education</button>
-							</div>
-						</div>
+												<div class="add-edu-list ">
+													<button mat-button class="pro-btn-border "
+														(click)="appendNewEducation() ">+ Add Additional Bachelor,
+														Masters or Doctoral Education</button>
+												</div>
+											</div>
 
 
-						<!-- Experience start -->
-						<div class="add-edu-bx ">
+											<!-- Experience start -->
+											<div class="add-edu-bx ">
 
-							<div class="add-edu-list ">
-								<div class="add-edu-icon ">
-									<i class="fa fa-suitcase "></i>
-								</div>
-								<div class="add-edu-input-bx ">
-									<div class="row ">
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Past or Present Job or Experience Title" name="pastRole" maxlength="50" formControlName="pastRole">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-4 ">
+												<div class="add-edu-list ">
+													<div class="add-edu-icon ">
+														<i class="fa fa-suitcase "></i>
+													</div>
+													<div class="add-edu-input-bx ">
+														<div class="row ">
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput
+																		placeholder="Past or Present Job or Experience Title"
+																		name="pastRole" maxlength="50"
+																		formControlName="pastRole">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-4 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Past experience" name="pastMedOrg" formControlName="pastMedOrg">
@@ -557,7 +624,7 @@
 												</mat-select>
 											  </mat-form-field>
 										</div> -->
-										<!-- <div class="col-sm-2 ">
+															<!-- <div class="col-sm-2 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Start Year " name="startYearExp" formControlName="startYearExp" (change)="CheckExpEndYear(firstFormGroup.controls.startYearExp.value,firstFormGroup.controls.endYearExp.value)">
@@ -580,29 +647,34 @@
 												</span>
 											  </mat-form-field>
 										</div> -->
-										<div class="col-sm-12">
-											<mat-form-field>
-											<textarea matInput placeholder="Description " name="description" formControlName="description">
+															<div class="col-sm-12">
+																<mat-form-field>
+																	<textarea matInput placeholder="Description "
+																		name="description"
+																		formControlName="description">
 												</textarea>
-											</mat-form-field>
-										</div>
-									</div>
-								</div>
-							</div>
+																</mat-form-field>
+															</div>
+														</div>
+													</div>
+												</div>
 
-							<div class="add-edu-list " *ngIf="AddExperience2">
-								<div class="add-edu-icon ">
-									<i class="fa fa-suitcase "></i>
-								</div>
-								<div class="add-edu-input-bx ">
+												<div class="add-edu-list " *ngIf="AddExperience2">
+													<div class="add-edu-icon ">
+														<i class="fa fa-suitcase "></i>
+													</div>
+													<div class="add-edu-input-bx ">
 
-									<div class="row">
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Past or Present Job or Experience Title" name="pastRole2" maxlength="50" formControlName="pastRole2">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-4 ">
+														<div class="row">
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput
+																		placeholder="Past or Present Job or Experience Title"
+																		name="pastRole2" maxlength="50"
+																		formControlName="pastRole2">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-4 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Past experience" name="pastMedOrg2" formControlName="pastMedOrg2">
@@ -613,7 +685,7 @@
 												</mat-select>
 											  </mat-form-field>
 										</div> -->
-										<!-- <div class="col-sm-2 ">
+															<!-- <div class="col-sm-2 ">
 										
 											<mat-form-field>
 												<mat-select placeholder="Start Year " name="startYearExp2" formControlName="startYearExp2" (change)="CheckExpEndYear2(firstFormGroup.controls.startYearExp2.value,firstFormGroup.controls.endYearExp2.value)">
@@ -636,31 +708,37 @@
 												</span>
 											</mat-form-field>
 										</div> -->
-										<div class="col-sm-12 ">
-											<mat-form-field>
-											<input matInput placeholder="Description " name="description2" maxlength="1500" formControlName="description2">
-											</mat-form-field>
-										</div>
-										<div class="del-edu-bx ">
-											<i class="fa fa-trash" (click)="removeExperience2()"></i>
-										</div>
-									</div>
-									</div>
-							</div>
+															<div class="col-sm-12 ">
+																<mat-form-field>
+																	<input matInput placeholder="Description "
+																		name="description2" maxlength="1500"
+																		formControlName="description2">
+																</mat-form-field>
+															</div>
+															<div class="del-edu-bx ">
+																<i class="fa fa-trash"
+																	(click)="removeExperience2()"></i>
+															</div>
+														</div>
+													</div>
+												</div>
 
-								<div class="add-edu-list " *ngIf="AddExperience3">
-								<div class="add-edu-icon ">
-									<i class="fa fa-suitcase "></i>
-								</div>
-								<div class="add-edu-input-bx ">
+												<div class="add-edu-list " *ngIf="AddExperience3">
+													<div class="add-edu-icon ">
+														<i class="fa fa-suitcase "></i>
+													</div>
+													<div class="add-edu-input-bx ">
 
-									<div class="row ">
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Past or Present Job or Experience Title" name="pastRole3" maxlength="50" formControlName="pastRole3">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-4 ">
+														<div class="row ">
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput
+																		placeholder="Past or Present Job or Experience Title"
+																		name="pastRole3" maxlength="50"
+																		formControlName="pastRole3">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-4 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Past experience" name="pastMedOrg3" formControlName="pastMedOrg3">
@@ -671,7 +749,7 @@
 												</mat-select>
 											  </mat-form-field>
 										</div> -->
-										<!-- <div class="col-sm-2 ">
+															<!-- <div class="col-sm-2 ">
 											
 											<mat-form-field>
 												<mat-select placeholder="Start Year " name="startYearExp3" formControlName="startYearExp3" (change)="CheckExpEndYear3(firstFormGroup.controls.startYearExp3.value,firstFormGroup.controls.endYearExp3.value)">
@@ -694,31 +772,37 @@
 												  </span>
 											  </mat-form-field>
 										</div> -->
-										<div class="col-sm-12">
-											<mat-form-field>
-											<input matInput placeholder="Description " name="description3" maxlength="1500" formControlName="description3">
-											</mat-form-field>
-										</div>
-										<div class="del-edu-bx ">
-											<i class="fa fa-trash" (click)="removeExperience3()"></i>
-										</div>
-									</div>
-								</div>
-							</div>
+															<div class="col-sm-12">
+																<mat-form-field>
+																	<input matInput placeholder="Description "
+																		name="description3" maxlength="1500"
+																		formControlName="description3">
+																</mat-form-field>
+															</div>
+															<div class="del-edu-bx ">
+																<i class="fa fa-trash"
+																	(click)="removeExperience3()"></i>
+															</div>
+														</div>
+													</div>
+												</div>
 
-							<div class="add-edu-list " *ngIf="AddExperience4">
-								<div class="add-edu-icon ">
-									<i class="fa fa-suitcase "></i>
-								</div>
-								<div class="add-edu-input-bx ">
+												<div class="add-edu-list " *ngIf="AddExperience4">
+													<div class="add-edu-icon ">
+														<i class="fa fa-suitcase "></i>
+													</div>
+													<div class="add-edu-input-bx ">
 
-									<div class="row ">
-										<div class="col-sm-4 ">
-											<mat-form-field>
-											<input matInput placeholder="Past or Present Job or Experience Title" name="pastRole4" maxlength="50" formControlName="pastRole4">
-											</mat-form-field>
-										</div>
-										<!-- <div class="col-sm-4 ">
+														<div class="row ">
+															<div class="col-sm-4 ">
+																<mat-form-field>
+																	<input matInput
+																		placeholder="Past or Present Job or Experience Title"
+																		name="pastRole4" maxlength="50"
+																		formControlName="pastRole4">
+																</mat-form-field>
+															</div>
+															<!-- <div class="col-sm-4 ">
 										
 											<mat-form-field>
 												<mat-select placeholder="Past experience" name="pastMedOrg4" formControlName="pastMedOrg4">
@@ -729,7 +813,7 @@
 												</mat-select>
 											  </mat-form-field>
 										</div> -->
-										<!-- <div class="col-sm-2 ">
+															<!-- <div class="col-sm-2 ">
 										
 											<mat-form-field>
 												<mat-select placeholder="Start Year " name="startYearExp4" formControlName="startYearExp4" (change)="CheckExpEndYear4(firstFormGroup.controls.startYearExp4.value,firstFormGroup.controls.endYearExp4.value)">
@@ -752,28 +836,33 @@
 												  </span>
 											  </mat-form-field>
 										</div> -->
-										<div class="col-sm-12 ">
-											<mat-form-field>
-											<input matInput placeholder="Description " name="description4" maxlength="1500" formControlName="description4">
-											</mat-form-field>
+															<div class="col-sm-12 ">
+																<mat-form-field>
+																	<input matInput placeholder="Description "
+																		name="description4" maxlength="1500"
+																		formControlName="description4">
+																</mat-form-field>
+															</div>
+															<div class="del-edu-bx ">
+																<i class="fa fa-trash"
+																	(click)="removeExperience4()"></i>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+												<div class="add-edu-list ">
+													<button mat-button class="pro-btn-border"
+														(click)="appendNewExperience()">+ Add Additional Job or Work
+														Experience</button>
+												</div>
+											</div>
 										</div>
-										<div class="del-edu-bx ">
-											<i class="fa fa-trash" (click)="removeExperience4()"></i>
-										</div>
+										<!-- Experience end -->
 									</div>
 								</div>
 							</div>
-									
-								
-							<div class="add-edu-list ">
-								<button mat-button class="pro-btn-border" (click)="appendNewExperience()">+ Add Additional Job or Work Experience</button>
-							</div>
-							</div>
-							</div>
-							<!-- Experience end -->
-						</div>
-					</div>
-				</div>
 							<div class="row">
 								<div class="col-sm-12 ">
 									<div class="pro-signup-bx white-bx-shadow mt-3 ">
@@ -784,10 +873,14 @@
 											<div class="row ">
 												<div class="col-sm-4">
 													<mat-form-field>
-														<input matInput placeholder="Username * " formControlName="Username" minlength="8" maxlength="50" (blur)="validateOnChangeFirst()">
+														<input matInput placeholder="Username * "
+															formControlName="Username" minlength="8" maxlength="50"
+															(blur)="validateOnChangeFirst()">
 														<mat-error>Username must be at least 8 characters</mat-error>
 													</mat-form-field>
-													<p style="color: #737373;font-size: 13px;">If this needs to be changed you will need to contact the website admin or use Contact Us</p>
+													<p style="color: #737373;font-size: 13px;">If this needs to be
+														changed you will need to contact the website admin or use
+														Contact Us</p>
 												</div>
 											</div>
 										</div>
@@ -795,22 +888,34 @@
 											<div class="row ">
 												<div class="col-sm-3 ">
 													<mat-form-field class="example-full-width ">
-														<input matInput placeholder="Enter Password " [type]="hide ? 'password' : 'text'" type="password" maxlength="50" formControlName="password"
-														 name="password" minlength="6">
-														<mat-icon matSuffix (click)="hide = !hide" style="cursor:pointer">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+														<input matInput placeholder="Enter Password "
+															[type]="hide ? 'password' : 'text'" type="password"
+															maxlength="50" formControlName="password" name="password"
+															minlength="6" (change)="somethingChanged()">
+														<mat-icon matSuffix (click)="hide = !hide"
+															style="cursor:pointer">{{hide ? 'visibility' :
+															'visibility_off'}}</mat-icon>
 														<mat-error>
-																Password must be at least 6 characters long.
-																  </mat-error>
+															Password must be at least 6 characters long.
+														</mat-error>
 													</mat-form-field>
-													<ng2-password-strength-bar [passwordToCheck]="this.firstFormGroup.value.password" [barLabel]="barLabel" [barColors]="myColors">
+													<ng2-password-strength-bar
+														[passwordToCheck]="this.firstFormGroup.value.password"
+														[barLabel]="barLabel" [barColors]="myColors">
 													</ng2-password-strength-bar>
 												</div>
 												<div class="col-sm-3 ">
 													<mat-form-field class="example-full-width ">
-														<input matInput placeholder="Confirm Password " type="password" formControlName="confirmpassword" maxlength="20" name="confirmpassword">
-														<mat-error *ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">
-																password not match
-																  </mat-error>
+														<input matInput placeholder="Confirm Password "
+															[(ngModel)]="confirmpassword" [type]="hideP2 ? 'password' : 'text'"
+															formControlName="confirmpassword" maxlength="20"
+															name="confirmpassword">
+															<mat-icon matSuffix (click)="hideP2 = !hideP2" style="cursor:pointer">{{hideP2 ? 'visibility' :
+																'visibility_off'}}</mat-icon>
+														<mat-error
+															*ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">
+															password not match
+														</mat-error>
 													</mat-form-field>
 												</div>
 											</div>
@@ -824,7 +929,8 @@
 								<div class="row ">
 									<div class="col-sm-12 signup-ftr-right ">
 										<!-- <button class="pro-btn1 " mat-button (click)="SaveProviderInfo() ">Save and Complete later</button> -->
-										<button mat-button matStepperNext class="pro-btn1" (click)="validateFirst()">Next</button>
+										<button mat-button matStepperNext class="pro-btn1"
+											(click)="validateFirst()">Next</button>
 									</div>
 								</div>
 							</div>
@@ -832,7 +938,8 @@
 					</form>
 				</mat-step>
 
-				<mat-step [stepControl]="secondFormGroup" *ngIf="this.firstFormGroup.value.password===this.firstFormGroup.value.confirmpassword && isvalidate">
+				<mat-step [stepControl]="secondFormGroup"
+					*ngIf="this.firstFormGroup.value.password===this.firstFormGroup.value.confirmpassword && isvalidate">
 					<form [formGroup]="secondFormGroup ">
 						<ng-template matStepLabel>
 							<h6>Skills & Treatment</h6>
@@ -855,8 +962,10 @@
 										</div> -->
 										<div class="pro-cont-body p-a-15 ">
 											<mat-form-field>
-												<mat-select placeholder="Common Problems" name="Commonproblems" formControlName="Commonproblems" multiple>
-													<mat-option *ngFor="let Commonproblem of CProblems " [value]="Commonproblem">
+												<mat-select placeholder="Common Problems" name="Commonproblems"
+													formControlName="Commonproblems" multiple>
+													<mat-option *ngFor="let Commonproblem of CProblems "
+														[value]="Commonproblem">
 														{{Commonproblem.MasterName}}
 													</mat-option>
 												</mat-select>
@@ -864,8 +973,10 @@
 										</div>
 										<div class="pro-cont-body p-a-15 ">
 											<mat-form-field>
-												<mat-select placeholder="Less Common Problems" name="Uncommonproblems" formControlName="Uncommonproblems" multiple>
-													<mat-option *ngFor="let Uncommonproblem of UProblems " [value]="Uncommonproblem ">
+												<mat-select placeholder="Less Common Problems" name="Uncommonproblems"
+													formControlName="Uncommonproblems" multiple>
+													<mat-option *ngFor="let Uncommonproblem of UProblems "
+														[value]="Uncommonproblem ">
 														{{Uncommonproblem.MasterName}}
 													</mat-option>
 												</mat-select>
@@ -873,8 +984,10 @@
 										</div>
 										<div class="pro-cont-body p-a-15 ">
 											<mat-form-field>
-												<mat-select placeholder="Social Problems" name="Socialproblems" formControlName="Socialproblems" multiple>
-													<mat-option *ngFor="let Socialproblem of SProblems " [value]="Socialproblem">
+												<mat-select placeholder="Social Problems" name="Socialproblems"
+													formControlName="Socialproblems" multiple>
+													<mat-option *ngFor="let Socialproblem of SProblems "
+														[value]="Socialproblem">
 														{{Socialproblem.MasterName}}
 													</mat-option>
 												</mat-select>
@@ -891,7 +1004,8 @@
 										</div>
 										<div class="pro-cont-body p-a-15 ">
 											<mat-form-field>
-												<mat-select placeholder="Skills" name="skill" formControlName="skill" multiple>
+												<mat-select placeholder="Skills" name="skill" formControlName="skill"
+													multiple>
 													<mat-option *ngFor="let skill of Skills " [value]="skill ">
 														{{skill.MasterName}}
 													</mat-option>
@@ -901,28 +1015,30 @@
 									</div>
 								</div>
 							</div>
-								<!--Type of Service Start  -->
-								
-								<div class="row ">
-									<div class="col-sm-12 ">
-										<div class="pro-signup-bx white-bx-shadow mt-3 ">
-											<div class="pro-comn-hdr ">
-												<h6>Select Type Of Service</h6>
-											</div>
-											<div class="pro-cont-body p-a-15 ">
-												<mat-form-field>
-													<mat-select placeholder="TypeOfService" name="TypeOfServiceData" formControlName="TypeOfServiceData" multiple>
-														<mat-option *ngFor="let TypeOfServiceData of TypeOfService" [value]="TypeOfServiceData">
-															{{TypeOfServiceData.MasterName}}
-														</mat-option>
-													</mat-select>
-												</mat-form-field>
-											</div>
+							<!--Type of Service Start  -->
+
+							<div class="row ">
+								<div class="col-sm-12 ">
+									<div class="pro-signup-bx white-bx-shadow mt-3 ">
+										<div class="pro-comn-hdr ">
+											<h6>Select Type Of Service</h6>
+										</div>
+										<div class="pro-cont-body p-a-15 ">
+											<mat-form-field>
+												<mat-select placeholder="TypeOfService" name="TypeOfServiceData"
+													formControlName="TypeOfServiceData" multiple>
+													<mat-option *ngFor="let TypeOfServiceData of TypeOfService"
+														[value]="TypeOfServiceData">
+														{{TypeOfServiceData.MasterName}}
+													</mat-option>
+												</mat-select>
+											</mat-form-field>
 										</div>
 									</div>
 								</div>
-								
-								<!--Type of Service End  -->
+							</div>
+
+							<!--Type of Service End  -->
 							<div class="row ">
 								<div class="col-sm-12 ">
 									<div class="pro-signup-bx white-bx-shadow mt-3 ">
@@ -932,7 +1048,8 @@
 										<div class="pro-cont-body p-a-15 ">
 											<ul class="checkbx-listing-4 ">
 												<li *ngFor="let type of TypeOfAgeCatg">
-													<mat-checkbox [value]="type" (change)="OnToggleType($event)">{{type.MasterName}}</mat-checkbox>
+													<mat-checkbox [value]="type" (change)="OnToggleType($event)">
+														{{type.MasterName}}</mat-checkbox>
 												</li>
 												<!-- <mat-error *ngIf="secondFormGroup.get('typeAge').hasError('required')">
 												Accept T & C.
@@ -952,14 +1069,16 @@
 									</div>
 									<div class="col-sm-6 signup-ftr-right ">
 										<button class="pro-btn1 " mat-button matStepperPrevious>Back</button>
-										<button class="pro-btn1 " (click)="validateSecond()" mat-button matStepperNext>Next</button>
+										<button class="pro-btn1 " (click)="validateSecond()" mat-button
+											matStepperNext>Next</button>
 									</div>
 								</div>
 							</div>
 						</div>
 					</form>
 				</mat-step>
-				<mat-step [stepControl]="thirdFormGroup " *ngIf="this.firstFormGroup.value.password===this.firstFormGroup.value.confirmpassword && isvalidate">
+				<mat-step [stepControl]="thirdFormGroup "
+					*ngIf="this.firstFormGroup.value.password===this.firstFormGroup.value.confirmpassword && isvalidate">
 					<form [formGroup]="thirdFormGroup ">
 						<ng-template matStepLabel>
 							<h6>Availability & Payment</h6>
@@ -978,7 +1097,8 @@
 												<input matInput placeholder="Email ">
 											</mat-form-field> -->
 													<mat-form-field>
-														<mat-select placeholder="Insurance" name="insurance" formControlName="insurance" multiple>
+														<mat-select placeholder="Insurance" name="insurance"
+															formControlName="insurance" multiple>
 															<mat-option *ngFor="let ins of Insurance " [value]="ins ">
 																{{ins.MasterName}}
 															</mat-option>
@@ -999,7 +1119,8 @@
 										<div class="pro-cont-body p-a-15 ">
 											<ul class=" ">
 												<li *ngFor="let tele of Telehealth ">
-													<mat-checkbox [value]="tele" (change)="OnToggleTelehealth($event) ">{{tele.MasterName}}</mat-checkbox>
+													<mat-checkbox [value]="tele" (change)="OnToggleTelehealth($event) ">
+														{{tele.MasterName}}</mat-checkbox>
 												</li>
 											</ul>
 										</div>
@@ -1018,12 +1139,16 @@
 											</div>
 											<div class="ofc-day-tble-outer text-center ">
 												<div class="ofc-day-tble-in ">
-													<div class="dy-block block-1 " *ngFor="let day of AvailiabilityDay ">
+													<div class="dy-block block-1 "
+														*ngFor="let day of AvailiabilityDay ">
 														<div class="dy-blk-hdd ">
 															<h6>{{day.Days}}</h6>
-															<div class="dy-blk-body " *ngFor="let hour of AvailiabilityHours ">
+															<div class="dy-blk-body "
+																*ngFor="let hour of AvailiabilityHours ">
 																<div class="dy-rw ">
-																	<mat-checkbox [value]="hour " (change)="OnToggleAvailableHrs($event, day, hour) ">{{hour.Hours}}</mat-checkbox>
+																	<mat-checkbox [value]="hour "
+																		(change)="OnToggleAvailableHrs($event, day, hour) ">
+																		{{hour.Hours}}</mat-checkbox>
 																</div>
 															</div>
 														</div>
@@ -1044,7 +1169,9 @@
 										<div class="pro-cont-body p-a-15 ">
 											<ul class="checkbx-listing-5 ">
 												<li *ngFor="let urgency of Urgency ">
-													<mat-checkbox [value]="urgency " (change)="OnToggleUrgency($event) ">{{urgency.MasterName}}</mat-checkbox>
+													<mat-checkbox [value]="urgency "
+														(change)="OnToggleUrgency($event) ">{{urgency.MasterName}}
+													</mat-checkbox>
 												</li>
 											</ul>
 										</div>
@@ -1062,7 +1189,9 @@
 											<div class="schduling-check-list">
 												<ul>
 													<li *ngFor="let schedule of Scheduling">
-														<mat-checkbox [disabled]="schedule.flag" [value]="schedule" (change)="OnToggleSchedule($event)">{{schedule.MasterName}}</mat-checkbox>
+														<mat-checkbox [disabled]="schedule.flag" [value]="schedule"
+															(change)="OnToggleSchedule($event)">{{schedule.MasterName}}
+														</mat-checkbox>
 													</li>
 												</ul>
 											</div>
@@ -1082,7 +1211,8 @@
 												<!-- <span>Or</span> -->
 												<ul class="checkbx-listing-5 ">
 													<li *ngFor="let cash of CashOnly ">
-														<mat-checkbox [value]="cash " (change)="OnToggleCash($event) ">{{cash.MasterName}}</mat-checkbox>
+														<mat-checkbox [value]="cash " (change)="OnToggleCash($event) ">
+															{{cash.MasterName}}</mat-checkbox>
 													</li>
 												</ul>
 											</div>
@@ -1100,7 +1230,8 @@
 									<div class="col-sm-8 signup-ftr-right ">
 										<button class="pro-btn1 " mat-button matStepperPrevious>Back</button>
 										<button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button>
-										<button class="pro-btn1 " mat-button (click)="SaveProviderInfo() ">Submit</button>
+										<button class="pro-btn1 " mat-button
+											(click)="SaveProviderInfo() ">Submit</button>
 									</div>
 								</div>
 							</div>
@@ -1120,9 +1251,12 @@
 			<h6 class="">You will be hearing from us after we review and approve your application.</h6>
 
 			<h6 class="">Please use Contact Us if you have any questions or feedback</h6> -->
-			<h5>You successfully submitted your professional information.  We will be sending you an email. </h5>
-			<h6>We recently learned that certain cyber attacks are interfering with emails sent to some email providers.  Please check your spam or junk folder if you do not hear from us.	</h6>
-			<h6><p>Need Help?</p>Contact us at admin@AmericanMentalHealth.com</h6>
+			<h5>You successfully submitted your professional information. We will be sending you an email. </h5>
+			<h6>We recently learned that certain cyber attacks are interfering with emails sent to some email providers.
+				Please check your spam or junk folder if you do not hear from us. </h6>
+			<h6>
+				<p>Need Help?</p>Contact us at admin@AmericanMentalHealth.com
+			</h6>
 			<button class="pro-btn1" mat-button (click)="redirectProvider()">Ok</button>
 		</div>
 	</RegDialogComponent>
@@ -1134,13 +1268,17 @@
 		<div class="vali-listing thanks-msg-popup text-center">
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.firstName==""' class="">First Name is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.lastName==""' class="">Last Name is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedAs==""' class="">Licensed as is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber==""' class="">Licence number is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.phoneNumber1==""' class="">Phone Number is required</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedAs==""' class="">Licensed as is required
+			</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber==""' class="">Licence number is
+				required</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.phoneNumber1==""' class="">Phone Number is required
+			</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.ein==""' class="">EIN is required</h6> -->
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.email==""' class="">Email is required</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.controls.email.touched==true' class="">Enter a valid Email</h6> -->
-			<h6 style="color:red;" *ngIf="firstFormGroup.get('email').hasError('email')" class="">Enter a valid Email</h6>
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('email').hasError('email')" class="">Enter a valid Email
+			</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.language==""' class="">Language is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.gender==""' class="">Gender is required</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.about==""' class="">About is required</h6> -->
@@ -1149,9 +1287,13 @@
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.state1==""' class="">State is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.city1==""' class="">City is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.zip1==""' class="">Zip is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.controls.password.invalid==true' class="">Password is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.confirmpassword==""' class="">confirm password is required</h6>
-			<h6 style="color:red;" class="" *ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">Password not match</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.controls.password.invalid==true' class="">Password is
+				required</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.confirmpassword==""' class="">confirm password is
+				required</h6>
+			<h6 style="color:red;" class=""
+				*ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">Password not match
+			</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.Username==""' class="">Username is required</h6>
 			<h6 style="color:red;" *ngIf='this.isvalidate===false' class="">Username or Email is already registered</h6>
 			<!-- <h6 style="color:red;" *ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmPassword" class="">Password not match</h6> -->
@@ -1163,7 +1305,7 @@
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.enterPassword==this.firstFormGroup.value.confirmPassword' class="">Password does not match</h6> -->
 		</div>
 		<div class="mt-1 mb-1 text-center">
-			
+
 			<button class="pro-btn1" mat-button (click)="CloseValidateForm()">Close</button>
 		</div>
 	</app-validate-form>

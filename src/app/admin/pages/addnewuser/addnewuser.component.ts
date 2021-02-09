@@ -10,6 +10,7 @@ import { CustomValidationService } from '../../../Services/custom-validation.ser
 import { Router } from '@angular/router';
 import { CropperSettings, Bounds } from 'ng2-img-cropper';
 import { DISABLED } from '@angular/forms/src/model';
+import { MustMatch } from '../../../Services/must-match.validator';
 
 @Component({
   selector: 'app-addnewuser',
@@ -31,13 +32,16 @@ export class AddnewuserComponent implements OnInit {
   providerInfoObj: any;
   currentProviderImage: any;
   providerid: string;
-  GenderTypeCode:any=[];
+  GenderTypeCode: any = [];
   showUpDateButton = true;
   updateshowbutton = false;
-  disableemail=false;
+  disableemail = false;
   imageChangedEvent: any = '';
   croppedImage: any = '';
   cropperReady = false;
+  confirmpassword: string;
+  hideP1 = true;
+  hideP2 = true;
   __PushAllTagsInObject: ProviderTag[];
   __AllMasterCode: any = [];
   __AllTypeCode: any = [];
@@ -119,19 +123,19 @@ export class AddnewuserComponent implements OnInit {
 
 
   fileChangeEvent(event: any): void {
-      this.imageChangedEvent = event;
+    this.imageChangedEvent = event;
   }
   imageCropped(image: string) {
-      this.croppedImage = image;
-      this.currentProviderImage="";
+    this.croppedImage = image;
+    this.currentProviderImage = "";
   }
   imageLoaded() {
     this.cropperReady = true;
   }
-  imageLoadFailed () {
+  imageLoadFailed() {
     console.log('Load failed');
   }
-  constructor(private validationService: CustomValidationService,private setting: AppSettingsService, private consumerService: ConsumerService, private toasterService: ToastrService, private spinnerService: Ng4LoadingSpinnerService, private appSettingService: AppSettingsService, private fb: FormBuilder, private router: Router) {
+  constructor(private validationService: CustomValidationService, private setting: AppSettingsService, private consumerService: ConsumerService, private toasterService: ToastrService, private spinnerService: Ng4LoadingSpinnerService, private appSettingService: AppSettingsService, private fb: FormBuilder, private router: Router) {
     this.Initialize();
 
     this.providerid = localStorage.getItem("EditProviderUserId");
@@ -142,12 +146,13 @@ export class AddnewuserComponent implements OnInit {
       this.consumerService.GetProviderById(this.appSettingService.getBaseUrl() + 'ManageUser/GetProviderById?id=' + this.providerid).subscribe(response => {
 
         this.showUpDateButton = false;
-        this.updateshowbutton= true;
+        this.updateshowbutton = true;
         this.providerInfoObj = response.data.ProvidersModel;
         this.currentProviderImage = this.appSettingService.getImageUrl() + "/" + response.data.ProvidersModel.PhotoPath;
         this.removePassword();
         this.InsertData();
-        this.disableemail=true;
+        this.disableemail = true;
+        this.addUserForm.controls['userName'].disable();
       });
     }
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
@@ -195,7 +200,7 @@ export class AddnewuserComponent implements OnInit {
     // this.cropperSettings1.cropperDrawSettings.strokeWidth = 2;
 
     // //this.data1 = {};
-    this.croppedImage="";
+    this.croppedImage = "";
     /////
   }
   //image crop
@@ -223,7 +228,10 @@ export class AddnewuserComponent implements OnInit {
       language: [this.providerInfoObj.Language, Validators.required],
       about: [this.providerInfoObj.About],
       image: [this.providerInfoObj.PhotoPath],
-      BriefDescription: [this.providerInfoObj.BriefDescription]
+      BriefDescription: [this.providerInfoObj.BriefDescription],
+      userName: [''],
+      password: [''],
+      confirmpassword: ['']
       //imageProvider: [this.providerInfoObj.imageProvider],
     });
   }
@@ -232,7 +240,7 @@ export class AddnewuserComponent implements OnInit {
       firstName: ['', Validators.required],
       middleName: [''],
       lastName: ['', Validators.required],
-      Postnominalletters:[''],
+      Postnominalletters: [''],
       licencedAs: this.fb.control('', Validators.required),
       licencedNumber: ['', Validators.required],
       gender: ['', Validators.required],
@@ -243,13 +251,16 @@ export class AddnewuserComponent implements OnInit {
       websiteLink: [''],
       language: ['', Validators.required],
       about: [''],
-      BriefDescription:[''],
+      BriefDescription: [''],
       image: [''],
       imageProvider: [''],
       //password: ['', Validators.required],
       //confirmpassword: ['', Validators.required],
-      password: ['',Validators.required],
-      confirmpassword: ['', Validators.compose([Validators.required, this.validationService.ConfirmPassword, Validators.minLength(6), Validators.maxLength(20)])],
+      userName: ['', Validators.required],
+      password: ['', Validators.compose([Validators.required, this.validationService.passwordPatternValidator()])],
+      confirmpassword: ['', Validators.required]
+    }, {
+      validator: MustMatch('password', 'confirmpassword')
     }
     );
     this.providerInfo = {
@@ -257,7 +268,7 @@ export class AddnewuserComponent implements OnInit {
       FirstName: null,
       MiddleName: null,
       LastName: null,
-      Postnominalletters:null,
+      Postnominalletters: null,
       LicensedAs: null,
       LicenseNumber: null,
       Gender: null,
@@ -271,17 +282,23 @@ export class AddnewuserComponent implements OnInit {
       PhotoPath: null,
       VideoPath: null,
       Password: null,
+      Username: null,
       ProviderLocation: null,
       ProviderEducationDetails: null,
       ProviderExperience: null,
       ProviderTag: null,
       ManageHoursDaysViewModel: null,
-      DeleteManageHoursDaysViewModel:null,
-      DeleteProviderTag:null,
-      BriefDescription:null
+      DeleteManageHoursDaysViewModel: null,
+      DeleteProviderTag: null,
+      BriefDescription: null
 
     }
   }
+
+  somethingChanged() {
+    this.confirmpassword = null;
+  }
+
   private matchPassword(AC: AbstractControl) {
     return AC.get('password').value === AC.get('confirmpassword').value ? null : { mailmismatch: true };
   }
@@ -289,22 +306,22 @@ export class AddnewuserComponent implements OnInit {
     if (this.providerid == null) {
       if (this.addUserForm.status == 'VALID') {
 
-        this.providerInfo.ProviderTag = [];  
+        this.providerInfo.ProviderTag = [];
         // this.providerInfo.ProviderEducationDetails = [];
         // this.providerInfo.ProviderExperience = [];
         // this.providerInfo.ProviderLocation = [];
         // this.providerInfo.ManageHoursDaysViewModel = [];
-         
+
         this.__PushAllTagsInObject = [];
         this.__PushAllTagsInObject = [];
-        this.MasterTagResult.forEach(element=>{
-          if(element.TypeName=="Gender"){
+        this.MasterTagResult.forEach(element => {
+          if (element.TypeName == "Gender") {
             this.GenderTypeCode.push(element)
           }
         })
-        if(this.GenderTypeCode.length > 0){
-          this.GenderTypeCode.forEach(element=>{
-            if(element.MasterName===this.addUserForm.value.gender){
+        if (this.GenderTypeCode.length > 0) {
+          this.GenderTypeCode.forEach(element => {
+            if (element.MasterName === this.addUserForm.value.gender) {
               this.__PushAllTagsInObject.push({
                 TypeCode: element.TypeCode,
                 MasterCode: element.MasterCode
@@ -323,15 +340,16 @@ export class AddnewuserComponent implements OnInit {
         //this.providerInfo.ProviderUserId = '';
         this.providerInfo.FirstName = this.addUserForm.value.firstName;
         this.providerInfo.LastName = this.addUserForm.value.lastName;
-        this.providerInfo.Postnominalletters=this.addUserForm.value.Postnominalletters;
+        this.providerInfo.Postnominalletters = this.addUserForm.value.Postnominalletters;
         this.providerInfo.MiddleName = this.addUserForm.value.middleName;
         this.providerInfo.NPI = this.addUserForm.value.npi;
         this.providerInfo.About = this.addUserForm.value.about;
-        this.providerInfo.BriefDescription=this.addUserForm.value.BriefDescription;
+        this.providerInfo.BriefDescription = this.addUserForm.value.BriefDescription;
         this.providerInfo.EIN = this.addUserForm.value.ein;
         this.providerInfo.Email = this.addUserForm.value.email;
         this.providerInfo.Gender = this.addUserForm.value.gender;
         this.providerInfo.Password = this.addUserForm.value.password;
+        this.providerInfo.Username = this.addUserForm.value.userName;
         this.providerInfo.LicensedAs = this.addUserForm.value.licencedAs;
         this.providerInfo.PhotoPath = this.croppedImage;
         // if (this.addUserForm.value.licencedAs.MasterName != null) {
@@ -351,7 +369,7 @@ export class AddnewuserComponent implements OnInit {
         }
         this.providerInfo.ProviderTag = this.__PushAllTagsInObject;
         //
-       
+
         this.spinnerService.show();
         this.consumerService.PostProviderUserDetails(this.appSettingService.getBaseUrl() + 'Account/RegisterProviderByAdmin', this.providerInfo).subscribe(response => {
           if (response.StatusCode == 200) //Success
@@ -371,20 +389,19 @@ export class AddnewuserComponent implements OnInit {
         })
       }
     }
-    else{
-      if (this.addUserForm.status == 'VALID') 
-      {
+    else {
+      if (this.addUserForm.status == 'VALID') {
         this.__PushAllTagsInObject = [];
 
         this.__PushAllTagsInObject = [];
-        this.MasterTagResult.forEach(element=>{
-          if(element.TypeName=="Gender"){
+        this.MasterTagResult.forEach(element => {
+          if (element.TypeName == "Gender") {
             this.GenderTypeCode.push(element)
           }
         })
-        if(this.GenderTypeCode.length > 0){
-          this.GenderTypeCode.forEach(element=>{
-            if(element.MasterName===this.addUserForm.value.gender){
+        if (this.GenderTypeCode.length > 0) {
+          this.GenderTypeCode.forEach(element => {
+            if (element.MasterName === this.addUserForm.value.gender) {
               this.__PushAllTagsInObject.push({
                 TypeCode: element.TypeCode,
                 MasterCode: element.MasterCode
@@ -403,11 +420,11 @@ export class AddnewuserComponent implements OnInit {
         this.providerInfo.ProviderUserId = this.providerid;
         this.providerInfo.FirstName = this.addUserForm.value.firstName;
         this.providerInfo.LastName = this.addUserForm.value.lastName;
-        this.providerInfo.Postnominalletters=this.addUserForm.value.Postnominalletters;
+        this.providerInfo.Postnominalletters = this.addUserForm.value.Postnominalletters;
         this.providerInfo.MiddleName = this.addUserForm.value.middleName;
         this.providerInfo.NPI = this.addUserForm.value.npi;
         this.providerInfo.About = this.addUserForm.value.about;
-        this.providerInfo.BriefDescription=this.addUserForm.value.BriefDescription;
+        this.providerInfo.BriefDescription = this.addUserForm.value.BriefDescription;
         this.providerInfo.EIN = this.addUserForm.value.ein;
         this.providerInfo.Email = this.addUserForm.value.email;
         this.providerInfo.Gender = this.addUserForm.value.gender;
@@ -422,8 +439,8 @@ export class AddnewuserComponent implements OnInit {
         this.spinnerService.show();
         this.consumerService.PostProviderUserDetails(this.appSettingService.getBaseUrl() + 'Account/RegisterProviderByAdmin', this.providerInfo).subscribe(response => {
           if (response.Message = "Success") {
-              this.spinnerService.hide();
-               
+            this.spinnerService.hide();
+
             this.toasterService.success('Provider updated successfully');
             this.router.navigate(['/admin/manageuser']);
           }
@@ -431,81 +448,79 @@ export class AddnewuserComponent implements OnInit {
             this.spinnerService.hide();
             this.toasterService.error('Something went wrong');
           }
-         
+
         })
-      } 
-      
-      else{
+      }
+
+      else {
         this.toasterService.error('Something went wrong');
-      }   
+      }
     }
   }
 
-  UpdateUserInfo() 
-  {
-    if (this.addUserForm.valid == true) 
-      {
+  UpdateUserInfo() {
+    if (this.addUserForm.valid == true) {
 
-        this.__PushAllTagsInObject = [];
-        this.MasterTagResult.forEach(element=>{
-          if(element.TypeName=="Gender"){
-            this.GenderTypeCode.push(element)
+      this.__PushAllTagsInObject = [];
+      this.MasterTagResult.forEach(element => {
+        if (element.TypeName == "Gender") {
+          this.GenderTypeCode.push(element)
+        }
+      })
+      if (this.GenderTypeCode.length > 0) {
+        this.GenderTypeCode.forEach(element => {
+          if (element.MasterName === this.addUserForm.value.gender) {
+            this.__PushAllTagsInObject.push({
+              TypeCode: element.TypeCode,
+              MasterCode: element.MasterCode
+            })
           }
         })
-        if(this.GenderTypeCode.length > 0){
-          this.GenderTypeCode.forEach(element=>{
-            if(element.MasterName===this.addUserForm.value.gender){
-              this.__PushAllTagsInObject.push({
-                TypeCode: element.TypeCode,
-                MasterCode: element.MasterCode
-              })
-            }
-          })
-        }
-       
+      }
 
-        if (this.__PushAllTagsInObject != undefined) {
-          this.__PushAllTagsInObject.forEach(element => {
-            this.__AllMasterCode.push(element.MasterCode);
-            this.__AllTypeCode.push(element.TypeCode);
-          })
-        }
 
-        this.providerInfo.ProviderUserId = this.providerid;
-        this.providerInfo.FirstName = this.addUserForm.value.firstName;
-        this.providerInfo.LastName = this.addUserForm.value.lastName;
-        this.providerInfo.MiddleName = this.addUserForm.value.middleName;
-        this.providerInfo.Postnominalletters=this.addUserForm.value.Postnominalletters;
-        this.providerInfo.NPI = this.addUserForm.value.npi;
-        this.providerInfo.About = this.addUserForm.value.about;
-        this.providerInfo.BriefDescription=this.addUserForm.value.BriefDescription;
-        this.providerInfo.EIN = this.addUserForm.value.ein;
-        this.providerInfo.Email = this.addUserForm.value.email;
-        this.providerInfo.Gender = this.addUserForm.value.gender;
-        this.providerInfo.Password = this.addUserForm.value.password;
-        this.providerInfo.LicensedAs = this.addUserForm.value.licencedAs;
-        this.providerInfo.PhotoPath = this.croppedImage;
-        this.providerInfo.LicenseNumber = this.addUserForm.value.licencedNumber;
-        this.providerInfo.TaxId = this.addUserForm.value.taxId;
-        this.providerInfo.WebsiteLink = this.addUserForm.value.websiteLink;
-        this.providerInfo.Language = this.addUserForm.value.language;
-        this.providerInfo.ProviderTag = this.__PushAllTagsInObject;
-        this.spinnerService.show();
-        this.consumerService.PostProviderUserDetails(this.appSettingService.getBaseUrl() + 'Account/RegisterProviderByAdmin', this.providerInfo).subscribe(response => {
-          if (response.Message = "Success") {
-              this.spinnerService.hide();
-            this.toasterService.success('Provider updated successfully');
-            this.router.navigate(['/admin/manageuser']);
-          }
-          else {
-            this.spinnerService.hide();
-            this.toasterService.error('Something went wrong');
-          }
+      if (this.__PushAllTagsInObject != undefined) {
+        this.__PushAllTagsInObject.forEach(element => {
+          this.__AllMasterCode.push(element.MasterCode);
+          this.__AllTypeCode.push(element.TypeCode);
         })
-      } 
-      else{
-        this.toasterService.error('Please fill the required fields');
-      } 
+      }
+
+      this.providerInfo.ProviderUserId = this.providerid;
+      this.providerInfo.FirstName = this.addUserForm.value.firstName;
+      this.providerInfo.LastName = this.addUserForm.value.lastName;
+      this.providerInfo.MiddleName = this.addUserForm.value.middleName;
+      this.providerInfo.Postnominalletters = this.addUserForm.value.Postnominalletters;
+      this.providerInfo.NPI = this.addUserForm.value.npi;
+      this.providerInfo.About = this.addUserForm.value.about;
+      this.providerInfo.BriefDescription = this.addUserForm.value.BriefDescription;
+      this.providerInfo.EIN = this.addUserForm.value.ein;
+      this.providerInfo.Email = this.addUserForm.value.email;
+      this.providerInfo.Gender = this.addUserForm.value.gender;
+      this.providerInfo.Password = this.addUserForm.value.password;
+      this.providerInfo.LicensedAs = this.addUserForm.value.licencedAs;
+      this.providerInfo.PhotoPath = this.croppedImage;
+      this.providerInfo.LicenseNumber = this.addUserForm.value.licencedNumber;
+      this.providerInfo.TaxId = this.addUserForm.value.taxId;
+      this.providerInfo.WebsiteLink = this.addUserForm.value.websiteLink;
+      this.providerInfo.Language = this.addUserForm.value.language;
+      this.providerInfo.ProviderTag = this.__PushAllTagsInObject;
+      this.spinnerService.show();
+      this.consumerService.PostProviderUserDetails(this.appSettingService.getBaseUrl() + 'Account/RegisterProviderByAdmin', this.providerInfo).subscribe(response => {
+        if (response.Message = "Success") {
+          this.spinnerService.hide();
+          this.toasterService.success('Provider updated successfully');
+          this.router.navigate(['/admin/manageuser']);
+        }
+        else {
+          this.spinnerService.hide();
+          this.toasterService.error('Something went wrong');
+        }
+      })
+    }
+    else {
+      this.toasterService.error('Please fill the required fields');
+    }
   }
 
   removePassword() {
