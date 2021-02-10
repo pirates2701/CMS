@@ -178,8 +178,11 @@
             <div class="row">
               <div class="col-sm-3">
                 <mat-form-field class="example-full-width ">
-                  <input matInput placeholder="Enter UserName" name="username" type="text" maxlength="50"
+                  <input matInput placeholder="Enter UserName" name="username" type="text" maxlength="30"
                     formControlName="userName">
+                    <mat-error>
+                      Username must be at least 6 alphanumeric characters
+                    </mat-error>
                 </mat-form-field>
               </div>
             </div>

@@ -13,7 +13,9 @@ export class CustomValidationService {
       if (!control.value) {
         return null;
       }
-      const regex = new RegExp('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&#~^])[A-Za-z\d$@$!%*?&#~^].{8,}$');
+      // const regex = new RegExp('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$');
+      const regex = new RegExp('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&#~^])[A-Za-z\d$@$!%*?&#~^].{7,}$');
+      
       const valid = regex.test(control.value);
       return valid ? null : { invalidPassword: true };
     };

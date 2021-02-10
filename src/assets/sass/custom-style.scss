@@ -1725,3 +1725,17 @@ app-mus {
 @media all and (max-width:768px){
 	.res-width{ width:100%;}
 }
+
+.mat-form-field-wrapper .mat-form-field-subscript-wrapper{
+	position: relative;
+}
+.mat-form-field-wrapper .mat-form-field-underline{
+	position: relative;
+	bottom: auto;
+}
+.mat-form-field-wrapper .mat-form-field-subscript-wrapper{
+	position: relative;
+}
+
+
+

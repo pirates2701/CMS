@@ -18,6 +18,8 @@ import { MustMatch } from '../../../Services/must-match.validator';
   styleUrls: ['./addnewuser.component.scss']
 })
 export class AddnewuserComponent implements OnInit {
+  unamePattern = "^(?=.*[a-z])(?=.*[0-9]).{6,30}$"; //"^[a-z0-9_-]{6,20}$";
+
   LicensedAs = [];
   MasterTagResult = [];
   Age = [];
@@ -256,7 +258,7 @@ export class AddnewuserComponent implements OnInit {
       imageProvider: [''],
       //password: ['', Validators.required],
       //confirmpassword: ['', Validators.required],
-      userName: ['', Validators.required],
+      userName: ['', [Validators.required, Validators.pattern(this.unamePattern)]],
       password: ['', Validators.compose([Validators.required, this.validationService.passwordPatternValidator()])],
       confirmpassword: ['', Validators.required]
     }, {
@@ -525,5 +527,17 @@ export class AddnewuserComponent implements OnInit {
 
   removePassword() {
     document.getElementById("removePassword").remove();
+  }
+
+  // Only AlphaNumeric
+  keyPressAlphaNumeric(event) {
+debugger
+    var inp = String.fromCharCode(event.keyCode);
+
+    if (/[a-zA-Z0-9]/.test(inp)) {
+      return { notSame: true };
+    } else {
+      return  { notSame: false };
+    }
   }
 }
