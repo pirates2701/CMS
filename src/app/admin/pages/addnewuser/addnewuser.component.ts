@@ -18,7 +18,7 @@ import { MustMatch } from '../../../Services/must-match.validator';
   styleUrls: ['./addnewuser.component.scss']
 })
 export class AddnewuserComponent implements OnInit {
-  unamePattern = "^(?=.*[a-z])(?=.*[0-9]).{6,30}$"; //"^[a-z0-9_-]{6,20}$";
+  unamePattern = "^(?=.*[a-zA-Z])(?=.*[0-9]).{6,30}$"; //"^[a-z0-9_-]{6,20}$";
 
   LicensedAs = [];
   MasterTagResult = [];
