@@ -49,32 +49,32 @@ export class MushomeComponent implements OnInit {
 
   }
 
-  GetMusFlagByDomainName() {
-    this.providerService.GetMusFlagByDomainName(this.appSettingService.getBaseUrl() + 'MUS/GetMusFlagByDomainName?SiteName=' + this.currentURL).subscribe(response => {
+  // GetMusFlagByDomainName() {
+  //   this.providerService.GetMusFlagByDomainName(this.appSettingService.getBaseUrl() + 'MUS/GetMusFlagByDomainName?SiteName=' + this.currentURL).subscribe(response => {
 
-      if (response.responseData !== null) {
-        if (response.responseData.isMusLink) {
-          if (response.responseData.isDomainName) {
-            this.GetAllRecordForViewPageByName();
-          }
-          else {
-            this.router.navigate(['/mussiteunderconstruction']);
-            this.spinnerService.hide();
-          }
-        }
-        else {
-          this.router.navigate(['/mussiteunderconstruction']);
-          this.spinnerService.hide();
-        }
-      }
-      else {
-        this.router.navigate(['/mussiteunderconstruction']);
-        this.spinnerService.hide();
-      }
-    }, err => {
-      this.spinnerService.hide();
-    });
-  }
+  //     if (response.responseData !== null) {
+  //       if (response.responseData.isMusLink) {
+  //         if (response.responseData.isDomainName) {
+  //           this.GetAllRecordForViewPageByName();
+  //         }
+  //         else {
+  //           this.router.navigate(['/mussiteunderconstruction']);
+  //           this.spinnerService.hide();
+  //         }
+  //       }
+  //       else {
+  //         this.router.navigate(['/mussiteunderconstruction']);
+  //         this.spinnerService.hide();
+  //       }
+  //     }
+  //     else {
+  //       this.router.navigate(['/mussiteunderconstruction']);
+  //       this.spinnerService.hide();
+  //     }
+  //   }, err => {
+  //     this.spinnerService.hide();
+  //   });
+  // }
 
   checkSitePermission(response) {
     let flag = true;
@@ -102,14 +102,11 @@ export class MushomeComponent implements OnInit {
 
 
   GetAllRecordForViewPageByName() {
-    this.providerService.GetAllRecordForViewPageByName(this.appSettingService.getBaseUrl() + 'MUS/GetAllRecordForViewPageByName?SiteName=' + 'michaeledunlap.com').subscribe(response => {
-
-      debugger
+    this.providerService.GetAllRecordForViewPageByName(this.appSettingService.getBaseUrl() + 'MUS/GetAllRecordForViewPageByName?SiteName=' + this.currentURL).subscribe(response => {
+      
       if (!this.checkSitePermission(response)) {
         return;
       }
-
-
 
       this.showContent = true;
       this.viewPageModel = response.responseData;
