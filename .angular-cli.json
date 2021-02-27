@@ -26,7 +26,6 @@
         "../src/assets/sass/include.scss",
         "../node_modules/ngx-toastr/toastr.css",
         "../node_modules/froala-editor/css/froala_editor.pkgd.min.css",
-        "../node_modules/froala-editor/css/third_party/image_tui.min.css",
         "../node_modules/froala-editor/css/froala_style.min.css"
       ],
       "scripts": [
@@ -36,7 +35,6 @@
          "../node_modules/wowjs/dist/wow.js",
          "../node_modules/jquery/dist/jquery.min.js",
         "../node_modules/froala-editor/js/froala_editor.pkgd.min.js",
-        "../node_modules/froala-editor/js/third_party/image_tui.min.js",
         "../node_modules/froala-editor/js/plugins/font_family.min.js"        
       ],
       "environmentSource": "environments/environment.ts",
