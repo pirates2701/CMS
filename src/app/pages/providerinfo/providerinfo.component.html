@@ -176,16 +176,16 @@
 									<h6>Location</h6>
 								</div>
 								<div class="pro-cont-body">
-									<div class="form-group loc-search-input">
+									<!-- <div class="form-group loc-search-input">
 										<input placeholder="Put address of your office for Google Map location here"
 											autocorrect="off" autocapitalize="off" spellcheck="off" type="text"
 											class="form-control" #searchmap [formControl]="searchMapControl">
-									</div>
+									</div> -->
 									<div class="loaction-map">
 										<agm-map [latitude]="lat" [longitude]="lng">
 											<agm-marker [latitude]="lat" [longitude]="lng">
 												<agm-info-window>
-													<strong>{{label}}</strong>
+													<strong>{{ProviderInfo.FirstName}} {{ProviderInfo.LastName}} - {{label}}</strong>
 												</agm-info-window>
 
 											</agm-marker>

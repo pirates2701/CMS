@@ -148,7 +148,7 @@ export class ProviderinfoComponent implements OnInit {
       }
       this.lng = parseFloat(this.ProviderInfo.Longitude);
       this.lat = parseFloat(this.ProviderInfo.Latitude);
-      this.label=this.ProviderInfo.Address1+' '+this.ProviderInfo.City1+' '+this.ProviderInfo.State1Id;
+      this.label=this.ProviderInfo.Address1+' '+this.ProviderInfo.City1+' '+this.ProviderInfo.StateName;
       this.IsAvailable= this.ProviderInfo.IsAvailable;
 
       if(response.data.ProviderFulInformation[0].NoOfWeeks==11)
