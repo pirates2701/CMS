@@ -266,6 +266,13 @@ debugger;
             return res.json()
         });
     }
+
+    GetAllActiveFeatureTherapist(url: any) {
+        return this.http.get(url).map(res => {
+            return res.json()
+        });
+    }
+
     GetDashBoardData(url: any) {
         return this.http.get(url).map(res => {
             return res.json()
@@ -298,6 +305,13 @@ debugger;
             return res.json()
         });
     }
+
+    ActiveDeActiveContents(url: any, model: any) {
+        return this.http.post(url, model).map(res => {
+            return res.json()
+        });
+    }
+
     ActiveProvider(url: any) {
         return this.http.get(url).map(res => {
             return res.json()

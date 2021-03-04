@@ -183,7 +183,7 @@ export class HomeComponent implements OnInit {
       FirstName: [null],
       LastName: [null]
     });
-    this.GetTherapist();
+    this.GetAllActiveFeatureTherapist();
 
     let url = this.document.location.href;
     // this.meta.addTags([
@@ -514,8 +514,8 @@ export class HomeComponent implements OnInit {
     }
     return this.pagecontentid;
   }
-  GetTherapist() {
-    this.AdminService.GetFeatureTherapist(this.setting.getBaseUrl() + 'StaticPages/GetFeatureTherapist').subscribe(response => {
+  GetAllActiveFeatureTherapist() {
+    this.AdminService.GetAllActiveFeatureTherapist(this.setting.getBaseUrl() + 'StaticPages/GetAllActiveFeatureTherapist').subscribe(response => {
       response.data.FeatureTherapistModel.forEach(element => {
 
         this.TherapistList.push(
