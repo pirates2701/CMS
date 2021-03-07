@@ -122,12 +122,12 @@
 									<img src="{{item.Photo}}" alt="" />
 								</figure>
 								<h4>{{item.Name}}</h4>
-								<div class="pera-graph fr-view" [innerHTML]="item.About | safeHtml"></div>
+								<div class="pera-graph fr-view text-left" [innerHTML]="item.About | safeHtml"></div>
 								<div class="blog-bx-active-in-btn">
 									<ul>
 										<li (click)="EditTherapist(item.Id)"><i class="fa fa-pencil"></i> Edit</li>
 										<!-- <li (click)="DeleteTherapist(item.Id)"> <i class="fa fa-trash" ></i> Delete</li> -->
-										<li (click)="openActivePopup(item)"><span>{{item.ActiveDeAvtive}}</span></li>
+										<li (click)="openActivePopup(item)">{{item.ActiveDeAvtive}}</li>
 									</ul>
 								</div>
 							</div>
