@@ -531,13 +531,12 @@ export class AddnewuserComponent implements OnInit {
 
   // Only AlphaNumeric
   keyPressAlphaNumeric(event) {
-debugger
     var inp = String.fromCharCode(event.keyCode);
 
     if (/[a-zA-Z0-9]/.test(inp)) {
       return { notSame: true };
     } else {
-      return  { notSame: false };
+      return { notSame: false };
     }
   }
 }

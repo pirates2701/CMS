@@ -89,6 +89,8 @@ import { ProviderListingComponent } from './pages/provider-listing/provider-list
 import { ContractsAndHipaaAssurancesLinkComponent } from './Provider/pages/contracts-and-hipaa-assurances-link/contracts-and-hipaa-assurances-link.component';
 import { NguCarouselModule } from '@ngu/carousel';
 import { GroupListingComponent } from './pages/group-listing/group-listing.component';
+import { SeoserviceService } from './Services/seoservice.service';
+import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
 //import { EmbedVideo } from 'ngx-embed-video';
 @NgModule({
   declarations: [
@@ -134,7 +136,8 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
     MussiteunderconstructionComponent,
     ProviderListingComponent,
     ContractsAndHipaaAssurancesLinkComponent,
-    GroupListingComponent
+    GroupListingComponent,
+    PagenotfoundComponent,
  
     //PipeTransformComponent
 
@@ -143,7 +146,7 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
     // DbmoduleComponent,
   ],
   imports: [
-    BrowserModule,
+    BrowserModule.withServerTransition({ appId: 'serverApp' }),
     BrowserAnimationsModule,
     NgxCarouselModule,
     AppRoutingModule,
@@ -176,7 +179,8 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
     FroalaEditorModule.forRoot(),
     FroalaViewModule.forRoot(),
     PasswordStrengthBarModule,
-    NguCarouselModule
+    NguCarouselModule,
+    
     //HttpClientModule, EmbedVideo.forRoot()
   ],
   providers: [
@@ -190,7 +194,8 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
     AlertService,
     AdminService,
     CustomValidationService,
-    MusServiceService
+    MusServiceService,
+    SeoserviceService
   ], 
   entryComponents: [
     EditPdfnameComponent

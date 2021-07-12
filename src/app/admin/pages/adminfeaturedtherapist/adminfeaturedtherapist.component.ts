@@ -335,7 +335,6 @@ export class AdminfeaturedtherapistComponent implements OnInit {
   }
 
   openActivePopup(item) {
-    debugger
     this.therapistId = item.Id;
     this.activeDeActive = item.IsActive === true ? 'De-activate' : 'Active';
     this.diagActiveDeActive.openDialog();

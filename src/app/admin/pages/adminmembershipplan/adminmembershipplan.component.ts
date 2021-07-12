@@ -26,8 +26,8 @@ export class AdminmembershipplanComponent implements OnInit {
   length: any;
   noOfRows: any;
   MembershipPlanResult1 = [];
-  ShowHideStripeCoupon:boolean=false;
-  constructor(private ProviderService: ProviderService, private setting: AppSettingsService, private router: Router, private AdminService: AdminService, private toastr: ToastrService,private spinnerService: Ng4LoadingSpinnerService) {
+  ShowHideStripeCoupon: boolean = false;
+  constructor(private ProviderService: ProviderService, private setting: AppSettingsService, private router: Router, private AdminService: AdminService, private toastr: ToastrService, private spinnerService: Ng4LoadingSpinnerService) {
     localStorage.setItem("EditPlanId", "");
     this.spinnerService.show();
     this.getmembershiplist();
@@ -49,16 +49,15 @@ export class AdminmembershipplanComponent implements OnInit {
 
 
       this.length = response.data.MembershipPlans.length;
-      this.noOfRows =3;
+      this.noOfRows = 3;
       let i, j, temparray, chunk = this.noOfRows;
-      this.MembershipPlanResult=[];
+      this.MembershipPlanResult = [];
       for (i = 0, j = response.data.MembershipPlans.length; i < j; i += chunk) {
-        let result=response.data.MembershipPlans.slice(i, i + chunk).map(x=>{
-      if(x.PlanIncludes!=null)
-      {
-        x.PlanIncludes=x.PlanIncludes.split(";");
-      }
-        //x.ShowHideStripeCoupon=response.data.MembershipPlans[chunk].ShowHideStripeCoupon;
+        let result = response.data.MembershipPlans.slice(i, i + chunk).map(x => {
+          if (x.PlanIncludes != null) {
+            x.PlanIncludes = x.PlanIncludes.split(";");
+          }
+          //x.ShowHideStripeCoupon=response.data.MembershipPlans[chunk].ShowHideStripeCoupon;
         })
         this.MembershipPlanResult.push(response.data.MembershipPlans.slice(i, i + chunk));
         // do whatever
@@ -70,7 +69,6 @@ export class AdminmembershipplanComponent implements OnInit {
       //   this.noOfRows = Math.ceil(this.length / 3);
       //   this.MembershipPlanResult1 = new Array<object>(this.noOfRows);
       //   if (element.PlanIncludes != null) {
-      //     debugger;
       //     this.MembershipPlanResult1.push(
       //       {
       //         Id: element.Id,
@@ -113,9 +111,8 @@ export class AdminmembershipplanComponent implements OnInit {
   NoPlan() {
     this.diagLoginPlanDelete.onNoClick();
   }
-  GetcheckboxValue(data){
-    debugger;
-    this.ShowHideStripeCoupon=data.checked;
+  GetcheckboxValue(data) {
+    this.ShowHideStripeCoupon = data.checked;
     // this.MembershipPlanResult.forEach(items => {
     //   let count = items.filter(x => x.Id === PlanId).length;
     //   if (count > 0) {
@@ -132,19 +129,19 @@ export class AdminmembershipplanComponent implements OnInit {
     //this.EnableCheckBox=true;
     // this.Checked=data.checked;
     // if( this.Checked==false){
-     let ShowHideStripeCoupondata:any={};
-     ShowHideStripeCoupondata.PlanId=data.source.id;
-     ShowHideStripeCoupondata.ShowHideStripeCoupon =data.checked;
- 
+    let ShowHideStripeCoupondata: any = {};
+    ShowHideStripeCoupondata.PlanId = data.source.id;
+    ShowHideStripeCoupondata.ShowHideStripeCoupon = data.checked;
+
     // Availabilitydata.ProviderId=localStorage.getItem("providerUserId");
-    this.AdminService.ShowHideStripeCoupon(this.setting.getBaseUrl() + 'MembershipPlans/ShowHideStripeCoupon',ShowHideStripeCoupondata).subscribe(response => {
-     
-      if(response.StatusCode==200){
+    this.AdminService.ShowHideStripeCoupon(this.setting.getBaseUrl() + 'MembershipPlans/ShowHideStripeCoupon', ShowHideStripeCoupondata).subscribe(response => {
+
+      if (response.StatusCode == 200) {
         this.toastr.success("Coupon Updated Successfully");
-        }
-       else
-         this.toastr.error("Something went wrong");
-       });
-    }
+      }
+      else
+        this.toastr.error("Something went wrong");
+    });
+  }
   //}
 }

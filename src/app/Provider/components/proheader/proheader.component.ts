@@ -16,7 +16,7 @@ export class ProheaderComponent implements OnInit {
   public model: LoginModel;
   public user: LoginModel;
   public confirm: ForgetPasswordModel;
-  emailPattern = "^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$";
+  emailPattern = "^[_a-zA-Z0-9-]+(\.[_a-zA-Z0-9-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*(\.[a-zA-Z]{2,4})$";
   @ViewChild('TemplateLogin') diagLogin: DialogContentExample;
   @ViewChild('TemplateForgetPass') diagForgetPass: DialogContentExample;
   headerClass: any;

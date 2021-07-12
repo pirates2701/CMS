@@ -8,6 +8,7 @@ import { LargeDialogComponent } from '../Dialog/large-dialog/large-dialog.compon
 import { ExtralargeDialogComponent } from '../Dialog/extralarge-dialog/extralarge-dialog.component';
 import { AdminService } from '../../Services/AdminService';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
+import { SeoserviceService } from '../../Services/seoservice.service';
 
 declare var $;
 
@@ -28,10 +29,17 @@ export class HeaderComponent implements OnInit {
 
   pagecontentid: string = null;
   pageid: string = null;
+  currentURL: string;
   // @ViewChild(HomeComponent) home: HomeComponent;
 
-  constructor(private router: Router, private adminService: AdminService, private spinnerService: Ng4LoadingSpinnerService) {
-
+  constructor(private router: Router, private adminService: AdminService, private spinnerService: Ng4LoadingSpinnerService,
+    private seoserviceService: SeoserviceService) {
+    this.currentURL = window.location.origin;
+    debugger
+    if (!this.currentURL.includes('providerinfo')) {
+      this.seoserviceService.setPageTitle('Oregon Therapy Options: We are offer counseling & therapy services');
+      this.seoserviceService.updateDescription('How to Find a Therapist or Counselor· Finding a Therapist or Counselor · No-Cost Screening · Book Initial Appointment Now · Urgent Appointments');
+    }
   }
 
   ScreeningWithCode() {
@@ -98,7 +106,7 @@ export class HeaderComponent implements OnInit {
     let url: string = "ConsumerStaticpage/" + PageContent;
     this.router.navigateByUrl(url);
     $('li').removeClass("open");
-    this.adminService.componentMethodCallSource.next({Pagename: PageContent});
+    this.adminService.componentMethodCallSource.next({ Pagename: PageContent });
     // this.router.navigate(['/ConsumerStaticpage']);
     //window.location.reload();
   }

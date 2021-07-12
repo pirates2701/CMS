@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { AddBlogModel } from '../../../Models/Provider/ProviderModel';
 import { AdminService } from '../../../Services/AdminService';
@@ -11,7 +11,7 @@ import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { ConsumerService } from '../../../Services/ConsumerService';
 import { ProviderService } from '../../../Services/Provider.Service';
 import { CropperSettings, Bounds } from 'ng2-img-cropper';
-import { ShareblogformComponent} from '../../../components/shareblogform/shareblogform.component'
+import { ShareblogformComponent } from '../../../components/shareblogform/shareblogform.component'
 declare var $;
 @Component({
   selector: 'app-adminblog',
@@ -22,21 +22,21 @@ declare var $;
 export class AdminblogComponent implements OnInit {
   BlogListData: BlogsResult;
   BlogListResult = [];
-  p:number;
-  pagelength:any=true;
-  BlogInformation :any={};
+  p: number;
+  pagelength: any = true;
+  BlogInformation: any = {};
   BlogDataForm: FormGroup;
-  currentImage:any;
-  AddBlogShow:boolean;
-  BlogId:any;
-  addblog: AddBlogModel={};
+  currentImage: any;
+  AddBlogShow: boolean;
+  BlogId: any;
+  addblog: AddBlogModel = {};
   data1: any;
   cropperSettings1: CropperSettings;
   fileToUpload: File = null;
   imageURL: string;
-  ShareBlogEmail:any;
+  ShareBlogEmail: any;
   public href: string = "";
-  public link:string="";
+  public link: string = "";
   @ViewChild('TemplateShare') diagForgetPass: ShareblogformComponent;
   imageChangedEvent: any = '';
   croppedImage: any = '';
@@ -110,20 +110,20 @@ export class AdminblogComponent implements OnInit {
       //fontFamilySelection: true
     }
   fileChangeEvent(event: any): void {
-      this.imageChangedEvent = event;
+    this.imageChangedEvent = event;
   }
   imageCropped(image: string) {
-      this.croppedImage = image;
-      this.currentImage="";
+    this.croppedImage = image;
+    this.currentImage = "";
   }
   imageLoaded() {
     this.cropperReady = true;
   }
-  imageLoadFailed () {
+  imageLoadFailed() {
     console.log('Load failed');
   }
-  constructor(private fb: FormBuilder,private AdminService:AdminService,private setting: AppSettingsService,private router: Router, private toastr: ToastrService,private ProviderService:ProviderService,private spinnerService: Ng4LoadingSpinnerService,private ConsumerService: ConsumerService) {
-    this.AddBlogShow=false;
+  constructor(private fb: FormBuilder, private AdminService: AdminService, private setting: AppSettingsService, private router: Router, private toastr: ToastrService, private ProviderService: ProviderService, private spinnerService: Ng4LoadingSpinnerService, private ConsumerService: ConsumerService) {
+    this.AddBlogShow = false;
     this.initialize();
     this.spinnerService.show();
     this.getblogs();
@@ -148,41 +148,38 @@ export class AdminblogComponent implements OnInit {
     // this.cropperSettings1.cropperDrawSettings.strokeWidth = 2;
 
     // this.data1 = {};
-    this.croppedImage="";
-   }
+    this.croppedImage = "";
+  }
 
   ngOnInit() {
-  
+
   }
-  getblogs()
-  {
+  getblogs() {
     this.AdminService.GetActiveBlogs(this.setting.getBaseUrl() + 'AdminBlogs/GetActiveBlogs').subscribe(response => {
-       debugger;
-             if (!response.data.BlogData)
-             {
-               this.pagelength=false;
-             }
-           //this.pagelength=response.data.BlogData.length==0?false:true;
-           response.data.BlogData.forEach(element => {
-             this.BlogListData = response.data.BlogData;
-             this.BlogListResult.push(
-              {
-               Name: element.Name,
-               degreename: element.degreename,
-               PostedDate: element.PostedDate,
-               Title: element.Title,
-               Description:element.Description,
-               ImagePath:this.setting.getImageUrl() +"/"+element.ImagePath,
-               Id:element.Id,
-               providerImage:this.setting.getImageUrl() +"/"+element.providerImage,
-               ProviderUrl:this.setting.webUrl() +"providerinfo"+"/"+element.URL,
-               emptyImage:element.ImagePath==null?true:false
-             }
-     
-             )
-           });
-           this.spinnerService.hide();
-         });
+      if (!response.data.BlogData) {
+        this.pagelength = false;
+      }
+      //this.pagelength=response.data.BlogData.length==0?false:true;
+      response.data.BlogData.forEach(element => {
+        this.BlogListData = response.data.BlogData;
+        this.BlogListResult.push(
+          {
+            Name: element.Name,
+            degreename: element.degreename,
+            PostedDate: element.PostedDate,
+            Title: element.Title,
+            Description: element.Description,
+            ImagePath: this.setting.getImageUrl() + "/" + element.ImagePath,
+            Id: element.Id,
+            providerImage: this.setting.getImageUrl() + "/" + element.providerImage,
+            ProviderUrl: this.setting.webUrl() + "providerinfo" + "/" + element.URL,
+            emptyImage: element.ImagePath == null ? true : false
+          }
+
+        )
+      });
+      this.spinnerService.hide();
+    });
   }
   onImageSelectUpdate(files: FileList) {
     this.fileToUpload = files.item(0);
@@ -192,222 +189,218 @@ export class AdminblogComponent implements OnInit {
       this.imageURL = myReader.result;
     }
   }
-FullBlog(id)
-{
-  localStorage.setItem("BlogId",id);
-  this.router.navigate(['/admin/AdminFullBlog']);
-}
-DeleteBlog(id) {
-  this.AdminService.DeleteBlog(this.setting.getBaseUrl() + 'AdminBlogs/DeleteBlog?Id='+id).subscribe(
-    data => {
-      if (data.StatusCode== 200 ) //Success
-      {
-        this.BlogListResult = [];
-        this.AdminService.GetActiveBlogs(this.setting.getBaseUrl() + 'AdminBlogs/GetActiveBlogs').subscribe(response => {
- 
- 
-          response.data.BlogData.forEach(element => {
-            this.BlogListData = response.data.BlogData;
-            this.BlogListResult.push(
-             {
-              Name: element.Name,
-              degreename: element.degreename,
-              PostedDate: element.PostedDate,
-              Title: element.Title,
-              Description:element.Description,
-              ImagePath:this.setting.getImageUrl() +"/"+element.ImagePath,
-              Id:element.Id,
-              providerImage:this.setting.getImageUrl() +"/"+element.providerImage,
-            }
-    
-            )
+  FullBlog(id) {
+    localStorage.setItem("BlogId", id);
+    this.router.navigate(['/admin/AdminFullBlog']);
+  }
+  DeleteBlog(id) {
+    this.AdminService.DeleteBlog(this.setting.getBaseUrl() + 'AdminBlogs/DeleteBlog?Id=' + id).subscribe(
+      data => {
+        if (data.StatusCode == 200) //Success
+        {
+          this.BlogListResult = [];
+          this.AdminService.GetActiveBlogs(this.setting.getBaseUrl() + 'AdminBlogs/GetActiveBlogs').subscribe(response => {
+
+
+            response.data.BlogData.forEach(element => {
+              this.BlogListData = response.data.BlogData;
+              this.BlogListResult.push(
+                {
+                  Name: element.Name,
+                  degreename: element.degreename,
+                  PostedDate: element.PostedDate,
+                  Title: element.Title,
+                  Description: element.Description,
+                  ImagePath: this.setting.getImageUrl() + "/" + element.ImagePath,
+                  Id: element.Id,
+                  providerImage: this.setting.getImageUrl() + "/" + element.providerImage,
+                }
+
+              )
+            });
           });
-        });
-         this.toastr.success("Blog Deleted Successfully!!!");
-        // window.location.reload();
-      }
+          this.toastr.success("Blog Deleted Successfully!!!");
+          // window.location.reload();
+        }
 
-      else {
-        this.toastr.error("Error!!!");
+        else {
+          this.toastr.error("Error!!!");
+        }
+      },
+      error => {
       }
-    },
-    error => {
-    }
-  );
-}
-// Share(id){
-//   this.href = window.location.href;
-//   localStorage.setItem("BlogId", id);
-//   this.link=this.href+"/"+id
-// //this.router.navigate([]);
-// this.diagForgetPass.openDialog();
-// }
+    );
+  }
+  // Share(id){
+  //   this.href = window.location.href;
+  //   localStorage.setItem("BlogId", id);
+  //   this.link=this.href+"/"+id
+  // //this.router.navigate([]);
+  // this.diagForgetPass.openDialog();
+  // }
 
-Share(id){
-     
-      //  this.initialize();
+  Share(id) {
+
+    //  this.initialize();
     this.href = window.location.href;
     localStorage.setItem("BlogId", id);
-    this.link=this.href+"/"+id;
+    this.link = this.href + "/" + id;
 
-  //  this.shareBlogform.setValue({
-  //    FirstName:null,LastName:null,ShareBlogEmail:null,SenderName:null,IsRobot:true,Message:null
-  //   });
-  //this.router.navigate([]);
-    
-  this.diagForgetPass.openDialog(id);
-  
+    //  this.shareBlogform.setValue({
+    //    FirstName:null,LastName:null,ShareBlogEmail:null,SenderName:null,IsRobot:true,Message:null
+    //   });
+    //this.router.navigate([]);
+
+    this.diagForgetPass.openDialog(id);
+
   }
 
-SendEmail() {
-  this.spinnerService.show();
-   
-  this.BlogId=localStorage.getItem("BlogId");
-  this.ConsumerService.SendBlogEmail(this.setting.getBaseUrl() + 'ConsumerHome/BlogShareSendEmail?Email='+this.ShareBlogEmail+'&BlogId='+this.BlogId
-  ).subscribe(data => {
-    if (data.StatusCode == 200) {
-      this.spinnerService.hide();
-      //this.link=this.href+"/"+this.BlogId
-      this.toastr.success("Email Sent");
-      this.diagForgetPass.onNoClick();
-    }
-    // if (data.StatusCode == 500) {
-    //   //this.spinnerService.hide();
-    //   //this.toastr.error("Something went wrong.");
-    // }
-    // if (data.Message == "Email address is not registered.") {
-    //   //this.spinnerService.hide();
-    //   //this.showEmailErrorMessage = true;
-    // }
-    else{
-      this.toastr.error("Error occured");
-      this.spinnerService.hide();
-    }
-  })
-}
+  SendEmail() {
+    this.spinnerService.show();
 
-Close()
-{
-  this.diagForgetPass.onNoClick();
-}  
-DeactivateBlog(id) {
-  this.AdminService.DeactivateBlog(this.setting.getBaseUrl() + 'AdminBlogs/DeactivateBlog?Id='+id).subscribe(
-    data => {
-      if (data.StatusCode== 200 ) //Success
-      {
-        this.BlogListResult = [];
-        this.AdminService.GetActiveBlogs(this.setting.getBaseUrl() + 'AdminBlogs/GetActiveBlogs').subscribe(response => {
- 
- 
-          response.data.BlogData.forEach(element => {
-            this.BlogListData = response.data.BlogData;
-            this.BlogListResult.push(
-             {
-              Name: element.Name,
-              degreename: element.degreename,
-              PostedDate: element.PostedDate,
-              Title: element.Title,
-              Description:element.Description,
-              ImagePath:this.setting.getImageUrl() +"/"+element.ImagePath,
-              Id:element.Id,
-              providerImage:this.setting.getImageUrl() +"/"+element.providerImage
-            }
-    
-            )
+    this.BlogId = localStorage.getItem("BlogId");
+    this.ConsumerService.SendBlogEmail(this.setting.getBaseUrl() + 'ConsumerHome/BlogShareSendEmail?Email=' + this.ShareBlogEmail + '&BlogId=' + this.BlogId
+    ).subscribe(data => {
+      if (data.StatusCode == 200) {
+        this.spinnerService.hide();
+        //this.link=this.href+"/"+this.BlogId
+        this.toastr.success("Email Sent");
+        this.diagForgetPass.onNoClick();
+      }
+      // if (data.StatusCode == 500) {
+      //   //this.spinnerService.hide();
+      //   //this.toastr.error("Something went wrong.");
+      // }
+      // if (data.Message == "Email address is not registered.") {
+      //   //this.spinnerService.hide();
+      //   //this.showEmailErrorMessage = true;
+      // }
+      else {
+        this.toastr.error("Error occured");
+        this.spinnerService.hide();
+      }
+    })
+  }
+
+  Close() {
+    this.diagForgetPass.onNoClick();
+  }
+  DeactivateBlog(id) {
+    this.AdminService.DeactivateBlog(this.setting.getBaseUrl() + 'AdminBlogs/DeactivateBlog?Id=' + id).subscribe(
+      data => {
+        if (data.StatusCode == 200) //Success
+        {
+          this.BlogListResult = [];
+          this.AdminService.GetActiveBlogs(this.setting.getBaseUrl() + 'AdminBlogs/GetActiveBlogs').subscribe(response => {
+
+
+            response.data.BlogData.forEach(element => {
+              this.BlogListData = response.data.BlogData;
+              this.BlogListResult.push(
+                {
+                  Name: element.Name,
+                  degreename: element.degreename,
+                  PostedDate: element.PostedDate,
+                  Title: element.Title,
+                  Description: element.Description,
+                  ImagePath: this.setting.getImageUrl() + "/" + element.ImagePath,
+                  Id: element.Id,
+                  providerImage: this.setting.getImageUrl() + "/" + element.providerImage
+                }
+
+              )
+            });
           });
-        });
-         this.toastr.success("Blog Deactivated Successfully!!!");
-        
-      }
+          this.toastr.success("Blog Deactivated Successfully!!!");
 
-      else {
-        this.toastr.error("Error!!!");
-      }
-    },
-    error => {
-    }
-  );
-}
-EditBlog(id)
-{
-  this.cancel();
-  this.ProviderService.EditBlog(this.setting.getBaseUrl() + 'Blog/EditBlog',id).subscribe(
-    data => {
-      if (data.StatusCode== 200 ) //Success
-      {
-       this.BlogInformation=data.data.EditBlogData;
-       this.BlogDataForm = this.fb.group({
-        BlogText: [this.BlogInformation.Description],//, Validators.required],
-        Title:  [this.BlogInformation.Title]//, Validators.required]
-      });
-      this.currentImage=this.setting.getImageUrl() +"/"+this.BlogInformation.Image;
-      this.croppedImage="";
-      // this.data1.image=this.setting.getImageUrl() +"/"+this.BlogInformation.Image;
-       this.AddBlogShow = true;
-       scrollTo(0,0);
-       this.BlogId=this.BlogInformation.Id;
-       //  this.toastr.success("Blog Request Send to Admin!!!");
-      }
+        }
 
-      else {
-        //this.toastr.error("Error!!!");
+        else {
+          this.toastr.error("Error!!!");
+        }
+      },
+      error => {
       }
-    },
-    error => {
-    }
-  );
-}
-AddBlogData(model) {
-   
-  this.addblog.Description=model.BlogText;
-  this.addblog.Image=this.croppedImage;
-  this.addblog.Title=model.Title;
-  if(this.BlogId!="")
-  this.addblog.Id= this.BlogId;
-  //this.addblog.ProviderUsersId=localStorage.getItem('providerUserId');
-   this.ProviderService.AddBlog(this.setting.getBaseUrl() + 'AdminBlogs/EditAdminBlog',this.addblog).subscribe(
-     data => {
-       this.spinnerService.show();
-       if (data.StatusCode== 200 ) //Success
-       {
-         this.spinnerService.hide();
-         this.croppedImage="";
-         this.currentImage="";
-         this.BlogListResult=[];
-         this.getblogs();
-         if(this.BlogId!="")
-         this.toastr.success("Blog edit successfully!!");
-         else
-         this.toastr.success("Blog added successfully!!!");
-         this.BlogId="";
+    );
+  }
+  EditBlog(id) {
+    this.cancel();
+    this.ProviderService.EditBlog(this.setting.getBaseUrl() + 'Blog/EditBlog', id).subscribe(
+      data => {
+        if (data.StatusCode == 200) //Success
+        {
+          this.BlogInformation = data.data.EditBlogData;
+          this.BlogDataForm = this.fb.group({
+            BlogText: [this.BlogInformation.Description],//, Validators.required],
+            Title: [this.BlogInformation.Title]//, Validators.required]
+          });
+          this.currentImage = this.setting.getImageUrl() + "/" + this.BlogInformation.Image;
+          this.croppedImage = "";
+          // this.data1.image=this.setting.getImageUrl() +"/"+this.BlogInformation.Image;
+          this.AddBlogShow = true;
+          scrollTo(0, 0);
+          this.BlogId = this.BlogInformation.Id;
+          //  this.toastr.success("Blog Request Send to Admin!!!");
+        }
+
+        else {
+          //this.toastr.error("Error!!!");
+        }
+      },
+      error => {
+      }
+    );
+  }
+  AddBlogData(model) {
+
+    this.addblog.Description = model.BlogText;
+    this.addblog.Image = this.croppedImage;
+    this.addblog.Title = model.Title;
+    if (this.BlogId != "")
+      this.addblog.Id = this.BlogId;
+    //this.addblog.ProviderUsersId=localStorage.getItem('providerUserId');
+    this.ProviderService.AddBlog(this.setting.getBaseUrl() + 'AdminBlogs/EditAdminBlog', this.addblog).subscribe(
+      data => {
+        this.spinnerService.show();
+        if (data.StatusCode == 200) //Success
+        {
+          this.spinnerService.hide();
+          this.croppedImage = "";
+          this.currentImage = "";
+          this.BlogListResult = [];
+          this.getblogs();
+          if (this.BlogId != "")
+            this.toastr.success("Blog edit successfully!!");
+          else
+            this.toastr.success("Blog added successfully!!!");
+          this.BlogId = "";
           this.AddBlogShow = false;
           //this.data1={};
-   
-          
-       }
- 
-       else {
-         this.spinnerService.hide();
-         this.toastr.error("Error!!!");
-       }
-     },
-     error => {
-     }
-   );
- }
- initialize() {
 
-  this.BlogDataForm = this.fb.group({
-    BlogText: ['', Validators.required],
-    Title: ['', Validators.required],
-  });
-}
-cancel()
-{
-  this.BlogDataForm.reset();
-  this.AddBlogShow=false;
-  this.imageChangedEvent = null;
-  this.croppedImage="";
-  this.currentImage="";
-}
+
+        }
+
+        else {
+          this.spinnerService.hide();
+          this.toastr.error("Error!!!");
+        }
+      },
+      error => {
+      }
+    );
+  }
+  initialize() {
+
+    this.BlogDataForm = this.fb.group({
+      BlogText: ['', Validators.required],
+      Title: ['', Validators.required],
+    });
+  }
+  cancel() {
+    this.BlogDataForm.reset();
+    this.AddBlogShow = false;
+    this.imageChangedEvent = null;
+    this.croppedImage = "";
+    this.currentImage = "";
+  }
 }

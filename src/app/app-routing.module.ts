@@ -20,28 +20,30 @@ import { ScreeningComponent } from './pages/screening/screening.component';
 import { StaticPageComponent } from './Provider/pages/static-page/static-page.component';
 import { ConsumerStaticpageComponent } from './pages/consumer-staticpage/consumer-staticpage.component';
 import { FeaturedfulldetailsComponent } from './pages/featuredfulldetails/featuredfulldetails.component';
-import {  CarsouelFullInformationComponent} from './Provider/pages/carsouel-full-information/carsouel-full-information.component';
-import {  SearchresultnewComponent} from './pages/searchresultnew/searchresultnew.component';
+import { CarsouelFullInformationComponent } from './Provider/pages/carsouel-full-information/carsouel-full-information.component';
+import { SearchresultnewComponent } from './pages/searchresultnew/searchresultnew.component';
 // import {DbmoduleModule} from './Provider/dbmodule/dbmodule.module'
 import { AnonymousQuestionnaireComponent } from './pages/anonymous-questionnaire/anonymous-questionnaire.component';
-import{ PaymentRedirectionComponent } from './pages/payment-redirection/payment-redirection.component';
-import{ PaymentRedirectionSuccessComponent } from './pages/payment-redirection-success/payment-redirection-success.component';
-import{SimplyBookAppointmentComponent} from './pages/simply-book-appointment/simply-book-appointment.component';
+import { PaymentRedirectionComponent } from './pages/payment-redirection/payment-redirection.component';
+import { PaymentRedirectionSuccessComponent } from './pages/payment-redirection-success/payment-redirection-success.component';
+import { SimplyBookAppointmentComponent } from './pages/simply-book-appointment/simply-book-appointment.component';
 import { MushomeComponent } from './pages/mushome/mushome.component';
 import { MusreadmorecontentComponent } from './pages/musreadmorecontent/musreadmorecontent.component';
 import { MusreadmorevideosComponent } from './pages/musreadmorevideos/musreadmorevideos.component';
 import { MusreadmoredocumentComponent } from './pages/musreadmoredocument/musreadmoredocument.component';
 import { MusreadmoreblogsComponent } from './pages/musreadmoreblogs/musreadmoreblogs.component';
-import{NewSignUpComponent} from './Provider/pages/new-sign-up/new-sign-up.component';
+import { NewSignUpComponent } from './Provider/pages/new-sign-up/new-sign-up.component';
 import { MussiteunderconstructionComponent } from './pages/mussiteunderconstruction/mussiteunderconstruction.component';
 import { ProviderListingComponent } from './pages/provider-listing/provider-listing.component';
 import { ContractsAndHipaaAssurancesLinkComponent } from './Provider/pages/contracts-and-hipaa-assurances-link/contracts-and-hipaa-assurances-link.component';
-import { GroupListingComponent} from './pages/group-listing/group-listing.component';
+import { GroupListingComponent } from './pages/group-listing/group-listing.component';
+import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
 const routes: Routes = [
-    
-   // {path: '', component: MushomeComponent},//Uncomment for MUS
-    {path: 'mushome', component: MushomeComponent},
-    {path: '', component: HomeComponent },//Comment for MUS
+
+    // {path: '', component: MushomeComponent},//Uncomment for MUS
+
+    { path: 'mushome', component: MushomeComponent },
+    { path: '', component: HomeComponent },//Comment for MUS
     { path: 'header', component: HeaderComponent },
     { path: 'footer', component: FooterComponent },
     { path: 'contactform', component: ContactformComponent },
@@ -74,13 +76,13 @@ const routes: Routes = [
     { path: 'ManageAppointments', component: HomeComponent },
     { path: 'featuredtheapist', component: HomeComponent },
     // {path: 'musreadmorecontent/:Id/:Title', component: MusreadmorecontentComponent},
-    {path: 'content/:Id/:Title', component: MusreadmorecontentComponent},
-    {path: 'musreadmorevideos/:SiteId', component: MusreadmorevideosComponent},
-    {path: 'musreadmoredocument/:SiteId', component: MusreadmoredocumentComponent},
-    {path: 'musreadmoreblogs', component: MusreadmoreblogsComponent},
-    {path: 'mussiteunderconstruction', component:MussiteunderconstructionComponent},
-    { path:'newsignup',component:NewSignUpComponent},
-    { path:'providerlisting',component:ProviderListingComponent},
+    { path: 'content/:Id/:Title', component: MusreadmorecontentComponent },
+    { path: 'musreadmorevideos/:SiteId', component: MusreadmorevideosComponent },
+    { path: 'musreadmoredocument/:SiteId', component: MusreadmoredocumentComponent },
+    { path: 'musreadmoreblogs', component: MusreadmoreblogsComponent },
+    { path: 'mussiteunderconstruction', component: MussiteunderconstructionComponent },
+    { path: 'newsignup', component: NewSignUpComponent },
+    { path: 'providerlisting', component: ProviderListingComponent },
     { path: 'featuredfulldetails/:Id/:Title', component: FeaturedfulldetailsComponent },
     {
         path: 'dbmodule',
@@ -91,15 +93,17 @@ const routes: Routes = [
     /*{
         path: 'admin',
         loadChildren: './admin/admin.module#AdminModule',*/
-        /*canActivate: [AuthGuard]*/
+    /*canActivate: [AuthGuard]*/
 
-    { path: 'admin', 
-    loadChildren: './admin/admin.module#AdminModule', 
-    canActivate: [AuthGuard]
-},
-    { path: 'superadmin',
-     loadChildren: './superadmin/superadmin.module#SuperadminModule',
-     canActivate: [AuthGuard]
+    {
+        path: 'admin',
+        loadChildren: './admin/admin.module#AdminModule',
+        canActivate: [AuthGuard]
+    },
+    {
+        path: 'superadmin',
+        loadChildren: './superadmin/superadmin.module#SuperadminModule',
+        canActivate: [AuthGuard]
     },
     /**/
     { path: 'Screening', component: ScreeningComponent },
@@ -114,19 +118,23 @@ const routes: Routes = [
     { path: 'PaymentRedirection/:token', component: PaymentRedirectionComponent },
     { path: 'PaymentRedirectionSuccess/:token', component: PaymentRedirectionSuccessComponent },
     { path: 'SimplyBookAppointment', component: SimplyBookAppointmentComponent },
-    { path: 'ContractsAndHipaaAssurances',component:ContractsAndHipaaAssurancesLinkComponent},
+    { path: 'ContractsAndHipaaAssurances', component: ContractsAndHipaaAssurancesLinkComponent },
     //{ path: 'ContractsAndHipaaAssurances/:userid',component:ContractsAndHipaaAssurancesLinkComponent},
-    { path: 'ContractsAndHipaaAssurances/:pageFlag',component:ContractsAndHipaaAssurancesLinkComponent},
-    { path:'GroupListing',component:GroupListingComponent},
+    { path: 'ContractsAndHipaaAssurances/:pageFlag', component: ContractsAndHipaaAssurancesLinkComponent },
+    { path: 'GroupListing', component: GroupListingComponent },
     {
         path: 'mus-module',
         loadChildren: './mus/mus.module#MusModule',
         canActivate: [AuthGuard]
     },
+    {
+        path: "**",
+        component: PagenotfoundComponent
+    }
 ];
 
 @NgModule({
-    imports: [RouterModule.forRoot(routes, { useHash: true ,onSameUrlNavigation: 'reload'})],
+    imports: [RouterModule.forRoot(routes, { useHash: true, onSameUrlNavigation: 'reload' })],
     exports: [RouterModule]
 })
 export class AppRoutingModule { }

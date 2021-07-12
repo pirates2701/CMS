@@ -37,74 +37,74 @@ export class AdminGroupsandLinkComponent implements OnInit {
   ShowAdd: boolean;
   ShowUpdate: boolean;
   options =
-  {
-    placeholder: "Edit Me",
-    key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
-    imageUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaImageUpload',
-    videoUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
-    fileUploadURL: this.setting.getBaseUrl() + 'MUS/FroalaFileUpload',
-    //attribution: false,
-    toolbarButtons: ['fullscreen',
-      'bold',
-      'italic',
-      'underline',
-      'strikeThrough',
-      //'subscript',
-      //'superscript',
-      '|',
-      'fontFamily',
-      'fontSize',
-      'color',
-      'inlineClass',
-      'inlineStyle',
-      'paragraphStyle',
-      'lineHeight',
-      '|',
-      'paragraphFormat',
-      'align',
-      'formatOL',
-      'formatUL',
-      'outdent',
-      'indent',
-      'quote',
-      '-',
-      'insertLink',
-      'insertImage',
-      'insertVideo',
-      'embedly',
-      'insertFile',
-      'insertTable',
-      '|',
-      //'emoticons',
-      'fontAwesome',
-      'specialCharacters',
-      'insertHR',
-      'selectAll',
-      'clearFormatting',
-      '|',
-      'print',
-      'getPDF',
-      'spellChecker',
-      'help',
-      'html',
-      '|',
-      'undo',
-      'redo'],
-    fontFamily: {
-      'Arial,Helvetica,sans-serif': 'Arial',
-      'Georgia,serif': 'Georgia',
-      'Impact,Charcoal,sans-serif': 'Impact',
-      'Tahoma,Geneva,sans-serif': 'Tahoma',
-      "'Times New Roman',Times,serif": 'Times New Roman',
-      'Verdana,Geneva,sans-serif': 'Verdana',
-      "Roboto,sans-serif": 'Roboto',
-      "Oswald,sans-serif": 'Oswald',
-      "Montserrat,sans-serif": 'Montserrat',
-      "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
-    },
-    //fontFamilyDefaultSelection: 'Font',
-    //fontFamilySelection: true
-  }
+    {
+      placeholder: "Edit Me",
+      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      imageUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaImageUpload',
+      videoUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
+      fileUploadURL: this.setting.getBaseUrl() + 'MUS/FroalaFileUpload',
+      //attribution: false,
+      toolbarButtons: ['fullscreen',
+        'bold',
+        'italic',
+        'underline',
+        'strikeThrough',
+        //'subscript',
+        //'superscript',
+        '|',
+        'fontFamily',
+        'fontSize',
+        'color',
+        'inlineClass',
+        'inlineStyle',
+        'paragraphStyle',
+        'lineHeight',
+        '|',
+        'paragraphFormat',
+        'align',
+        'formatOL',
+        'formatUL',
+        'outdent',
+        'indent',
+        'quote',
+        '-',
+        'insertLink',
+        'insertImage',
+        'insertVideo',
+        'embedly',
+        'insertFile',
+        'insertTable',
+        '|',
+        //'emoticons',
+        'fontAwesome',
+        'specialCharacters',
+        'insertHR',
+        'selectAll',
+        'clearFormatting',
+        '|',
+        'print',
+        'getPDF',
+        'spellChecker',
+        'help',
+        'html',
+        '|',
+        'undo',
+        'redo'],
+      fontFamily: {
+        'Arial,Helvetica,sans-serif': 'Arial',
+        'Georgia,serif': 'Georgia',
+        'Impact,Charcoal,sans-serif': 'Impact',
+        'Tahoma,Geneva,sans-serif': 'Tahoma',
+        "'Times New Roman',Times,serif": 'Times New Roman',
+        'Verdana,Geneva,sans-serif': 'Verdana',
+        "Roboto,sans-serif": 'Roboto',
+        "Oswald,sans-serif": 'Oswald',
+        "Montserrat,sans-serif": 'Montserrat',
+        "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
+      },
+      //fontFamilyDefaultSelection: 'Font',
+      //fontFamilySelection: true
+    }
   constructor(private fb: FormBuilder, private AdminService: AdminService, private setting: AppSettingsService, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private router: Router, private toaster: ToastrService) {
     this.initialize();
     this.createForm();
@@ -141,7 +141,6 @@ export class AdminGroupsandLinkComponent implements OnInit {
   }
 
   formControlValueChanged() {
-    debugger;
     const monthsControl = this.AddStripeCouponForm.get('duration_in_months');
     // this.AddStripeCouponForm.get('duration_in_months').valueChanges.subscribe(
     //   (CouponDuration: boolean) => {
@@ -178,7 +177,6 @@ export class AdminGroupsandLinkComponent implements OnInit {
     //this.ActivateDeactivateGroupPractices={};
   }
   AddGroupPracticesFormSubmit(model) {
-    debugger;
     var obj: any = {};
     this.initalizeModel();
     if (this.AddGroupPracticesForm.valid == true) {
@@ -225,12 +223,10 @@ export class AdminGroupsandLinkComponent implements OnInit {
   }
   GetGroupList() {
     this.AdminService.GetGroupPractices(this.setting.getBaseUrl() + 'ManageUser/GetGroupPractices').subscribe(response => {
-      debugger;
       response.data.GetGroupPracticesList.forEach(element => {
 
         this.GroupList.push(element)
       });
-      debugger;
       this.ELEMENT_DATA = this.GroupList;
       this.dataSource = new MatTableDataSource<AddGroupPractices>(this.ELEMENT_DATA);
       this.dataSource.paginator = this.paginator;
@@ -239,7 +235,6 @@ export class AdminGroupsandLinkComponent implements OnInit {
     });
   }
   activeDeActive(event, groupId) {
-    debugger;
     this.spinnerService.show();
     this.ActivateDeactivateGroupPractices.Id = groupId;
     this.ActivateDeactivateGroupPractices.IsActive = event.checked;
@@ -283,7 +278,6 @@ export class AdminGroupsandLinkComponent implements OnInit {
     });
   }
   EditGroupPractices(model) {
-    debugger;
     this.spinnerService.show();
     this.EditGroupPracticesModel.Id = this.GroupId;
     this.EditGroupPracticesModel.GroupName = model.GroupName;

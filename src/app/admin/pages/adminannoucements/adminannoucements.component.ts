@@ -25,8 +25,8 @@ export class AdminannoucementsComponent implements OnInit {
   editAnnouncementId: string;
   editTitle: string;
   editContent: string;
-  ShowAdd=true;
-  ShowUpdate=false;
+  ShowAdd = true;
+  ShowUpdate = false;
   addAnnouncementModel: AddAnnouncementModel = {};
   @ViewChild('DeletePopUpAnnouncement') deleteAnn: smallDialogComponent;
   @ViewChild('EditPopUpAnnouncement') editAnn: smallDialogComponent;
@@ -99,7 +99,7 @@ export class AdminannoucementsComponent implements OnInit {
       //fontFamilyDefaultSelection: 'Font',
       //fontFamilySelection: true
     }
-  constructor(private fb: FormBuilder, private appSettingService: AppSettingsService, private adminService: AdminService, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService,private router: Router,private _DomSanitizer: DomSanitizer) {
+  constructor(private fb: FormBuilder, private appSettingService: AppSettingsService, private adminService: AdminService, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService, private router: Router, private _DomSanitizer: DomSanitizer) {
     this.intialize();
     this.spinnerService.show();
     this.Get();
@@ -118,7 +118,7 @@ export class AdminannoucementsComponent implements OnInit {
   }
   Get() {
     this.adminService.GetAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/GetAnnouncement').subscribe(response => {
-       
+
       if (response.Boolean = true) {
         // this.announcementList = response.data.AnnouncementViewModel;
         response.data.AnnouncementViewModel.forEach(element => {
@@ -129,7 +129,7 @@ export class AdminannoucementsComponent implements OnInit {
           });
           this.spinnerService.hide();
         });
-        
+
       }
       else {
         this.spinnerService.hide();
@@ -137,25 +137,24 @@ export class AdminannoucementsComponent implements OnInit {
       }
     });
   }
-  addAnnouncement(emailFlag,emailLinkFlag) {
-     debugger;
-     this.spinnerService.show();
+  addAnnouncement(emailFlag, emailLinkFlag) {
+    this.spinnerService.show();
     if (this.annoucementForm.status == "VALID") {
       // this.announcement = this.annoucementForm.value.addAnnouncement;
       // this.content = this.annoucementForm.value.about;
-      this.addAnnouncementModel.announcement=this.annoucementForm.value.addAnnouncement;
-      this.addAnnouncementModel.content= this.annoucementForm.value.about;
-      this.addAnnouncementModel.emailFlag=emailFlag;
-      this.addAnnouncementModel.emailLinkFlag=emailLinkFlag;
-      this.addAnnouncementModel.currentDate=this.GetCurrentDate();
+      this.addAnnouncementModel.announcement = this.annoucementForm.value.addAnnouncement;
+      this.addAnnouncementModel.content = this.annoucementForm.value.about;
+      this.addAnnouncementModel.emailFlag = emailFlag;
+      this.addAnnouncementModel.emailLinkFlag = emailLinkFlag;
+      this.addAnnouncementModel.currentDate = this.GetCurrentDate();
       // this.adminService.AddAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/AddAnnouncement?announcement=' + this.announcement + '&content=' + this.content +'&emailFlag='+emailFlag).subscribe(response => {
-        this.adminService.AddAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/AddAnnouncement',this.addAnnouncementModel).subscribe(response => {         
+      this.adminService.AddAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/AddAnnouncement', this.addAnnouncementModel).subscribe(response => {
         if (response.Boolean = true) {
           this.spinnerService.hide();
-          this.announcementList=[];
+          this.announcementList = [];
           this.Get();
-           this.toasterService.success('Added successfully');
-           this.annoucementForm.reset();
+          this.toasterService.success('Added successfully');
+          this.annoucementForm.reset();
         }
         else {
           this.spinnerService.hide();
@@ -163,8 +162,7 @@ export class AdminannoucementsComponent implements OnInit {
         }
       });
     }
-    else
-    {
+    else {
       this.spinnerService.hide();
       this.toasterService.error('Please fill the required fields');
     }
@@ -173,18 +171,18 @@ export class AdminannoucementsComponent implements OnInit {
     this.announcementId = event;
     this.deleteAnn.openDialog();
   }
-//   Clear()
-// {
-//   this.annoucementForm.reset();
-// }
+  //   Clear()
+  // {
+  //   this.annoucementForm.reset();
+  // }
   Yes() {
-     
+
     this.deleteAnnouncementId = this.announcementId;
     this.adminService.DeleteAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/DeleteAnnouncement?announcementId=' + this.deleteAnnouncementId).subscribe(response => {
       if (response.Boolean == true) {
-         
+
         this.deleteAnn.onNoClick();
-        this.announcementList=[];
+        this.announcementList = [];
         this.Get();
         this.toasterService.success("Deleted Successfully")
       }
@@ -200,8 +198,8 @@ export class AdminannoucementsComponent implements OnInit {
     this.announcementId = event;
     this.adminService.EditAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/GetAnnouncementById?announcementId=' + this.announcementId).subscribe(response => {
       if (response.Boolean == true) {
-        this.ShowAdd=false;
-        this.ShowUpdate=true;
+        this.ShowAdd = false;
+        this.ShowUpdate = true;
         this.annoucementForm = this.fb.group({
           addAnnouncement: [response.data.AnnouncementModel.Title, Validators.required],
           about: [response.data.AnnouncementModel.Content, Validators.required]
@@ -212,38 +210,35 @@ export class AdminannoucementsComponent implements OnInit {
     });
   }
   updateAnnouncement() {
-    debugger;
     this.spinnerService.show();
     if (this.annoucementForm.status == "VALID") {
       // this.editTitle =  this.annoucementForm.value.addAnnouncement;
       // this.editContent = this.annoucementForm.value.about;
       // this.editAnnouncementId = this.announcementId;
-      this.addAnnouncementModel.announcementId=this.announcementId;
-      this.addAnnouncementModel.announcement=this.annoucementForm.value.addAnnouncement;
-      this.addAnnouncementModel.content= this.annoucementForm.value.about;
+      this.addAnnouncementModel.announcementId = this.announcementId;
+      this.addAnnouncementModel.announcement = this.annoucementForm.value.addAnnouncement;
+      this.addAnnouncementModel.content = this.annoucementForm.value.about;
       // this.adminService.UpdateAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/UpdateAnnouncement?announcementId=' + this.editAnnouncementId + '&title=' + this.editTitle + '&content=' + this.editContent).subscribe(response => {
-        this.adminService.UpdateAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/UpdateAnnouncement',this.addAnnouncementModel).subscribe(response => {
+      this.adminService.UpdateAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/UpdateAnnouncement', this.addAnnouncementModel).subscribe(response => {
         if (response.Boolean == true) {
-          this.ShowAdd=true;
-          this.ShowUpdate=false;
-          this.announcementList=[];
+          this.ShowAdd = true;
+          this.ShowUpdate = false;
+          this.announcementList = [];
           this.Get();
           this.annoucementForm.reset();
           this.spinnerService.hide();
           this.toasterService.success("Updated Successfully")
         }
-        else
-        {
-        this.spinnerService.hide();
+        else {
+          this.spinnerService.hide();
           this.toasterService.error("Something went wrong")
         }
       });
     }
   }
-  clear()
-  {
-    this.ShowAdd=true;
-    this.ShowUpdate=false;
+  clear() {
+    this.ShowAdd = true;
+    this.ShowUpdate = false;
     this.annoucementForm.reset();
   }
   readmoreAnnouncements(id) {
@@ -252,18 +247,17 @@ export class AdminannoucementsComponent implements OnInit {
     //   localStorage.setItem('isContent', 'true');
     //   this.router.navigate(['/mus-module/readmorecontent/' + id]);
     // } else {
-      localStorage.setItem('AnnouncementsID', id);
-      this.router.navigate(['/admin/AdminFullAnnouncements']);
+    localStorage.setItem('AnnouncementsID', id);
+    this.router.navigate(['/admin/AdminFullAnnouncements']);
     // }
   }
-  GetCurrentDate()
-  {
-const monthNames = ["January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
-];
+  GetCurrentDate() {
+    const monthNames = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
 
-var date=new Date();
-  var dateString = (monthNames[date.getMonth()])+" "+date.getDate()+"," + date.getFullYear();
-  return dateString.toString();
+    var date = new Date();
+    var dateString = (monthNames[date.getMonth()]) + " " + date.getDate() + "," + date.getFullYear();
+    return dateString.toString();
   }
 }

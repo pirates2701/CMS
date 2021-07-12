@@ -17,15 +17,15 @@ export class AdminFullAnnouncementsComponent implements OnInit {
   contentId: string;
   contentdetailsModel: ContentsModel = {};
   title: string;
-  contentText :any= '';
+  contentText: any = '';
   //headerContentText: string;
   constructor(private route: ActivatedRoute,
     private router: Router,
     private adminService: AdminService,
     private spinnerService: Ng4LoadingSpinnerService,
-    private appSettingService: AppSettingsService, 
+    private appSettingService: AppSettingsService,
     private _DomSanitizer: DomSanitizer,
-    private toastr : ToastrService) {
+    private toastr: ToastrService) {
     this.route.params.subscribe(params => {
       this.contentId = params['Id'];
     });
@@ -41,7 +41,6 @@ export class AdminFullAnnouncementsComponent implements OnInit {
   }
 
   GetAnnouncementsById() {
-    debugger;
     this.spinnerService.show();
     this.adminService.EditAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/GetAnnouncementById?announcementId=' + localStorage.getItem('AnnouncementsID')).subscribe(response => {
       this.title = response.data.AnnouncementModel.Title;
@@ -66,8 +65,8 @@ export class AdminFullAnnouncementsComponent implements OnInit {
 
   onBackClick() {
     //if (localStorage.getItem('isViewPage') === 'true') {
-      localStorage.removeItem('AnnouncementsID');
-      this.router.navigate(['/admin/adminannoucements']);
+    localStorage.removeItem('AnnouncementsID');
+    this.router.navigate(['/admin/adminannoucements']);
     // }
     // else {
     //   this.router.navigate(['/mus-module/basic-content']);
