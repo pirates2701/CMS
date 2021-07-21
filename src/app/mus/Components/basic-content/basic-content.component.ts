@@ -47,6 +47,9 @@ export class BasicContentComponent implements OnInit {
       imageUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       videoUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       fileUploadURL: this.appSettingService.getBaseUrl() + 'MUS/FroalaFileUpload',
+      paragraphMultipleStyles: false,
+      pastePlain: true,
+
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
@@ -57,13 +60,14 @@ export class BasicContentComponent implements OnInit {
         '|',
         'fontFamily',
         'fontSize',
-        'color',
-        'inlineClass',
+        'textColor',
+        'backgroundColor',
+        //'inlineClass',
         'inlineStyle',
         'paragraphStyle',
         'lineHeight',
         '|',
-        'paragraphFormat',
+        //'paragraphFormat',
         'align',
         'formatOL',
         'formatUL',
@@ -93,6 +97,7 @@ export class BasicContentComponent implements OnInit {
         '|',
         'undo',
         'redo'],
+
       fontFamily: {
         'Arial,Helvetica,sans-serif': 'Arial',
         'Georgia,serif': 'Georgia',
@@ -103,10 +108,54 @@ export class BasicContentComponent implements OnInit {
         "Roboto,sans-serif": 'Roboto',
         "Oswald,sans-serif": 'Oswald',
         "Montserrat,sans-serif": 'Montserrat',
+        "Proxima Nova Rg": 'Proxima Nova',
         "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
       },
+      inlineStyles: {
+        'Style 1': 'font-weight: normal; font-style: italic;',
+        'Style 2': 'font-weight: normal; font-style: italic; color: #2daae1;',
+        'Style 3': 'font-weight: bold;',
+        'Style 4': 'text-transform: uppercase;',
+        'Style 5': 'text-transform: uppercase; color: #2daae1; font-weight: bold; letter-spacing: 0.3px;',
+        'Style 6': 'font-weight: bold; font-style: italic; letter-spacing: 0.3px;',
+        'Style 7': 'padding: 5px 10px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px;',
+        // 'Big Red': 'font-size: 20px; color: red;',
+        // 'Small Blue': 'font-size: 14px; color: blue;',
+      },
+      paragraphStyles: {
+        style1: 'Normal',
+        style2: 'No Spacing',
+        style3: 'Paragraph 1',
+        style4: 'Paragraph 2',
+        style5: 'Title',
+        style6: 'Subtitle',
+        style7: 'Quote',
+        style8: 'Intense Quote',
+        style9: 'List Paragraph',
+        style10: 'Code',
+        // 'fr-text-gray': 'Gray',
+        // 'fr-text-bordered': 'Bordered',
+        // 'fr-text-spaced': 'Spaced',
+        // 'fr-text-uppercase': 'Uppercase'
+      },
+      lineHeights: {
+        Default: '',
+        Single: '1',
+        '1.10': '1.10',
+        '1.15': '1.15',
+        '1.20': '1.20',
+        '1.25': '1.25',
+        '1.30': '1.30',
+        '1.35': '1.35',
+        '1.40': '1.40',
+        '1.45': '1.45',
+        '1.50': '1.50',
+        '1.75': '1.75',
+        Double: '2'
+      },
       imageInsertButtons:
-        ['imageBack', '|', 'imageUpload', 'imageByURL']
+        ['imageBack', '|', 'imageUpload', 'imageByURL'],
+      
     }
 
   constructor(private fb: FormBuilder,
@@ -164,7 +213,7 @@ export class BasicContentComponent implements OnInit {
     Span.innerHTML = elem.ActiveDeAvtive;
     active.appendChild(Span);
 
-    
+
     // var drag = document.createElement('li');
     // drag.classList.add("fa", "fa-arrows-alt","visible-xs");
     // drag.id = 'drag' + elem.ContentId;
@@ -217,7 +266,7 @@ export class BasicContentComponent implements OnInit {
               head.classList.add("basic-content-hdr");
 
               const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body');
+              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
               bodyParent.style.height = elem.Height;
               bodyParent.style.paddingLeft = elem.LeftMargin;
               bodyParent.style.paddingRight = elem.RightMargin;
@@ -260,7 +309,7 @@ export class BasicContentComponent implements OnInit {
               head.classList.add("basic-content-hdr");
 
               const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body')
+              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
               bodyParent.style.height = elem.Height;
               bodyParent.style.paddingLeft = elem.LeftMargin;
               bodyParent.style.paddingRight = elem.RightMargin;
@@ -296,13 +345,13 @@ export class BasicContentComponent implements OnInit {
               testa.setAttribute('href', 'javascript:void(0)');
 
               var card = document.createElement("div");
-              card.classList.add("basic-content-bx", "white-bx-shadow","mt-2");
+              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2");
 
               var head = document.createElement("div");
               head.classList.add("basic-content-hdr");
 
               const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body');
+              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
               bodyParent.style.height = elem.Height;
               bodyParent.style.paddingLeft = elem.LeftMargin;
               bodyParent.style.paddingRight = elem.RightMargin;
@@ -327,7 +376,7 @@ export class BasicContentComponent implements OnInit {
             } else {
               var smallcol = document.createElement("div");
               smallcol.id = elem.ContentId;
-              smallcol.classList.add("col-sm-12","newclass");
+              smallcol.classList.add("col-sm-12", "newclass");
               smallcol.draggable = true;
 
               var testa = document.createElement("a");
@@ -340,7 +389,7 @@ export class BasicContentComponent implements OnInit {
               head.classList.add("basic-content-hdr");
 
               const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body')
+              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
               bodyParent.style.height = elem.Height;
               bodyParent.style.paddingLeft = elem.LeftMargin;
               bodyParent.style.paddingRight = elem.RightMargin;
@@ -367,7 +416,7 @@ export class BasicContentComponent implements OnInit {
 
         } else {
           let smallcolrow = document.createElement("div");
-         
+
           smallcolrow.classList.add('row');
           if (elem.ShowColumn == 2) {
             var smallcol = document.createElement("div");
@@ -385,7 +434,7 @@ export class BasicContentComponent implements OnInit {
             head.classList.add("basic-content-hdr");
 
             const bodyParent = document.createElement("div");
-            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body')
+            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
             bodyParent.style.height = elem.Height;
             bodyParent.style.paddingLeft = elem.LeftMargin;
             bodyParent.style.paddingRight = elem.RightMargin;
@@ -411,7 +460,7 @@ export class BasicContentComponent implements OnInit {
           } else {
             var smallcol = document.createElement("div");
             smallcol.id = elem.ContentId;
-            smallcol.classList.add("col-sm-12","newclass");
+            smallcol.classList.add("col-sm-12", "newclass");
             smallcol.draggable = true;
 
             var testa = document.createElement("a");
@@ -424,7 +473,7 @@ export class BasicContentComponent implements OnInit {
             head.classList.add("basic-content-hdr");
 
             const bodyParent = document.createElement("div");
-            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only','cstm-content-body')
+            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
             bodyParent.style.height = elem.Height;
             bodyParent.style.paddingLeft = elem.LeftMargin;
             bodyParent.style.paddingRight = elem.RightMargin;
@@ -453,45 +502,45 @@ export class BasicContentComponent implements OnInit {
         setTimeout(() => {
 
           const btnEd = document.getElementById('edit' + elem.ContentId);
-          if(btnEd){
+          if (btnEd) {
             btnEd.addEventListener('click', (() => this.editContent(elem)) as EventListener)
           }
 
           const btnCop = document.getElementById('copy1' + elem.ContentId);
-          if(btnCop){
-          btnCop.addEventListener('click', (() => this.copyContent(elem.ContentId)) as EventListener)
+          if (btnCop) {
+            btnCop.addEventListener('click', (() => this.copyContent(elem.ContentId)) as EventListener)
           }
 
           const btnDel = document.getElementById('del1' + elem.ContentId);
-          if(btnDel){
+          if (btnDel) {
             btnDel.addEventListener('click', (() => this.DeleteContent(elem.ContentId)) as EventListener)
           }
-          
+
           const btnAct = document.getElementById('act1' + elem.ContentId);
-          if(btnAct){
+          if (btnAct) {
             btnAct.addEventListener('click', (() => this.openActivePopup(elem)) as EventListener)
           }
 
           const btnRead = document.getElementById('see1' + elem.ContentId);
-          if(btnRead ){
+          if (btnRead) {
             btnRead.addEventListener('click', (() => this.readmore(elem.ContentId, elem.TitleDash)) as EventListener);
           }
-         
+
           const btnDrop = document.getElementById(elem.ContentId);
-          if(btnDrop){
+          if (btnDrop) {
             btnDrop.addEventListener('drop', (() => this.onDrop(event, elem)) as EventListener);
           }
-         
+
           const btnDrag = document.getElementById(elem.ContentId);
-          if(btnDrag){
+          if (btnDrag) {
             btnDrag.addEventListener('drag', (() => this.onDragStart(elem.ContentId, elem.RowNumber, elem.ShowColumn)) as EventListener);
           }
-         
+
           const drOver = document.getElementById(elem.ContentId);
-          if(drOver){
+          if (drOver) {
             drOver.addEventListener('dragover', (() => this.allowDrop(event)) as EventListener);
           }
-          
+
         }, 1000);
 
       })
@@ -536,7 +585,7 @@ export class BasicContentComponent implements OnInit {
           this.toastr.success('Content saved successfully!');
           this.initialize();
           this.GetMUSContents();
-        
+
         }
 
       }, err => {
@@ -744,7 +793,7 @@ export class BasicContentComponent implements OnInit {
   }
 
   onDrop(event, data) {
-  
+
     if (data.ShowColumn === 1) {
       document.getElementById(this.dragRowId).classList.remove("col-sm-12", "cssClass");
       document.getElementById(this.dragRowId).classList.add('col-sm-12');

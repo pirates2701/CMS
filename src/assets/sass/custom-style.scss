@@ -1,4 +1,80 @@
 @import "../../../node_modules/font-awesome/css/font-awesome.css";
+
+@font-face {
+    font-family: 'Proxima Nova Bl';
+    src: url('../fonts/ProximaNova-Black.woff2') format('woff2'),
+        url('../fonts/ProximaNova-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Th';
+    src: url('../fonts/ProximaNovaT-Thin.woff2') format('woff2'),
+        url('../fonts/ProximaNovaT-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Alt Rg';
+    src: url('../fonts/ProximaNovaA-Bold.woff2') format('woff2'),
+        url('../fonts/ProximaNovaA-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Alt Th';
+    src: url('../fonts/ProximaNovaA-Thin.woff2') format('woff2'),
+        url('../fonts/ProximaNovaA-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Th';
+    src: url('../fonts/ProximaNova-Extrabld.woff2') format('woff2'),
+        url('../fonts/ProximaNova-Extrabld.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Rg';
+    src: url('../fonts/ProximaNova-Bold.woff2') format('woff2'),
+        url('../fonts/ProximaNova-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Alt Lt';
+    src: url('../fonts/ProximaNovaA-Light.woff2') format('woff2'),
+        url('../fonts/ProximaNovaA-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova Rg';
+    src: url('../fonts/ProximaNova-Regular.woff2') format('woff2'),
+        url('../fonts/ProximaNova-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+
 *, figure, .table, legend{margin:0px; padding:0px;}
 a, img{@extend .m-p-0;border:none;text-decoration:none;outline:none; color:inherit;}
 hr{display:inline-block;width:100%;}
@@ -1610,8 +1686,8 @@ app-mus {
 }
 
 .blog-detail-body p{ color: #000;}
-.blog-detail-body p+p, p + p, .fr-view p{line-height: 14px; margin-top: 5px !important;}
-.blog-detail-body p+p, p + p{line-height: 14px; margin-top: 5px !important;}
+// .blog-detail-body p+p, p + p, .fr-view p{line-height: 14px; margin-top: 5px !important;}
+// .blog-detail-body p+p, p + p{line-height: 14px; margin-top: 5px !important;}
 .search-result-bx span{ line-height:18px;}
 .search-result-bx span > strong{ line-height:20px;}
 
@@ -1736,6 +1812,47 @@ app-mus {
 .mat-form-field-wrapper .mat-form-field-subscript-wrapper{
 	position: relative;
 }
+
+
+.style1{font-size: 18px; line-height: 29px; margin-bottom: 20px; font-family: 'Roboto', sans-serif; font-weight: normal; }
+.fr-dropdown-list .style1{font-size: 18px!important; line-height: 29px!important; margin-bottom: 0; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; }
+
+.style2{}
+.fr-dropdown-list .style2{ }
+
+.style3{font-size: 30px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
+.fr-dropdown-list .style3{font-size: 30px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
+
+.style4{font-size: 24px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
+.fr-dropdown-list .style4{font-size: 24px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
+
+.style5{font-size: 36px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.2; letter-spacing: 2px; margin-bottom: 15px; margin-top: 30px; }
+.fr-dropdown-list .style5{font-size: 40px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; letter-spacing: 2px; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
+
+.style6{font-size: 18px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 0; }
+.fr-dropdown-list .style6{font-size: 18px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 30px !important; margin-bottom: 0; margin-top: 0; }
+
+.style7{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; max-width: 80%; margin: 25px auto; text-align: center; }
+.fr-dropdown-list .style7{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-style: italic !important; font-weight: normal !important; line-height: 30px !important; margin: 0; max-width: 100%; text-align: center; }
+
+.style8{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; padding: 20px 0; border-top: 1px solid #000; max-width: 80%; border-bottom: 1px solid #000; margin: 25px auto; text-align: center; }
+.fr-dropdown-list .style8{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding: 0 20px; line-height: 30px !important; margin: 0; max-width: 100%; border-top: none; border-bottom: none; text-align: left; }
+
+.style9{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 0; padding-left: 30px; }
+.fr-dropdown-list .style9{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding-left: 20px; line-height: 30px !important; }
+
+.style10{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; letter-spacing: 1px; margin-bottom: 30px; margin-top: 30px; padding: 20px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px; }
+.fr-dropdown-list .style10{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding:0 20px; line-height: 30px !important; margin: 0; }
+
+
+
+
+
+
+
+
+
+
 
 
 
