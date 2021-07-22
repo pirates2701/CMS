@@ -49,12 +49,13 @@ export class BasicContentComponent implements OnInit {
       fileUploadURL: this.appSettingService.getBaseUrl() + 'MUS/FroalaFileUpload',
       paragraphMultipleStyles: false,
       pastePlain: true,
+      requestWithCORS: false,
 
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
         'underline',
-        'strikeThrough',
+        //'strikeThrough',
         //'subscript',
         //'superscript',
         '|',
@@ -79,7 +80,7 @@ export class BasicContentComponent implements OnInit {
         'insertImage',
         'insertVideo',
         'embedly',
-        'insertFile',
+        //'insertFile',
         'insertTable',
         '|',
         //'emoticons',
@@ -90,7 +91,7 @@ export class BasicContentComponent implements OnInit {
         'clearFormatting',
         '|',
         'print',
-        'getPDF',
+        //'getPDF',
         'spellChecker',
         'help',
         'html',
@@ -127,6 +128,7 @@ export class BasicContentComponent implements OnInit {
         style2: 'No Spacing',
         style3: 'Paragraph 1',
         style4: 'Paragraph 2',
+        style11: 'Paragraph 3',
         style5: 'Title',
         style6: 'Subtitle',
         style7: 'Quote',
@@ -265,6 +267,7 @@ export class BasicContentComponent implements OnInit {
               var head = document.createElement("div");
               head.classList.add("basic-content-hdr");
 
+              debugger
               const bodyParent = document.createElement("div");
               bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
               bodyParent.style.height = elem.Height;

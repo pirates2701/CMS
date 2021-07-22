@@ -5,8 +5,8 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'http://localhost:55303/',
-  imagesUrl: 'http://localhost:55303/Docs',
+  baseUrl: 'http://localhost:55302/',
+  imagesUrl: 'http://localhost:55302/Docs',
   webUrl:'http://www.oregontherapyoptions.com/#/',
   // baseUrl: 'https://localhost:44367/',
   // imagesUrl: 'https://localhost:44367/Docs'
