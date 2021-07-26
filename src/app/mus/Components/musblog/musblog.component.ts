@@ -44,27 +44,26 @@ export class MusblogComponent implements OnInit {
   options =
     {
       placeholder: "Edit Me",
-      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      key: 'oE4B3D1C2G2B1rA1C7A6D6E1D4F4E1C10A6euiyzqqtigqeuD-8hxA-21cdbB-9H5lC-7G-7==',
       imageUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       videoUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       fileUploadURL: this.setting.getBaseUrl() + 'MUS/FroalaFileUpload',
+      paragraphMultipleStyles: false,
+      pastePlain: true,
+      requestWithCORS: false,
+      
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
         'underline',
-        'strikeThrough',
-        //'subscript',
-        //'superscript',
         '|',
         'fontFamily',
         'fontSize',
         'color',
-        'inlineClass',
         'inlineStyle',
         'paragraphStyle',
         'lineHeight',
         '|',
-        'paragraphFormat',
         'align',
         'formatOL',
         'formatUL',
@@ -76,10 +75,8 @@ export class MusblogComponent implements OnInit {
         'insertImage',
         'insertVideo',
         'embedly',
-        'insertFile',
         'insertTable',
         '|',
-        //'emoticons',
         'fontAwesome',
         'specialCharacters',
         'insertHR',
@@ -87,13 +84,13 @@ export class MusblogComponent implements OnInit {
         'clearFormatting',
         '|',
         'print',
-        'getPDF',
         'spellChecker',
         'help',
         'html',
         '|',
         'undo',
         'redo'],
+
       fontFamily: {
         'Arial,Helvetica,sans-serif': 'Arial',
         'Georgia,serif': 'Georgia',
@@ -104,10 +101,48 @@ export class MusblogComponent implements OnInit {
         "Roboto,sans-serif": 'Roboto',
         "Oswald,sans-serif": 'Oswald',
         "Montserrat,sans-serif": 'Montserrat',
+        "Proxima Nova Rg": 'Proxima Nova',
         "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
       },
+      inlineStyles: {
+        'Style 1': 'font-weight: normal; font-style: italic;',
+        'Style 2': 'font-weight: normal; font-style: italic; color: #2daae1;',
+        'Style 3': 'font-weight: bold;',
+        'Style 4': 'text-transform: uppercase;',
+        'Style 5': 'text-transform: uppercase; color: #2daae1; font-weight: bold; letter-spacing: 0.3px;',
+        'Style 6': 'font-weight: bold; font-style: italic; letter-spacing: 0.3px;',
+        'Style 7': 'padding: 5px 10px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px;',
+      },
+      paragraphStyles: {
+        style1: 'Normal',
+        style2: 'No Spacing',
+        style3: 'Paragraph 1',
+        style4: 'Paragraph 2',
+        style11: 'Paragraph 3',
+        style5: 'Title',
+        style6: 'Subtitle',
+        style7: 'Quote',
+        style8: 'Intense Quote',
+        style9: 'List Paragraph',
+        style10: 'Code'
+      },
+      lineHeights: {
+        Default: '',
+        Single: '1',
+        '1.10': '1.10',
+        '1.15': '1.15',
+        '1.20': '1.20',
+        '1.25': '1.25',
+        '1.30': '1.30',
+        '1.35': '1.35',
+        '1.40': '1.40',
+        '1.45': '1.45',
+        '1.50': '1.50',
+        '1.75': '1.75',
+        Double: '2'
+      },
       imageInsertButtons:
-      ['imageBack', '|', 'imageUpload', 'imageByURL']
+        ['imageBack', '|', 'imageUpload', 'imageByURL']
       //fontFamilyDefaultSelection: 'Font',
       //fontFamilySelection: true
     }
@@ -155,7 +190,7 @@ export class MusblogComponent implements OnInit {
               providerImage: this.setting.getImageUrl() + "/" + element.providerImage,
               IsActive: element.IsActive == false ? false : true,
               IsInActive: element.IsActive == true ? false : true,
-              emptyImage:element.ImagePath==null?true:false
+              emptyImage: element.ImagePath == null ? true : false
             })
         });
       }

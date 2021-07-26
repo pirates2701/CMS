@@ -42,9 +42,9 @@
         <div class="row">
           <div class="col-sm-6">
             <div class="margin-bx">
-              <label>Left Margin</label>
+              <label>Left Margin (%)</label>
               <mat-form-field>
-                <input (blur)="LeftMargin($event)" type="number" matInput name="LMargin" min="10" maxlength="5"
+                <input (blur)="LeftMargin($event)" type="number" matInput name="LMargin" maxlength="5"
                   formControlName="LMargin">
               </mat-form-field>
             </div>
@@ -52,8 +52,8 @@
           </div>
           <div class="col-sm-6">
             <div class="margin-bx">
-              <label>Right Margin</label>
-              <mat-form-field>
+              <label>Right Margin (%)</label>
+              <mat-form-field style="margin-left: 10px;">
                 <input (blur)="RightMargin($event)" type="number" matInput name="RMargin" maxlength="5"
                   formControlName="RMargin">
               </mat-form-field>

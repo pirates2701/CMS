@@ -43,27 +43,33 @@ export class BasicContentComponent implements OnInit {
   options =
     {
       placeholder: "Edit Me",
-      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      key: 'oE4B3D1C2G2B1rA1C7A6D6E1D4F4E1C10A6euiyzqqtigqeuD-8hxA-21cdbB-9H5lC-7G-7==',
       imageUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       videoUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       fileUploadURL: this.appSettingService.getBaseUrl() + 'MUS/FroalaFileUpload',
+      paragraphMultipleStyles: false,
+      pastePlain: true,
+      requestWithCORS: false,
+
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
         'underline',
-        'strikeThrough',
+        //'strikeThrough',
         //'subscript',
         //'superscript',
         '|',
         'fontFamily',
         'fontSize',
         'color',
-        'inlineClass',
+        // 'textColor',
+        //'backgroundColor',
+        //'inlineClass',
         'inlineStyle',
         'paragraphStyle',
         'lineHeight',
         '|',
-        'paragraphFormat',
+        //'paragraphFormat',
         'align',
         'formatOL',
         'formatUL',
@@ -75,7 +81,7 @@ export class BasicContentComponent implements OnInit {
         'insertImage',
         'insertVideo',
         'embedly',
-        'insertFile',
+        //'insertFile',
         'insertTable',
         '|',
         //'emoticons',
@@ -86,13 +92,14 @@ export class BasicContentComponent implements OnInit {
         'clearFormatting',
         '|',
         'print',
-        'getPDF',
+        //'getPDF',
         'spellChecker',
         'help',
         'html',
         '|',
         'undo',
         'redo'],
+
       fontFamily: {
         'Arial,Helvetica,sans-serif': 'Arial',
         'Georgia,serif': 'Georgia',
@@ -103,10 +110,55 @@ export class BasicContentComponent implements OnInit {
         "Roboto,sans-serif": 'Roboto',
         "Oswald,sans-serif": 'Oswald',
         "Montserrat,sans-serif": 'Montserrat',
+        "Proxima Nova Rg": 'Proxima Nova',
         "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
       },
+      inlineStyles: {
+        'Style 1': 'font-weight: normal; font-style: italic;',
+        'Style 2': 'font-weight: normal; font-style: italic; color: #2daae1;',
+        'Style 3': 'font-weight: bold;',
+        'Style 4': 'text-transform: uppercase;',
+        'Style 5': 'text-transform: uppercase; color: #2daae1; font-weight: bold; letter-spacing: 0.3px;',
+        'Style 6': 'font-weight: bold; font-style: italic; letter-spacing: 0.3px;',
+        'Style 7': 'padding: 5px 10px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px;',
+        // 'Big Red': 'font-size: 20px; color: red;',
+        // 'Small Blue': 'font-size: 14px; color: blue;',
+      },
+      paragraphStyles: {
+        style1: 'Normal',
+        style2: 'No Spacing',
+        style3: 'Paragraph 1',
+        style4: 'Paragraph 2',
+        style11: 'Paragraph 3',
+        style5: 'Title',
+        style6: 'Subtitle',
+        style7: 'Quote',
+        style8: 'Intense Quote',
+        style9: 'List Paragraph',
+        style10: 'Code',
+        // 'fr-text-gray': 'Gray',
+        // 'fr-text-bordered': 'Bordered',
+        // 'fr-text-spaced': 'Spaced',
+        // 'fr-text-uppercase': 'Uppercase'
+      },
+      lineHeights: {
+        Default: '',
+        Single: '1',
+        '1.10': '1.10',
+        '1.15': '1.15',
+        '1.20': '1.20',
+        '1.25': '1.25',
+        '1.30': '1.30',
+        '1.35': '1.35',
+        '1.40': '1.40',
+        '1.45': '1.45',
+        '1.50': '1.50',
+        '1.75': '1.75',
+        Double: '2'
+      },
       imageInsertButtons:
-        ['imageBack', '|', 'imageUpload', 'imageByURL']
+        ['imageBack', '|', 'imageUpload', 'imageByURL'],
+      
     }
 
   constructor(private fb: FormBuilder,
@@ -132,8 +184,8 @@ export class BasicContentComponent implements OnInit {
       basicContentText: ['', Validators.required],
       showColumn: [1],
       height: [250, Validators.required],
-      RMargin: [10, Validators.required],
-      LMargin: [10, [Validators.required, Validators.min(10)]]
+      RMargin: [2, Validators.required],
+      LMargin: [2, [Validators.required, Validators.min(2)]]
     });
   }
 
@@ -551,8 +603,8 @@ export class BasicContentComponent implements OnInit {
 
   LeftMargin(event: any) {
     let Lmargin = this.basicContentForm.value.LMargin;
-    if (Lmargin < 10) {
-      this.toastr.error('Left Margin should be greater than or equal to 10.');
+    if (Lmargin < 2) {
+      this.toastr.error('Left Margin should be greater than or equal to 2%.');
       var formvalue = this.basicContentForm.value;
       this.basicContentForm = this.fb.group({
         title: [formvalue.title, Validators.required],
@@ -560,7 +612,7 @@ export class BasicContentComponent implements OnInit {
         showColumn: [formvalue.showColumn],
         height: [formvalue.height, Validators.required],
         RMargin: [formvalue.RMargin, Validators.required],
-        LMargin: [10, [Validators.required, Validators.min(10)]]
+        LMargin: [2, [Validators.required, Validators.min(10)]]
       });
       event.preventDefault();
     }
@@ -569,16 +621,16 @@ export class BasicContentComponent implements OnInit {
 
   RightMargin(event: any) {
     let Rmargin = this.basicContentForm.value.RMargin;
-    if (Rmargin < 10) {
-      this.toastr.error('Right Margin should be greater than or equal to 10.');
+    if (Rmargin < 2) {
+      this.toastr.error('Right Margin should be greater than or equal to 2%.');
       var formvalue = this.basicContentForm.value;
       this.basicContentForm = this.fb.group({
         title: [formvalue.title, Validators.required],
         basicContentText: [formvalue.basicContentText, Validators.required],
         showColumn: [formvalue.showColumn],
         height: [formvalue.height, Validators.required],
-        RMargin: [10, Validators.required],
-        LMargin: [formvalue.LMargin, [Validators.required, Validators.min(10)]]
+        RMargin: [2, Validators.required],
+        LMargin: [formvalue.LMargin, [Validators.required, Validators.min(2)]]
       });
       event.preventDefault();
     }
@@ -624,8 +676,8 @@ export class BasicContentComponent implements OnInit {
     this.isContentEdit = true;
     this.contentId = contentdetails.ContentId;
     let height = contentdetails.Height.replace('PX', '');
-    let RMargin = contentdetails.RightMargin.replace('PX', '');
-    let LMargin = contentdetails.LeftMargin.replace('PX', '')
+    let RMargin = contentdetails.RightMargin.replace('%', '');
+    let LMargin = contentdetails.LeftMargin.replace('%', '')
     this.basicContentForm = this.fb.group({
       title: [contentdetails.Title, Validators.required],
       basicContentText: [contentdetails.ContentText, Validators.required],

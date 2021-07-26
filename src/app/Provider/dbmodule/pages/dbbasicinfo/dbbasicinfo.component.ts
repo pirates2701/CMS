@@ -6,7 +6,7 @@ import { MatInputModule } from '@angular/material';
 import { AuthenticationService } from '../../../../Services/Authentication.Service';
 import { AppSettingsService } from '../../../../Services/App-settings.Service';
 import { ProviderService } from '../../../../Services/Provider.Service';
-import { ProviderInformation,ProviderNewInformation } from '../../../../Models/Provider/ProviderModel';
+import { ProviderInformation, ProviderNewInformation } from '../../../../Models/Provider/ProviderModel';
 import { ConsumerService } from '../../../../Services/ConsumerService';
 import { MasterTags } from '../../../../Enum/Enums';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
@@ -30,34 +30,33 @@ export class DbbasicinfoComponent implements OnInit {
   LicensedAs = [];
   Language = [];
   languageArray = [];
-  __PushAllTagsInObject=[];
-  languagetest=[];
-  GenderTypeCode:any=[];
-  LanguageCode:any=[];
+  __PushAllTagsInObject = [];
+  languagetest = [];
+  GenderTypeCode: any = [];
+  LanguageCode: any = [];
   options =
     {
       placeholder: "Edit Me",
-      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      key: 'oE4B3D1C2G2B1rA1C7A6D6E1D4F4E1C10A6euiyzqqtigqeuD-8hxA-21cdbB-9H5lC-7G-7==',
       imageUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       videoUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       fileUploadURL: this.setting.getBaseUrl() + 'MUS/FroalaFileUpload',
+      paragraphMultipleStyles: false,
+      pastePlain: true,
+      requestWithCORS: false,
+      
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
         'underline',
-        'strikeThrough',
-        //'subscript',
-        //'superscript',
         '|',
         'fontFamily',
         'fontSize',
         'color',
-        'inlineClass',
         'inlineStyle',
         'paragraphStyle',
         'lineHeight',
         '|',
-        'paragraphFormat',
         'align',
         'formatOL',
         'formatUL',
@@ -69,10 +68,8 @@ export class DbbasicinfoComponent implements OnInit {
         'insertImage',
         'insertVideo',
         'embedly',
-        'insertFile',
         'insertTable',
         '|',
-        //'emoticons',
         'fontAwesome',
         'specialCharacters',
         'insertHR',
@@ -80,13 +77,13 @@ export class DbbasicinfoComponent implements OnInit {
         'clearFormatting',
         '|',
         'print',
-        'getPDF',
         'spellChecker',
         'help',
         'html',
         '|',
         'undo',
         'redo'],
+
       fontFamily: {
         'Arial,Helvetica,sans-serif': 'Arial',
         'Georgia,serif': 'Georgia',
@@ -97,37 +94,73 @@ export class DbbasicinfoComponent implements OnInit {
         "Roboto,sans-serif": 'Roboto',
         "Oswald,sans-serif": 'Oswald',
         "Montserrat,sans-serif": 'Montserrat',
+        "Proxima Nova Rg": 'Proxima Nova',
         "'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
       },
-      //fontFamilyDefaultSelection: 'Font',
-      //fontFamilySelection: true
+      inlineStyles: {
+        'Style 1': 'font-weight: normal; font-style: italic;',
+        'Style 2': 'font-weight: normal; font-style: italic; color: #2daae1;',
+        'Style 3': 'font-weight: bold;',
+        'Style 4': 'text-transform: uppercase;',
+        'Style 5': 'text-transform: uppercase; color: #2daae1; font-weight: bold; letter-spacing: 0.3px;',
+        'Style 6': 'font-weight: bold; font-style: italic; letter-spacing: 0.3px;',
+        'Style 7': 'padding: 5px 10px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px;',
+      },
+      paragraphStyles: {
+        style1: 'Normal',
+        style2: 'No Spacing',
+        style3: 'Paragraph 1',
+        style4: 'Paragraph 2',
+        style11: 'Paragraph 3',
+        style5: 'Title',
+        style6: 'Subtitle',
+        style7: 'Quote',
+        style8: 'Intense Quote',
+        style9: 'List Paragraph',
+        style10: 'Code'
+      },
+      lineHeights: {
+        Default: '',
+        Single: '1',
+        '1.10': '1.10',
+        '1.15': '1.15',
+        '1.20': '1.20',
+        '1.25': '1.25',
+        '1.30': '1.30',
+        '1.35': '1.35',
+        '1.40': '1.40',
+        '1.45': '1.45',
+        '1.50': '1.50',
+        '1.75': '1.75',
+        Double: '2'
+      }
     }
-  constructor(private providerService: ProviderService,private setting: AppSettingsService, private toasterService: ToastrService, private spinnerService: Ng4LoadingSpinnerService, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private authenticationService: AuthenticationService, private formBuilder: FormBuilder) {
+  constructor(private providerService: ProviderService, private setting: AppSettingsService, private toasterService: ToastrService, private spinnerService: Ng4LoadingSpinnerService, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private authenticationService: AuthenticationService, private formBuilder: FormBuilder) {
     this.initialize();
-    this.languageArray=[];
+    this.languageArray = [];
     this.spinnerService.show();
     this.providerService.GetProviderDetails(this.appSettingService.getBaseUrl() + 'GetCurrentLoginProviderDetails?providerUserId=' + this.providerUserId).subscribe(response => {
-       debugger;
+      debugger;
       this.providerInformation = response.data.CurrentLoginProviderViewModel[0];
       response.data.CurrentLoginProviderViewModel.forEach(element => {
-      
-          if (element.TypeCode == MasterTags.Language) {
-            this.languagetest.push(element);
-          }
-        });
-      //if (this.languagetest !== null && this.languagetest.length > 0) {
-        this.languagetest.forEach(element => {
 
-          this.languageArray.push(element.MasterCode);
-        });
+        if (element.TypeCode == MasterTags.Language) {
+          this.languagetest.push(element);
+        }
+      });
+      //if (this.languagetest !== null && this.languagetest.length > 0) {
+      this.languagetest.forEach(element => {
+
+        this.languageArray.push(element.MasterCode);
+      });
       //}
-        this.createForm();
-        this.spinnerService.hide();
+      this.createForm();
+      this.spinnerService.hide();
     });
-  
+
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
       response.data.MasterData.forEach(element => {
- 
+
         this.MasterTagResult.push({
           TypeCode: element.TypeCode,
           TypeName: element.TypeName,
@@ -145,12 +178,12 @@ export class DbbasicinfoComponent implements OnInit {
           this.LicensedAs.push(element);
         }
         if (element.TypeCode == MasterTags.Language) {
-           
+
           this.Language.push(element);
         }
       });
     });
-   
+
   }
 
 
@@ -160,7 +193,7 @@ export class DbbasicinfoComponent implements OnInit {
       firstName: [''],
       middleName: [''],
       lastName: [''],
-      Postnominalletters:[''],
+      Postnominalletters: [''],
       licencedAs: this.formBuilder.control(''),
       licencedNumber: [''],
       npi: [''],
@@ -169,7 +202,7 @@ export class DbbasicinfoComponent implements OnInit {
       email: [''],
       websiteLink: [''],
       about: [''],
-      BriefDescription:[''],
+      BriefDescription: [''],
       // gender:[''],
       gender: this.formBuilder.control(''),
       language: this.formBuilder.control('', Validators.required)
@@ -179,7 +212,7 @@ export class DbbasicinfoComponent implements OnInit {
       FirstName: null,
       MiddleName: null,
       LastName: null,
-      Postnominalletters:null,
+      Postnominalletters: null,
       LicensedAs: null,
       LicenseNumber: null,
       Gender: null,
@@ -200,10 +233,10 @@ export class DbbasicinfoComponent implements OnInit {
       ProviderTag: null,
       ProviderExperience: null,
       ManageHoursDaysViewModel: null,
-      DeleteManageHoursDaysViewModel:null,
-      DeleteProviderTag:null,
-      CreatedById:null,
-      BriefDescription:null
+      DeleteManageHoursDaysViewModel: null,
+      DeleteProviderTag: null,
+      CreatedById: null,
+      BriefDescription: null
     }
   }
   createForm() {
@@ -211,16 +244,16 @@ export class DbbasicinfoComponent implements OnInit {
       firstName: [this.providerInformation.FirstName, Validators.required],
       middleName: [this.providerInformation.MiddleName],
       lastName: [this.providerInformation.LastName, Validators.required],
-      Postnominalletters:[this.providerInformation.Postnominalletters,''],
+      Postnominalletters: [this.providerInformation.Postnominalletters, ''],
       licencedAs: this.formBuilder.control(this.providerInformation.LicensedAs, Validators.required),
       licencedNumber: [this.providerInformation.LicenseNumber, Validators.required],
       npi: [this.providerInformation.NPI, ''],
-      ein: [this.providerInformation.EIN,''],
+      ein: [this.providerInformation.EIN, ''],
       taxId: [this.providerInformation.TaxId, ''],
       email: [this.providerInformation.Email, Validators.required],
       websiteLink: [this.providerInformation.WebsiteLink],
       about: [this.providerInformation.About],
-      BriefDescription:[this.providerInformation.BriefDescription],
+      BriefDescription: [this.providerInformation.BriefDescription],
       // gender: [''],
       gender: this.formBuilder.control(this.providerInformation.Gender, Validators.required),
       language: this.formBuilder.control(this.languageArray, Validators.required)
@@ -230,7 +263,7 @@ export class DbbasicinfoComponent implements OnInit {
   ngOnInit() {
   }
   OnToggleType(event) {
-     
+
     if (event.checked == true) {
       this.basicInfo.value.language.push(event.source.value);
     }
@@ -247,14 +280,14 @@ export class DbbasicinfoComponent implements OnInit {
       this.providerInfo.ProviderUserId = this.providerUserId;
       this.providerInfo.FirstName = this.basicInfo.value.firstName;
       this.providerInfo.LastName = this.basicInfo.value.lastName;
-      this.providerInfo.Postnominalletters=this.basicInfo.value.Postnominalletters;
+      this.providerInfo.Postnominalletters = this.basicInfo.value.Postnominalletters;
       this.providerInfo.MiddleName = this.basicInfo.value.middleName;
       this.providerInfo.NPI = this.basicInfo.value.npi;
       this.providerInfo.About = this.basicInfo.value.about;
       this.providerInfo.EIN = this.basicInfo.value.ein;
       this.providerInfo.Email = this.basicInfo.value.email;
       this.providerInfo.Gender = this.basicInfo.value.gender;
-      this.providerInfo.BriefDescription=this.basicInfo.value.BriefDescription;
+      this.providerInfo.BriefDescription = this.basicInfo.value.BriefDescription;
       if (this.basicInfo.value.licencedAs.MasterName != null) {
         this.providerInfo.LicensedAs = this.basicInfo.value.licencedAs.MasterName;
       }
@@ -264,7 +297,7 @@ export class DbbasicinfoComponent implements OnInit {
       this.providerInfo.LicenseNumber = this.basicInfo.value.licencedNumber;
       this.providerInfo.TaxId = this.basicInfo.value.taxId;
       this.providerInfo.WebsiteLink = this.basicInfo.value.websiteLink;
-      this.providerInfo.CreatedById=localStorage.getItem("LoginUserId");
+      this.providerInfo.CreatedById = localStorage.getItem("LoginUserId");
       // if (this.basicInfo.value.language.MasterName != null) {
       //    
       //   this.providerInfo.Language = this.basicInfo.value.language.MasterName;
@@ -275,25 +308,25 @@ export class DbbasicinfoComponent implements OnInit {
       //   this.providerInfo.Language = res.toString();
       // }
       this.__PushAllTagsInObject = [];
-      this.LanguageCode=[];
-      this.GenderTypeCode=[];
-      this.MasterTagResult.forEach(element=>{
-        if(element.TypeName=="Language"){
+      this.LanguageCode = [];
+      this.GenderTypeCode = [];
+      this.MasterTagResult.forEach(element => {
+        if (element.TypeName == "Language") {
           this.LanguageCode.push(element)
         }
       })
-      if(this.LanguageCode.length > 0){
-        this.LanguageCode.forEach(element=>{
-             this.basicInfo.value.language.forEach(element1 => {
-              if(element.MasterCode===element1){
-                 this.__PushAllTagsInObject.push({
-                  TypeCode: element.TypeCode,
-               MasterCode: element.MasterCode
-            });
-          }
+      if (this.LanguageCode.length > 0) {
+        this.LanguageCode.forEach(element => {
+          this.basicInfo.value.language.forEach(element1 => {
+            if (element.MasterCode === element1) {
+              this.__PushAllTagsInObject.push({
+                TypeCode: element.TypeCode,
+                MasterCode: element.MasterCode
+              });
+            }
+          });
         });
-      });
-    }
+      }
       // this.basicInfo.value.language.forEach(element => {
       //   this.__PushAllTagsInObject.push({
       //       TypeCode: element.TypeCode,
@@ -301,14 +334,14 @@ export class DbbasicinfoComponent implements OnInit {
       //   });
       // });
 
-      this.MasterTagResult.forEach(element=>{
-        if(element.TypeName=="Gender"){
+      this.MasterTagResult.forEach(element => {
+        if (element.TypeName == "Gender") {
           this.GenderTypeCode.push(element)
         }
       })
-      if(this.GenderTypeCode.length > 0){
-        this.GenderTypeCode.forEach(element=>{
-          if(element.MasterName===this.basicInfo.value.gender){
+      if (this.GenderTypeCode.length > 0) {
+        this.GenderTypeCode.forEach(element => {
+          if (element.MasterName === this.basicInfo.value.gender) {
             this.__PushAllTagsInObject.push({
               TypeCode: element.TypeCode,
               MasterCode: element.MasterCode
@@ -317,7 +350,7 @@ export class DbbasicinfoComponent implements OnInit {
         })
       }
 
-    this.providerInfo.ProviderTag=this.__PushAllTagsInObject
+      this.providerInfo.ProviderTag = this.__PushAllTagsInObject
       this.spinnerService.show();
       this.providerService.PostCurrentLoginProvider(this.appSettingService.getBaseUrl() + 'SaveCurrentLoginProviderBasicInfo', this.providerInfo).subscribe(response => {
         if (response.Message = "Success") {

@@ -31,17 +31,17 @@ export class UploadheaderimageComponent implements OnInit {
   options =
     {
       placeholder: "Edit Me",
-      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      key: 'oE4B3D1C2G2B1rA1C7A6D6E1D4F4E1C10A6euiyzqqtigqeuD-8hxA-21cdbB-9H5lC-7G-7==',
       videoUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       imageUploadURL: this.appSettingService.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       toolbarButtons: ['fullscreen',
         'insertImage',
       ],
       imageInsertButtons:
-        ['imageBack', '|', 'imageUpload', 'imageByURL'],  
-        imageDefaultWidth: 0,
-        multiLine: false
-        //imageResizeWithPercent: true     
+        ['imageBack', '|', 'imageUpload', 'imageByURL'],
+      imageDefaultWidth: 0,
+      multiLine: false
+      //imageResizeWithPercent: true     
     }
 
   constructor(private fb: FormBuilder,

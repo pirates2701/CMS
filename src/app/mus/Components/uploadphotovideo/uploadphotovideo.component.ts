@@ -38,7 +38,7 @@ export class UploadphotovideoComponent implements OnInit {
   options =
     {
       placeholder: "Edit Me",
-      key: 'CA4D5E4D3F1B2tA6B4B3A1C7D1C1E1D4C3oB-22gspwwnsyoD-16oynrwmjhtD6jef==',
+      key: 'oE4B3D1C2G2B1rA1C7A6D6E1D4F4E1C10A6euiyzqqtigqeuD-8hxA-21cdbB-9H5lC-7G-7==',
       videoUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaVideoUpload',
       imageUploadURL: this.setting.getBaseUrl() + 'ManageTags/FroalaImageUpload',
       toolbarButtons: ['fullscreen',
@@ -125,7 +125,7 @@ export class UploadphotovideoComponent implements OnInit {
     });
   }
 
-  CancelMUSImageVideo(){
+  CancelMUSImageVideo() {
     this.router.navigate(['/mus-module/viewpage']);
   }
 
@@ -136,7 +136,7 @@ export class UploadphotovideoComponent implements OnInit {
     this.MUSVideoImageModel = {};
     this.MUSVideoImageModel.image = this.currentMUSImage != undefined && this.currentMUSImage.indexOf("base64") > 0 ? this.currentMUSImage : null;
     this.MUSVideoImageModel.video = this.videoForm.value.DbVideoFroala;
-   
+
     if (this.MUSVideoImageModel.image === null && this.MUSVideoImageModel.video === null) {
       this.toastr.warning('Please select Image/Video.')
       this.spinnerService.hide();
@@ -148,8 +148,8 @@ export class UploadphotovideoComponent implements OnInit {
     //     this.MUSVideoImageModel.video = null;
     //     this.initialize();
     // }
-      this.MUSVideoImageModel.IsVideoDisplay = this.isDisplay;
-   
+    this.MUSVideoImageModel.IsVideoDisplay = this.isDisplay;
+
     this.MUSVideoImageModel.providerUserId = this.providerUserId;
     this.MUSVideoImageModel.MUSSiteId = localStorage.getItem('musSiteId');
     this.MUSVideoImageModel.previousImage = this.previousImage;
@@ -170,9 +170,9 @@ export class UploadphotovideoComponent implements OnInit {
     });
     let videoflag = this.MUSVideoImageModel.video.search('http');
     if (videoflag === -1) {
-       this.MUSVideoImageModel.video = null;
-       this.initialize();
-   }
+      this.MUSVideoImageModel.video = null;
+      this.initialize();
+    }
   }
 
 }
