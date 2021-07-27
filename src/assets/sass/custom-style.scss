@@ -1812,6 +1812,10 @@ app-mus {
 .mat-form-field-wrapper .mat-form-field-subscript-wrapper{
 	position: relative;
 }
+@media all and (min-width: 768px) {
+	.fr-toolbar.fr-top.fr-sticky-on{top: 60px !important;}	
+}
+
 
 .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a[data-param1="lower-greek"]{display: none;}
 
