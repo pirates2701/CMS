@@ -117,8 +117,8 @@ export class ProviderinfoComponent implements OnInit {
     this.ConsumerService.GetProviderInfo(this.setting.getBaseUrl() + 'ConsumerHome/GetPrvidersInfo', this.ProviderModelForGettingInfo).subscribe(response => {
       this.ProviderInfo = response.data.ProviderFulInformation[0];
       debugger
-      let pageTitle = this.ProviderInfo.FirstName + ' '+ this.ProviderInfo.LastName + ', '+ this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', ' + this.ProviderInfo.City1 + ', '+ this.ProviderInfo.StateName + ', '+ this.ProviderInfo.Zip1 + ' | Oregon Therapy Options';
-      let metaDescription = this.ProviderInfo.FirstName + ''+this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', offers counseling & therapy services with an online video system to some patients where it can be helpful. Call me to discuss' + ' ' + this.ProviderInfo.PhoneNumber1;
+      let pageTitle = this.ProviderInfo.FirstName + ' ' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', ' + this.ProviderInfo.City1 + ', ' + this.ProviderInfo.StateName + ', ' + this.ProviderInfo.Zip1 + ' | Oregon Therapy Options';
+      let metaDescription = this.ProviderInfo.FirstName + '' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', offers counseling & therapy services with an online video system to some patients where it can be helpful. Call me to discuss' + ' ' + this.ProviderInfo.PhoneNumber1;
       this.seoserviceService.setPageTitle(pageTitle);
       this.seoserviceService.updateDescription(metaDescription);
       if (this.ProviderInfo) {
@@ -317,26 +317,30 @@ export class ProviderinfoComponent implements OnInit {
     this.mapsAPILoader.load().then(() => {
 
 
-      let autocomplete = new google.maps.places.Autocomplete(this.searchElementRefMap.nativeElement, {
-        types: ["address"]
-      });
-      autocomplete.addListener("place_changed", () => {
-        this.ngZone.run(() => {
-          //get the place result
-          let place: google.maps.places.PlaceResult = autocomplete.getPlace();
-
-          //verify result
-          if (place.geometry === undefined || place.geometry === null) {
-            return;
-          }
-
-          //set latitude, longitude and zoom
-          this.lat = place.geometry.location.lat();
-          this.lng = place.geometry.location.lng();
-          this.zoom = 3;
+      debugger
+      if (this.searchElementRefMap !== undefined) {
+        let autocomplete = new google.maps.places.Autocomplete(this.searchElementRefMap.nativeElement, {
+          types: ["address"]
         });
-      });
+        autocomplete.addListener("place_changed", () => {
+          this.ngZone.run(() => {
+            //get the place result
+            let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+
+            //verify result
+            if (place.geometry === undefined || place.geometry === null) {
+              return;
+            }
+
+            //set latitude, longitude and zoom
+            this.lat = place.geometry.location.lat();
+            this.lng = place.geometry.location.lng();
+            this.zoom = 3;
+          });
+        });
+      }
     });
+
 
   }
 
