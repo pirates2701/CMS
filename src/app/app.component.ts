@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { APP_ID, Component, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, NavigationStart, NavigationEnd } from "@angular/router";
 import { Title } from '@angular/platform-browser';
+import { HttpClient } from '@angular/common/http';
+import { isPlatformBrowser } from '@angular/common';
 
 declare var WOW;
 declare var $;
@@ -13,7 +15,15 @@ declare var $;
 export class AppComponent {
   //title = 'app';
   currentURL: string;
-  constructor(private router: Router, private title: Title) {
+  private _language;
+
+  constructor(private router: Router, private title: Title,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(APP_ID) private appId: string, private _http: HttpClient) {
+
+      const platform = isPlatformBrowser(platformId) ?
+      'in the browser' : 'on the server';
+    console.log(`Running ${platform} with appId=${appId}`);
 
 
     this.router.events.subscribe((evt) => {

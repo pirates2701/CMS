@@ -6,6 +6,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { AppSettingsService } from '../../Services/App-settings.Service';
 import { ProviderService } from '../../Services/Provider.Service';
 import { debug } from 'util';
+import { SeoserviceService } from '../../Services/seoservice.service';
 
 @Component({
   selector: 'app-mushome',
@@ -33,9 +34,9 @@ export class MushomeComponent implements OnInit {
   //isMuslink = false;
 
   mainDiv: HTMLDivElement;
-  constructor(private spinnerService: Ng4LoadingSpinnerService, private router: Router, private _DomSanitizer: DomSanitizer, private appSettingService: AppSettingsService, private providerService: ProviderService) { }
-
-  ngOnInit() {
+  constructor(private spinnerService: Ng4LoadingSpinnerService, private router: Router,
+    private _DomSanitizer: DomSanitizer, private appSettingService: AppSettingsService,
+    private providerService: ProviderService, private seoserviceService: SeoserviceService) {
 
     this.currentURL = window.location.origin;
     this.currentURL = this.currentURL.replace('https://', '');
@@ -44,6 +45,12 @@ export class MushomeComponent implements OnInit {
     this.currentURL = this.currentURL.replace('http://www.', '');
     this.currentURL = this.currentURL.replace('www.', '');
     this.mainDiv = document.createElement('div');
+
+    this.seoserviceService.setPageTitle(this.currentURL);
+  }
+
+  ngOnInit() {
+
     this.spinnerService.show();
     this.GetAllRecordForViewPageByName();
 
@@ -103,7 +110,7 @@ export class MushomeComponent implements OnInit {
 
   GetAllRecordForViewPageByName() {
     this.providerService.GetAllRecordForViewPageByName(this.appSettingService.getBaseUrl() + 'MUS/GetAllRecordForViewPageByName?SiteName=' + this.currentURL).subscribe(response => {
-      
+
       if (!this.checkSitePermission(response)) {
         return;
       }

@@ -13,7 +13,6 @@ import { ConsumerService } from './Services/ConsumerService';
 import { CommonService } from './Services/CommonService';
 import { AuthenticationService } from './Services/Authentication.Service';
 import { HttpModule } from '@angular/http';
-import 'hammerjs';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './components/header/header.component';
