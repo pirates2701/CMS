@@ -401,6 +401,7 @@ export class ProviderinfoComponent implements OnInit {
     var DashTitle = Title.replace(/\s/g, "-");
     localStorage.setItem("BlogId", id);
     this.router.navigate(['/blogdetail/' + id + '/' + DashTitle]);
+    
   }
   openSendToFriendDiag() {
     this.sendToFriendDialog.openSendToFriendDialog();

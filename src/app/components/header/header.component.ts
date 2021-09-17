@@ -34,6 +34,7 @@ export class HeaderComponent implements OnInit {
 
   constructor(private router: Router, private adminService: AdminService, private spinnerService: Ng4LoadingSpinnerService,
     private seoserviceService: SeoserviceService) {
+      //this.router.navigateByUrl("http://localhost:4200/providerinfo/Lisa-Aasheim-LPC-LMHC-WA");
     this.currentURL = window.location.origin;
     debugger
     if (!this.currentURL.includes('providerinfo')) {

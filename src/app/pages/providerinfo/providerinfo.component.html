@@ -17,13 +17,15 @@
 
 				<div class="profile-dp-in">
 					<figure class="old-img" *ngIf="!IsLargeImage">
-						<img src="{{ProviderInfo.PhotoPath}}" alt="" />
+						<img src="{{ProviderInfo.PhotoPath}}" alt="{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
+						{{ProviderInfo.Postnominalletters}}" />
 					</figure>
 					<figure class="new-img" *ngIf="IsLargeImage">
-						<img src="{{ProviderInfo.PhotoPath}}" alt="" />
+						<img src="{{ProviderInfo.PhotoPath}}" alt="{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
+						{{ProviderInfo.Postnominalletters}}" />
 					</figure>
-					<h4>{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
-						{{ProviderInfo.Postnominalletters}}</h4>
+					<h1>{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
+						{{ProviderInfo.Postnominalletters}}</h1>
 					<!-- <h4>{{ProviderInfo.URL}}</h4> -->
 					<!-- <p>{{ProviderInfo.DegreeName}}</p> -->
 				</div>
@@ -31,13 +33,13 @@
 					<div class="verified-btn-outer">
 						<button mat-button class="pro-btn1" (click)="openverified()">
 							<i>
-								<img src="assets/img/verified-icon.png" alt="" />
+								<img src="assets/img/verified-icon.png" alt="Verified" />
 							</i> Verified</button>
 					</div>
 					<div class="send-to-frnd-btn mt-1">
 						<button mat-button class="pro-btn1" (click)="openSendToFriendDiag()">
 							<i>
-								<img src="assets/img/share-icon.png" alt="" />
+								<img src="assets/img/share-icon.png" alt="Share" />
 							</i> Send to Friend</button>
 					</div>
 				</div>
@@ -112,7 +114,7 @@
 									<h6>Telehealth</h6>
 								</div>
 								<div class="pro-cont-body p-a-15">
-									<div class="" *ngFor="let item of Telehealth">{{item.MasterName}}</div>
+									<div class="" *ngFor="let item of Telehealth"><h3>{{item.MasterName}}</h3></div>
 								</div>
 							</div>
 							<div class="pro-cont-bx white-bx-shadow mt-3">
@@ -120,7 +122,7 @@
 									<h6>Provider license</h6>
 								</div>
 								<div class="pro-cont-body p-a-15">
-									<p>{{ProviderInfo.LicensedAs}}</p>
+									<h2>{{ProviderInfo.LicensedAs}}</h2>
 								</div>
 							</div>
 							<div class="pro-cont-bx white-bx-shadow mt-3">
@@ -285,7 +287,7 @@
 									<h6>Services</h6>
 								</div>
 								<div class="pro-cont-body p-a-15">
-									<div class="service-btn-bx" *ngFor="let item of Problems">{{item.MasterName}}</div>
+									<h2 class="service-btn-bx" *ngFor="let item of Problems">{{item.MasterName}}</h2>
 								</div>
 							</div>
 
@@ -341,7 +343,7 @@
 											</ul> -->
 									<ul class="pdf-listing" *ngFor="let item of Pdfs">
 										<li>
-											<span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.Pdfname}}</span>
+											<span><img src="/assets/img/pdf-icon.png" alt="PDF" /> {{item.Pdfname}}</span>
 											<div class="right-pdf-icon" *ngIf="item.Pdf!=null">
 												<a href="{{item.Pdf}}" target="_blank"><i
 														class="fa fa-download"></i></a>
@@ -370,7 +372,7 @@
 										<div class="blog-name-left">
 											<figure>
 												<a href="{{item.ProviderUrl}}"><img src="{{item.providerImage}}"
-														alt="" /></a>
+														alt="{{item.Name}}" /></a>
 											</figure>
 											<p>{{item.Name}}</p>
 										</div>
@@ -385,7 +387,7 @@
 									<!-- <p [innerHTML]="item.Description | slice:0:100"></p> -->
 									<div class="pera-graph fr-view" [innerHTML]="item.Description | safeHtml"></div>
 									<figure>
-										<img src="{{item.ImagePath}}" alt="" />
+										<img src="{{item.ImagePath}}" alt="{{item.Title}}" />
 									</figure>
 								</div>
 								<div class="blog-bx-ftr">

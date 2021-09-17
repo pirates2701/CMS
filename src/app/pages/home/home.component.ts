@@ -98,7 +98,8 @@ export class HomeComponent implements OnInit {
 
   constructor(@Inject(DOCUMENT) private document: Document, private ConsumerService: ConsumerService, private setting: AppSettingsService, private router: Router, private mapsAPILoader: MapsAPILoader,
     private ngZone: NgZone, private fb: FormBuilder, private AdminService: AdminService, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private meta: Meta, private title: Title) {
-    localStorage.setItem("ProblemMasterCode", "")
+    
+      localStorage.setItem("ProblemMasterCode", "")
     localStorage.setItem("InsuranceMasterCode", "")
     localStorage.setItem("latitude", "")
     localStorage.setItem("longitude", "")
@@ -108,6 +109,7 @@ export class HomeComponent implements OnInit {
     localStorage.setItem("Zipcode", "")
     localStorage.setItem("QSearchFirstName", "");
     localStorage.setItem("QSearchLastName", "")
+    let  currentURL = window.location.origin;
     this.ConsumerService.MasterTagList(this.setting.getBaseUrl() + 'ConsumerHome/HomeLandingData').subscribe(response => {
       response.data.MasterData.forEach(element => {
         this.MasterTagseData = response.data.MasterData;
@@ -150,7 +152,6 @@ export class HomeComponent implements OnInit {
     });
     this.ConsumerService.GetLatitudelongitude(this.setting.getBaseUrl() + 'ConsumerHome/GetProvidersLatitudeLongitude').subscribe(response => {
       response.data.ProviderLocationModel.forEach(element => {
-        debugger
         //this.lat.push(element.Latitude);
         //this.lng.push(element.Longitude);
         this.initialize();
@@ -184,8 +185,10 @@ export class HomeComponent implements OnInit {
       LastName: [null]
     });
     this.GetAllActiveFeatureTherapist();
-
+debugger
     let url = this.document.location.href;
+    url = url.replace('/#', '');
+    
     // this.meta.addTags([
     //   {name: 'description', content: 'Home page of SEO friendly app'},
     //   {name: 'author', content: 'buttercms'},
