@@ -109,7 +109,6 @@ export class HomeComponent implements OnInit {
     localStorage.setItem("Zipcode", "")
     localStorage.setItem("QSearchFirstName", "");
     localStorage.setItem("QSearchLastName", "")
-    let  currentURL = window.location.origin;
     this.ConsumerService.MasterTagList(this.setting.getBaseUrl() + 'ConsumerHome/HomeLandingData').subscribe(response => {
       response.data.MasterData.forEach(element => {
         this.MasterTagseData = response.data.MasterData;
@@ -185,9 +184,7 @@ export class HomeComponent implements OnInit {
       LastName: [null]
     });
     this.GetAllActiveFeatureTherapist();
-debugger
     let url = this.document.location.href;
-    url = url.replace('/#', '');
     
     // this.meta.addTags([
     //   {name: 'description', content: 'Home page of SEO friendly app'},
