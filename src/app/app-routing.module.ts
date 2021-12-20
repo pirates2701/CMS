@@ -42,7 +42,7 @@ const routes: Routes = [
 
     // {path: '', component: MushomeComponent},//Uncomment for MUS
 
-    { path: 'mushome', component: MushomeComponent },
+    // { path: 'mushome', component: MushomeComponent },
     { path: '', component: HomeComponent },//Comment for MUS
     { path: 'header', component: HeaderComponent },
     { path: 'footer', component: FooterComponent },

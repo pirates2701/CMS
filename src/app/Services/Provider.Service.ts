@@ -4,6 +4,7 @@ import { CreateNewSiteModel, editNewSiteModel, deleteSiteModel, ActiveDeActiveSi
 import { ProviderInformation, AddBlogModel, ProviderLocation, ProviderImageModel, ContactUsModel, ProviderTag, MembershipPlanModel, ProviderBlogShareModel, deletePdf, UpdatePdfModel, ValidateUserNameEmailModel, StripeData, BannerColorModel } from "../Models/Provider/ProviderModel";
 import { ChangeUsernameModel } from '../Models/Provider/LoginProvider';
 import { Subject, BehaviorSubject } from 'rxjs';
+import { CardModel } from '../mus/ViewModel/viewPageModel';
 @Injectable()
 export class ProviderService {
 
@@ -330,14 +331,20 @@ export class ProviderService {
             return res.json()
         });
     }
-    SaveBannerColour(url:any,model:BannerColorModel){
-        return this.http.post(url,model).map(res=>{
+    SaveBannerColour(url: any, model: BannerColorModel) {
+        return this.http.post(url, model).map(res => {
             return res.json()
         })
     }
-    GetBlogHelpContent(url:any){
-        return this.http.get(url).map(res=>{
+    GetBlogHelpContent(url: any) {
+        return this.http.get(url).map(res => {
             return res.json()
         })
+    }
+
+    UpdateCardText(url: any, model: CardModel) {
+        return this.http.post(url, model).map(res => {
+            return res.json()
+        });
     }
 }

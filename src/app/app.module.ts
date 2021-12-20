@@ -90,10 +90,20 @@ import { NguCarouselModule } from '@ngu/carousel';
 import { GroupListingComponent } from './pages/group-listing/group-listing.component';
 import { SeoserviceService } from './Services/seoservice.service';
 import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
+import { ShareblogformComponent } from './components/shareblogform/shareblogform.component';
 //import { EmbedVideo } from 'ngx-embed-video';
 @NgModule({
   declarations: [
+    //BOC  during the MUS build comment this code
     AppComponent,
+    MushomeComponent,
+    MusreadmorecontentComponent,
+    MusreadmorevideosComponent,
+    MusreadmoredocumentComponent,
+    MusreadmoreblogsComponent,
+    MussiteunderconstructionComponent,
+    //EOC  during the MUS build comment this code
+    NewSignUpComponent,
     HeaderComponent,
     HomeComponent,
     FooterComponent,
@@ -126,13 +136,7 @@ import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.compone
     SimplyBookAppointmentComponent,
     SignupPopupComponent,
     EditPdfnameComponent,
-    MushomeComponent,
-    MusreadmorecontentComponent,
-    MusreadmorevideosComponent,
-    MusreadmoredocumentComponent,
-    MusreadmoreblogsComponent,
-    NewSignUpComponent,
-    MussiteunderconstructionComponent,
+    
     ProviderListingComponent,
     ContractsAndHipaaAssurancesLinkComponent,
     GroupListingComponent,

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ViewPageModel } from '../../mus/ViewModel/viewPageModel';
+import { CardModel, ViewPageModel } from '../../mus/ViewModel/viewPageModel';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -15,6 +15,7 @@ import { SeoserviceService } from '../../Services/seoservice.service';
 })
 export class MushomeComponent implements OnInit {
 
+  cardModel: CardModel = {};
   viewPageModel: ViewPageModel = {}
   video: any;
   BlogListResult = [];
@@ -107,8 +108,8 @@ export class MushomeComponent implements OnInit {
     return flag;
   }
 
-
   GetAllRecordForViewPageByName() {
+    // this.currentURL = 'drmichaelconner.com';
     this.providerService.GetAllRecordForViewPageByName(this.appSettingService.getBaseUrl() + 'MUS/GetAllRecordForViewPageByName?SiteName=' + this.currentURL).subscribe(response => {
 
       if (!this.checkSitePermission(response)) {
@@ -132,109 +133,196 @@ export class MushomeComponent implements OnInit {
       //   this.isVideo = true;
       // else
       //   this.isVideo = false
-      if (this.viewPageModel.ContentList.length > 0)
-        this.iscontent = true;
-      this.viewPageModel.ContentList.forEach((elem, i) => {
-        if (i > 0) {
 
-          if (elem.ShowColumn == this.viewPageModel.ContentList[i - 1].ShowColumn) {
-            if (elem.ShowColumn == 2) {
+      if (this.viewPageModel.CardText === null) {
 
-              var smallcol = document.createElement("div");
-              smallcol.classList.add("col-sm-6");
+        if (this.viewPageModel.ContentList.length > 0)
+          this.iscontent = true;
+        this.viewPageModel.ContentList.forEach((elem, i) => {
+          if (i > 0) {
 
-              var card = document.createElement("div");
-              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+            if (elem.ShowColumn == this.viewPageModel.ContentList[i - 1].ShowColumn) {
+              if (elem.ShowColumn == 2) {
 
-              var head = document.createElement("div");
-              head.classList.add("basic-content-hdr");
+                var smallcol = document.createElement("div");
+                smallcol.classList.add("col-sm-6");
 
-              const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
-              bodyParent.style.height = elem.Height;
-              bodyParent.style.paddingLeft = elem.LeftMargin;
-              bodyParent.style.paddingRight = elem.RightMargin;
+                var card = document.createElement("div");
+                card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
 
-              var body = document.createElement("div");
-              body.classList.add("fr-view");
+                var head = document.createElement("div");
+                head.classList.add("basic-content-hdr");
 
-              var ftr = document.createElement("div");
-              ftr.classList.add("bx-read-more-ftr");
-              var SpanFull = document.createElement('span');
-              SpanFull.id = elem.ContentId;
-              SpanFull.innerHTML = "See Full Page";
-              ftr.appendChild(SpanFull);
+                const bodyParent = document.createElement("div");
+                bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
+                bodyParent.style.height = elem.Height;
+                bodyParent.style.paddingLeft = elem.LeftMargin;
+                bodyParent.style.paddingRight = elem.RightMargin;
 
-              const heading = document.createElement("h6");
-              heading.innerText = elem.Title;
-              head.appendChild(heading);
+                var body = document.createElement("div");
+                body.classList.add("fr-view");
 
-              body.innerHTML = elem.ContentText;
+                var ftr = document.createElement("div");
+                ftr.classList.add("bx-read-more-ftr");
+                var SpanFull = document.createElement('span');
+                SpanFull.id = elem.ContentId;
+                SpanFull.innerHTML = "See Full Page";
+                ftr.appendChild(SpanFull);
 
-              bodyParent.appendChild(body);
-              card.appendChild(head);
-              card.appendChild(bodyParent);
-              card.appendChild(ftr);
-              smallcol.appendChild(card);
+                const heading = document.createElement("h6");
+                heading.innerText = elem.Title;
+                head.appendChild(heading);
 
-              this.mainDiv.lastChild.appendChild(smallcol);
+                body.innerHTML = elem.ContentText;
 
-              // this.mainDiv.appendChild(smallcolrow);
+                bodyParent.appendChild(body);
+                card.appendChild(head);
+                card.appendChild(bodyParent);
+                card.appendChild(ftr);
+                smallcol.appendChild(card);
 
+                this.mainDiv.lastChild.appendChild(smallcol);
+
+                // this.mainDiv.appendChild(smallcolrow);
+
+              } else {
+                var smallcol = document.createElement("div");
+                smallcol.classList.add("col-sm-12", "newclass");
+
+                var card = document.createElement("div");
+                card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+
+                var head = document.createElement("div");
+                head.classList.add("basic-content-hdr");
+
+                const bodyParent = document.createElement("div");
+                bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
+                bodyParent.style.height = elem.Height;
+                bodyParent.style.paddingLeft = elem.LeftMargin;
+                bodyParent.style.paddingRight = elem.RightMargin;
+
+                var body = document.createElement("div");
+                body.classList.add("fr-view");
+
+                var ftr = document.createElement("div");
+                ftr.classList.add("bx-read-more-ftr");
+                var SpanFull = document.createElement('span');
+                SpanFull.id = elem.ContentId;
+                SpanFull.innerHTML = "See Full Page";
+                ftr.appendChild(SpanFull);
+
+                const heading = document.createElement("h6");
+                heading.innerText = elem.Title
+                head.appendChild(heading);
+                body.innerHTML = elem.ContentText;
+                this.mainDiv.lastChild.appendChild(smallcol);
+
+                bodyParent.appendChild(body);
+                card.appendChild(head);
+                card.appendChild(bodyParent);
+                card.appendChild(ftr);
+                smallcol.appendChild(card);
+
+              }
             } else {
-              var smallcol = document.createElement("div");
-              smallcol.classList.add("col-sm-12", "newclass");
+              let smallcolrow = document.createElement('div');
+              smallcolrow.classList.add('row');
+              if (elem.ShowColumn == 2) {
+                var smallcol = document.createElement("div");
+                smallcol.classList.add("col-sm-6");
 
-              var card = document.createElement("div");
-              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+                var card = document.createElement("div");
+                card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
 
-              var head = document.createElement("div");
-              head.classList.add("basic-content-hdr");
+                var head = document.createElement("div");
+                head.classList.add("basic-content-hdr");
 
-              const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
-              bodyParent.style.height = elem.Height;
-              bodyParent.style.paddingLeft = elem.LeftMargin;
-              bodyParent.style.paddingRight = elem.RightMargin;
+                const bodyParent = document.createElement("div");
+                bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
+                bodyParent.style.height = elem.Height;
+                bodyParent.style.paddingLeft = elem.LeftMargin;
+                bodyParent.style.paddingRight = elem.RightMargin;
 
-              var body = document.createElement("div");
-              body.classList.add("fr-view");
+                var body = document.createElement("div");
+                body.classList.add("fr-view");
 
-              var ftr = document.createElement("div");
-              ftr.classList.add("bx-read-more-ftr");
-              var SpanFull = document.createElement('span');
-              SpanFull.id = elem.ContentId;
-              SpanFull.innerHTML = "See Full Page";
-              ftr.appendChild(SpanFull);
+                var ftr = document.createElement("div");
+                ftr.classList.add("bx-read-more-ftr");
+                var SpanFull = document.createElement('span');
+                SpanFull.id = elem.ContentId;
+                SpanFull.innerHTML = "See Full Page";
+                ftr.appendChild(SpanFull);
 
-              const heading = document.createElement("h6");
-              heading.innerText = elem.Title
-              head.appendChild(heading);
-              body.innerHTML = elem.ContentText;
-              this.mainDiv.lastChild.appendChild(smallcol);
+                const heading = document.createElement("h6");
+                heading.innerText = elem.Title;
+                head.appendChild(heading);
 
-              bodyParent.appendChild(body);
-              card.appendChild(head);
-              card.appendChild(bodyParent);
-              card.appendChild(ftr);
-              smallcol.appendChild(card);
+                body.innerHTML = elem.ContentText;
+                bodyParent.appendChild(body);
+                card.appendChild(head);
+                card.appendChild(bodyParent);
+                card.appendChild(ftr);
+                smallcol.appendChild(card);
+                smallcolrow.appendChild(smallcol);
+
+              } else {
+                var smallcol = document.createElement("div");
+                smallcol.classList.add("col-sm-12", "newclass");
+
+                var card = document.createElement("div");
+                card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+
+                var head = document.createElement("div");
+                head.classList.add("basic-content-hdr");
+
+                const bodyParent = document.createElement("div");
+                bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
+                bodyParent.style.height = elem.Height;
+                bodyParent.style.paddingLeft = elem.LeftMargin;
+                bodyParent.style.paddingRight = elem.RightMargin;
+
+                var body = document.createElement("div");
+                body.classList.add("fr-view");
+
+                var ftr = document.createElement("div");
+                ftr.classList.add("bx-read-more-ftr");
+                var SpanFull = document.createElement('span');
+                SpanFull.id = elem.ContentId;
+                SpanFull.innerHTML = "See Full Page";
+                ftr.appendChild(SpanFull);
+
+                const heading = document.createElement("h6");
+                heading.innerText = elem.Title
+                head.appendChild(heading);
+                body.innerHTML = elem.ContentText;
+
+                bodyParent.appendChild(body);
+                card.appendChild(head);
+                card.appendChild(bodyParent);
+                card.appendChild(ftr);
+                smallcol.appendChild(card);
+                smallcolrow.appendChild(smallcol);
+
+              }
+              this.mainDiv.appendChild(smallcolrow);
 
             }
+
           } else {
-            let smallcolrow = document.createElement('div');
+            let smallcolrow = document.createElement("div");
             smallcolrow.classList.add('row');
             if (elem.ShowColumn == 2) {
               var smallcol = document.createElement("div");
               smallcol.classList.add("col-sm-6");
 
               var card = document.createElement("div");
-              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", 'view-page-content-bx');
 
               var head = document.createElement("div");
               head.classList.add("basic-content-hdr");
 
               const bodyParent = document.createElement("div");
-              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body');
+              bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
               bodyParent.style.height = elem.Height;
               bodyParent.style.paddingLeft = elem.LeftMargin;
               bodyParent.style.paddingRight = elem.RightMargin;
@@ -249,6 +337,7 @@ export class MushomeComponent implements OnInit {
               SpanFull.innerHTML = "See Full Page";
               ftr.appendChild(SpanFull);
 
+              // title heading class
               const heading = document.createElement("h6");
               heading.innerText = elem.Title;
               head.appendChild(heading);
@@ -259,14 +348,14 @@ export class MushomeComponent implements OnInit {
               card.appendChild(bodyParent);
               card.appendChild(ftr);
               smallcol.appendChild(card);
-              smallcolrow.appendChild(smallcol);
 
+              smallcolrow.appendChild(smallcol);
             } else {
               var smallcol = document.createElement("div");
               smallcol.classList.add("col-sm-12", "newclass");
 
               var card = document.createElement("div");
-              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", "view-page-content-bx");
+              card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", 'view-page-content-bx');
 
               var head = document.createElement("div");
               head.classList.add("basic-content-hdr");
@@ -288,10 +377,9 @@ export class MushomeComponent implements OnInit {
               ftr.appendChild(SpanFull);
 
               const heading = document.createElement("h6");
-              heading.innerText = elem.Title
+              heading.innerText = elem.Title;
               head.appendChild(heading);
               body.innerHTML = elem.ContentText;
-
               bodyParent.appendChild(body);
               card.appendChild(head);
               card.appendChild(bodyParent);
@@ -301,110 +389,37 @@ export class MushomeComponent implements OnInit {
 
             }
             this.mainDiv.appendChild(smallcolrow);
-
           }
 
-        } else {
-          let smallcolrow = document.createElement("div");
-          smallcolrow.classList.add('row');
-          if (elem.ShowColumn == 2) {
-            var smallcol = document.createElement("div");
-            smallcol.classList.add("col-sm-6");
+          setTimeout(() => {
 
-            var card = document.createElement("div");
-            card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", 'view-page-content-bx');
+            const btnRead = document.getElementById(elem.ContentId);
+            btnRead.addEventListener('click', (() => this.readmoreContent(elem.ContentId, elem.TitleDash)) as EventListener);
 
-            var head = document.createElement("div");
-            head.classList.add("basic-content-hdr");
+          }, 1000);
 
-            const bodyParent = document.createElement("div");
-            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
-            bodyParent.style.height = elem.Height;
-            bodyParent.style.paddingLeft = elem.LeftMargin;
-            bodyParent.style.paddingRight = elem.RightMargin;
+        })
 
-            var body = document.createElement("div");
-            body.classList.add("fr-view");
-
-            var ftr = document.createElement("div");
-            ftr.classList.add("bx-read-more-ftr");
-            var SpanFull = document.createElement('span');
-            SpanFull.id = elem.ContentId;
-            SpanFull.innerHTML = "See Full Page";
-            ftr.appendChild(SpanFull);
-
-            // title heading class
-            const heading = document.createElement("h6");
-            heading.innerText = elem.Title;
-            head.appendChild(heading);
-
-            body.innerHTML = elem.ContentText;
-            bodyParent.appendChild(body);
-            card.appendChild(head);
-            card.appendChild(bodyParent);
-            card.appendChild(ftr);
-            smallcol.appendChild(card);
-
-            smallcolrow.appendChild(smallcol);
-          } else {
-            var smallcol = document.createElement("div");
-            smallcol.classList.add("col-sm-12", "newclass");
-
-            var card = document.createElement("div");
-            card.classList.add("basic-content-bx", "white-bx-shadow", "mt-2", 'view-page-content-bx');
-
-            var head = document.createElement("div");
-            head.classList.add("basic-content-hdr");
-
-            const bodyParent = document.createElement("div");
-            bodyParent.classList.add('basic-content-bdy', 'margin-img-portion-only', 'cstm-content-body')
-            bodyParent.style.height = elem.Height;
-            bodyParent.style.paddingLeft = elem.LeftMargin;
-            bodyParent.style.paddingRight = elem.RightMargin;
-
-            var body = document.createElement("div");
-            body.classList.add("fr-view");
-
-            var ftr = document.createElement("div");
-            ftr.classList.add("bx-read-more-ftr");
-            var SpanFull = document.createElement('span');
-            SpanFull.id = elem.ContentId;
-            SpanFull.innerHTML = "See Full Page";
-            ftr.appendChild(SpanFull);
-
-            const heading = document.createElement("h6");
-            heading.innerText = elem.Title;
-            head.appendChild(heading);
-            body.innerHTML = elem.ContentText;
-            bodyParent.appendChild(body);
-            card.appendChild(head);
-            card.appendChild(bodyParent);
-            card.appendChild(ftr);
-            smallcol.appendChild(card);
-            smallcolrow.appendChild(smallcol);
+        Array.from(this.mainDiv.childNodes).forEach((element, i) => {
+          if (element.childNodes.length == 1 && element.childNodes[0].parentElement.firstElementChild.className == 'col-sm-6') {
+            element.childNodes[0].parentElement.classList.add('extraclass');
 
           }
-          this.mainDiv.appendChild(smallcolrow);
-        }
-
-        setTimeout(() => {
-
-          const btnRead = document.getElementById(elem.ContentId);
-          btnRead.addEventListener('click', (() => this.readmoreContent(elem.ContentId, elem.TitleDash)) as EventListener);
-
-        }, 1000);
-
-      })
-
-      Array.from(this.mainDiv.childNodes).forEach((element, i) => {
-        if (element.childNodes.length == 1 && element.childNodes[0].parentElement.firstElementChild.className == 'col-sm-6') {
-          element.childNodes[0].parentElement.classList.add('extraclass');
-
-        }
-        else if (element.childNodes.length > 1 && element.childNodes[0].parentElement.firstElementChild.className == 'col-sm-6') {
-          element.childNodes[0].parentElement.classList.add('coloumn-css');
-        }
-      });
+          else if (element.childNodes.length > 1 && element.childNodes[0].parentElement.firstElementChild.className == 'col-sm-6') {
+            element.childNodes[0].parentElement.classList.add('coloumn-css');
+          }
+        });
+      }
+      else {
+        this.iscontent = true;
+        this.mainDiv.innerHTML = this.viewPageModel.CardText;
+        this.viewPageModel.ContentList.forEach((elem, i) => {
+          setTimeout(() => {
+            const btnRead = document.getElementById(elem.ContentId);
+            btnRead.addEventListener('click', (() => this.readmoreContent(elem.ContentId, elem.TitleDash)) as EventListener);
+          }, 1000);
+        });
+      }
 
       // else
       //   this.iscontent = false;
@@ -444,6 +459,14 @@ export class MushomeComponent implements OnInit {
         this.isblog = false;
       }
 
+      if (this.viewPageModel.CardText === null) {
+        this.cardModel.MusSiteId = this.musSiteId;
+        this.cardModel.CardText = this.mainDiv.innerHTML;
+        this.providerService.UpdateCardText(this.appSettingService.getBaseUrl() + 'MUS/UpdateCardText', this.cardModel).subscribe(response => {
+        }, err => {
+          this.spinnerService.hide();
+        });
+      }
       this.spinnerService.hide();
     }, err => {
       this.spinnerService.hide();

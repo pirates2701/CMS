@@ -6,7 +6,12 @@ export interface ViewPageModel {
     PdfList?: any;
     ContentList?: any;
     IsImageDisplay?: boolean;
-    
+    CardText?: string;
     // FullWidth? : boolean;
     // FullHeight? : boolean;
+}
+
+export interface CardModel {
+    CardText?: string;
+    MusSiteId?: any;
 }
