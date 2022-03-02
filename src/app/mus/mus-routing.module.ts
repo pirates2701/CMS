@@ -15,6 +15,7 @@ import { SeemorevideosComponent } from "./Components/seemorevideos/seemorevideos
 import { SeemoredocumentComponent } from "./Components/seemoredocument/seemoredocument.component";
 import { PagebackgroundcolorComponent } from "./Components/pagebackgroundcolor/pagebackgroundcolor.component";
 import { MushelpComponent } from "./Components/mushelp/mushelp.component";
+import { SeodetailsComponent } from "./Components/seodetails/seodetails.component";
 
 const routes: Routes = [
     {
@@ -35,7 +36,8 @@ const routes: Routes = [
             { path: 'seemorevideos', component: SeemorevideosComponent },
             { path: 'seemoredocument', component: SeemoredocumentComponent },
             { path: 'pagebackgroundcolor', component: PagebackgroundcolorComponent },
-            {path: 'mushelp', component: MushelpComponent}
+            {path: 'mushelp', component: MushelpComponent},
+            {path: 'seodetails', component: SeodetailsComponent}
 
         ],
     }

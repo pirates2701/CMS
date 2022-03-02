@@ -99,3 +99,9 @@ export interface MUSModelForTitle{
     Title?:string;
     DomainName? : string;
 }
+
+export interface SEODetailModel {
+    Title?: string;
+    MusSiteId?: string;
+    Description?: string;
+}

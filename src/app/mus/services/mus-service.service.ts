@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { AddMusBlogModel, MusBlogsModel } from '../ViewModel/musblog';
-import { MUSImageVideoModel, MUSBasicContentModel, UploadHeaderImage, AddContentsModel, UpdateContentModel, DeleteContentModel, ActiveDeActiveModel, SequanceChangeModel, HeaderContentModel, SelectedColorModel, MUSModelForTitle } from '../ViewModel/uploadPhotoVideo';
+import { MUSImageVideoModel, MUSBasicContentModel, UploadHeaderImage, AddContentsModel, UpdateContentModel, DeleteContentModel, ActiveDeActiveModel, SequanceChangeModel, HeaderContentModel, SelectedColorModel, MUSModelForTitle, SEODetailModel } from '../ViewModel/uploadPhotoVideo';
 import { MusUploadPdfModel, DeletePdfRecordModel, UpdatePdfModel } from '../ViewModel/uploadPdf';
 import { Subject } from 'rxjs';
 import { HttpHeaders, HttpClient } from '@angular/common/http';
@@ -176,6 +176,18 @@ export class MusServiceService {
 
   GetSelectedColor(url: any) {
     return this.http.get(url).map(res => {
+      return res.json()
+    });
+  }
+
+  GetSEODetail(url: any) {
+    return this.http.get(url).map(res => {
+      return res.json()
+    });
+  }
+
+  UpdateSEODetail(url: any, model: SEODetailModel) {
+    return this.http.post(url, model).map(res => {
       return res.json()
     });
   }

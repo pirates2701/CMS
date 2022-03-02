@@ -116,6 +116,9 @@ export class MushomeComponent implements OnInit {
         return;
       }
 
+      this.seoserviceService.setPageTitle(response.responseData.SEOTitle);
+      this.seoserviceService.updateDescription(response.responseData.SEODescription);
+
       this.showContent = true;
       this.viewPageModel = response.responseData;
       this.video = this._DomSanitizer.bypassSecurityTrustHtml(response.responseData.Video);

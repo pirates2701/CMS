@@ -25,13 +25,13 @@ import { MushomepageRoutingModule } from './mushomepage-routing.module';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    MushomeComponent,
-    MusreadmorecontentComponent,
-    MusreadmorevideosComponent,
-    MusreadmoredocumentComponent,
-    MusreadmoreblogsComponent,
-    MussiteunderconstructionComponent
+    // AppComponent,
+    // MushomeComponent,
+    // MusreadmorecontentComponent,
+    // MusreadmorevideosComponent,
+    // MusreadmoredocumentComponent,
+    // MusreadmoreblogsComponent,
+    // MussiteunderconstructionComponent
   ],
   imports: [
     BrowserAnimationsModule,

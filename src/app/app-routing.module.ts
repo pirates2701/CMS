@@ -41,13 +41,12 @@ import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.compone
 const routes: Routes = [
 
     // {path: '', component: MushomeComponent},//Uncomment for MUS
-
     // { path: 'mushome', component: MushomeComponent },
     { path: '', component: HomeComponent },//Comment for MUS
+    { path: 'home', component: HomeComponent },
     { path: 'header', component: HeaderComponent },
     { path: 'footer', component: FooterComponent },
     { path: 'contactform', component: ContactformComponent },
-    { path: 'home', component: HomeComponent },
     { path: 'searchresult', component: SearchresultComponent },
     { path: 'providerinfo', component: ProviderinfoComponent },
     { path: 'searchresult/:pTypeCode/:pMasterCode/:iTypeCode/:iMasterCode', component: SearchresultComponent },

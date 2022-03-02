@@ -37,6 +37,7 @@ import {MatRadioModule} from '@angular/material/radio';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { MushelpComponent } from './Components/mushelp/mushelp.component';
 import { ImportantNoteComponent } from './Components/important-note/important-note.component';
+import { SeodetailsComponent } from './Components/seodetails/seodetails.component';
 
 @NgModule({
   imports: [
@@ -95,6 +96,7 @@ import { ImportantNoteComponent } from './Components/important-note/important-no
     SeemoredocumentComponent,
     PagebackgroundcolorComponent,
     MushelpComponent,
+    SeodetailsComponent,
     //DbDialogComponent
   ],
   providers: [

@@ -1819,37 +1819,42 @@ app-mus {
 
 .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a[data-param1="lower-greek"]{display: none;}
 
-.style1{font-size: 18px; line-height: 29px; margin-bottom: 20px; font-family: 'Roboto', sans-serif; font-weight: normal; }
+.fr-view h1, .fr-view h2, .fr-view h3, .fr-view h4, .fr-view h5, .fr-view h6{font-size: 14px; line-height: 1.125;}
+
+
+
+
+.fr-view .style1{font-size: 18px; line-height: 29px; margin-bottom: 20px; font-family: 'Roboto', sans-serif; font-weight: normal; }
 .fr-dropdown-list .style1{font-size: 18px!important; line-height: 29px!important; margin-bottom: 0; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; }
 
-.style2{}
+.fr-view .style2{}
 .fr-dropdown-list .style2{ }
 
-.style3{font-size: 30px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
+.fr-view .style3{font-size: 30px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
 .fr-dropdown-list .style3{font-size: 30px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
 
-.style11{font-size: 20px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
+.fr-view .style11{font-size: 20px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
 .fr-dropdown-list .style11{font-size: 20px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
 
-.style4{font-size: 24px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
+.fr-view .style4{font-size: 24px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 20px; }
 .fr-dropdown-list .style4{font-size: 24px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
 
-.style5{font-size: 36px; font-family: 'Times New Roman',Times,serif; font-weight: normal; line-height: 1.2; letter-spacing: 2px; margin-bottom: 15px; margin-top: 30px; }
+.fr-view .style5{font-size: 36px; font-family: 'Times New Roman',Times,serif; font-weight: normal; line-height: 1.2; letter-spacing: 2px; margin-bottom: 15px; margin-top: 30px; }
 .fr-dropdown-list .style5{font-size: 36px !important; font-family: 'Times New Roman',Times,serif !important; font-weight: normal !important; letter-spacing: 2px; line-height: 1.3 !important; margin-bottom: 0; margin-top: 0; }
 
-.style6{font-size: 18px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 0; }
+.fr-view .style6{font-size: 18px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 20px; margin-top: 0; }
 .fr-dropdown-list .style6{font-size: 18px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; line-height: 30px !important; margin-bottom: 0; margin-top: 0; }
 
-.style7{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; max-width: 80%; margin: 25px auto; text-align: center; }
+.fr-view .style7{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; max-width: 80%; margin: 25px auto; text-align: center; }
 .fr-dropdown-list .style7{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-style: italic !important; font-weight: normal !important; line-height: 30px !important; margin: 0; max-width: 100%; text-align: center; }
 
-.style8{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; padding: 20px 0; border-top: 1px solid #000; max-width: 80%; border-bottom: 1px solid #000; margin: 25px auto; text-align: center; }
+.fr-view .style8{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; font-style: italic; padding: 20px 0; border-top: 1px solid #000; max-width: 80%; border-bottom: 1px solid #000; margin: 25px auto; text-align: center; }
 .fr-dropdown-list .style8{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding: 0 20px; line-height: 30px !important; margin: 0; max-width: 100%; border-top: none; border-bottom: none; text-align: left; }
 
-.style9{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 0; padding-left: 30px; }
+.fr-view .style9{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.3; margin-bottom: 0; padding-left: 30px; }
 .fr-dropdown-list .style9{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding-left: 20px; line-height: 30px !important; }
 
-.style10{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; letter-spacing: 1px; margin-bottom: 30px; margin-top: 30px; padding: 20px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px; }
+.fr-view .style10{font-size: 14px; font-family: 'Roboto', sans-serif; font-weight: normal; line-height: 1.5; letter-spacing: 1px; margin-bottom: 30px; margin-top: 30px; padding: 20px; background: #f2f2f2; border: 1px solid #ddd; border-radius: 5px; }
 .fr-dropdown-list .style10{font-size: 14px !important; font-family: 'Roboto', sans-serif !important; font-weight: normal !important; padding:0 20px; line-height: 30px !important; margin: 0; }
 
 
