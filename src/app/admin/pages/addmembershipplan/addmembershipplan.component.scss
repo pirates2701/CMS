@@ -1,0 +1,8 @@
+.mat-radio-button ~ .mat-radio-button {
+    margin-left: 16px;
+  }
+
+.select-plan{margin-bottom: 30px;}
+.select-plan .group-box{border: 1px solid #e5e5e5; position: relative; padding: 20px 20px 10px;}
+.select-plan legend{border: none; font-size: 12px; position: absolute; top: -10px; left: 15px; background-color: #fff; line-height: 20px; display: inline-block; width: auto;
+padding: 0 5px; color: rgba(0,0,0,.6);}

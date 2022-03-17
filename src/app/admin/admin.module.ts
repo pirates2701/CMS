@@ -48,6 +48,8 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { AdminFullAnnouncementsComponent } from './pages/admin-full-announcements/admin-full-announcements.component';
 import { AddStripeCouponsComponent } from './pages/add-stripe-coupons/add-stripe-coupons.component';
 import { AdminGroupsandLinkComponent } from './pages/admin-groupsand-link/admin-groupsand-link.component';
+import {MatRadioModule} from '@angular/material/radio';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -70,7 +72,8 @@ import { AdminGroupsandLinkComponent } from './pages/admin-groupsand-link/admin-
      MatDialogModule,
      MatSortModule,
      MatIconModule,
-     MatSlideToggleModule
+     MatSlideToggleModule,
+     MatRadioModule
   ],
   declarations: [AdminComponent, AdminheaderComponent, AdminfooterComponent, AdminsidebarComponent, ManageuserComponent, ManagetagsComponent, PaymenttransactionsComponent, AdminmembershipplanComponent, AdminblogComponent, AdmindashboardComponent, UploadDocumentComponent, ProvidercarouselComponent, AddnewuserComponent, InActiveBlogsComponent, AddmembershipplanComponent, AdminannoucementsComponent, AdminfeaturedtherapistComponent, AdminFullBlogComponent, BulkUploadUsersComponent, InactiveusersComponent, ListservComponent, ChangeProviderPasswordComponent, AppointmentCodeInjectionComponent, AdminFullAnnouncementsComponent, AddStripeCouponsComponent, AdminGroupsandLinkComponent]
 })
