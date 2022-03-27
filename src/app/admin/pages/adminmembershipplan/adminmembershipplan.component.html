@@ -16,7 +16,8 @@
 					<h3>{{item.PlanType}}</h3>
 					<h2>{{item.PlanPrize}}</h2>
 					<!-- <small>{{item.PlanSpanOfTime}} months</small> -->
-					<small>Monthly Subscription</small>
+					<small *ngIf="item.PlanSpanOfTime == 1">Monthly Subscription</small>
+					<small *ngIf="item.PlanSpanOfTime == 2">Yearly Subscription</small>
 					<p>{{item.PlanDescription}}</p>
 					<p class="show-coupon-p">Show Coupon<mat-checkbox [(ngModel)]="item.ShowHideStripeCoupon" (change)="GetcheckboxValue($event)" id={{item.Id}}></mat-checkbox></p>
 					<div class="dbmember-ftr">
