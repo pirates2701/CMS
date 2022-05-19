@@ -95,6 +95,9 @@ export class ProviderinfoComponent implements OnInit {
   PublicEmail: string;
   IsLargeImage: boolean;
   bannerColour: string;
+  facebookLink: string;
+  twitterLink: string;
+  linkedinLink: string;
   constructor(private fb: FormBuilder, private providerService: ProviderService, private adminService: AdminService, private ConsumerService: ConsumerService, private setting: AppSettingsService, private route: ActivatedRoute, private commonservice: CommonService, private router: Router, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone, private _DomSanitizer: DomSanitizer,
     private seoserviceService: SeoserviceService) {
     debugger
@@ -119,6 +122,10 @@ export class ProviderinfoComponent implements OnInit {
       debugger
       let pageTitle = this.ProviderInfo.FirstName + ' ' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', ' + this.ProviderInfo.City1 + ', ' + this.ProviderInfo.StateName + ', ' + this.ProviderInfo.Zip1 + ' | Oregon Therapy Options';
       let metaDescription = this.ProviderInfo.FirstName + '' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', offers counseling & therapy services with an online video system to some patients where it can be helpful. Call me to discuss' + ' ' + this.ProviderInfo.PhoneNumber1;
+      
+      this.facebookLink = this.ProviderInfo.FacebookLink == null || this.ProviderInfo.FacebookLink == "" ? 'https://www.facebook.com/' : this.ProviderInfo.FacebookLink;
+      this.twitterLink =  this.ProviderInfo.TwitterLink == null || this.ProviderInfo.TwitterLink == "" ? 'https://www.twitter.com/' : this.ProviderInfo.TwitterLink;
+      this.linkedinLink = this.ProviderInfo.LinkedinLink == null || this.ProviderInfo.LinkedinLink == "" ? 'https://www.linkedin.com/' : this.ProviderInfo.LinkedinLink;
       this.seoserviceService.setPageTitle(pageTitle);
       this.seoserviceService.updateDescription(metaDescription);
       if (this.ProviderInfo) {

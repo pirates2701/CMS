@@ -30,11 +30,14 @@ export class AdmindashboardComponent implements OnInit {
   }
   getdashboarddata()
   {
+    debugger
     this.AdminService.GetDashBoardData(this.setting.getBaseUrl() + 'AdminDashboard/GetDashBoardData?Id='+this.AdminUserId).subscribe(response => {
+     debugger
       response.data.MembershipPlans.forEach(element => {
        
         this.MembershipPlanList.push(element);
       });
+      debugger
       this.NumberOfMembers=response.data.NumberOfMembers;
       response.data.GetPayment.forEach(element => {
         this.PaymentList.push(element);

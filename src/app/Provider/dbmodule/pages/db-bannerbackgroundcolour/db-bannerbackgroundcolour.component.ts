@@ -67,6 +67,7 @@ export class DbBannerbackgroundcolourComponent implements OnInit {
 
   selectedColorModel: BannerColorModel = {};
 
+  providerId = localStorage.getItem("providerUserId");
   constructor(private spinnerService: Ng4LoadingSpinnerService,
     private toastr: ToastrService,
     private appSettingService: AppSettingsService,
@@ -80,7 +81,7 @@ export class DbBannerbackgroundcolourComponent implements OnInit {
   GetSelectedColor() {
     //this.changeColor = '#6666FF';
     debugger;
-    this.providerService.GetBannerColour(this.appSettingService.getBaseUrl() + 'GetBannerColour?providerUserId=' + localStorage.getItem('redirectedproviderUserId')).subscribe(response => {
+    this.providerService.GetBannerColour(this.appSettingService.getBaseUrl() + 'GetBannerColour?providerUserId=' + this.providerId).subscribe(response => {
       this.changeColor = response.responseData[0].BannerColour;
       this.spinnerService.hide();
     }, err => {
@@ -90,10 +91,11 @@ export class DbBannerbackgroundcolourComponent implements OnInit {
   }
 
   SaveSelectedColor() {
+    debugger
     //this.spinnerService.show();
     this.selectedColorModel = {};
     this.selectedColorModel.SelectedColor = this.changeColor;
-    this.selectedColorModel.UserId = localStorage.getItem('redirectedproviderUserId');
+    this.selectedColorModel.UserId = this.providerId;
     this.providerService.SaveBannerColour(this.appSettingService.getBaseUrl() + 'SaveBannerColour',this.selectedColorModel).subscribe(response => {
       if (response.StatusCode == 200) {
         this.spinnerService.hide();

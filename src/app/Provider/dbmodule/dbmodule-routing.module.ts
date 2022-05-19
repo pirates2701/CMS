@@ -33,6 +33,7 @@ import { DbContractsAndHipaaassurancesComponent } from './pages/db-contracts-and
 import { ProviderFullContractsComponent } from './pages/provider-full-contracts/provider-full-contracts.component';
 import { DbBannerbackgroundcolourComponent } from './pages/db-bannerbackgroundcolour/db-bannerbackgroundcolour.component';
 import { BlogHelpComponent } from './pages/blog-help/blog-help.component';
+import { SocialmediaComponent } from './pages/socialmedia/socialmedia.component';
 export const routes: Routes = [
 	{
 		path: '', component: DbmoduleComponent,
@@ -68,7 +69,8 @@ export const routes: Routes = [
 			{ path: 'DbContractsAndHipaaassurances', component: DbContractsAndHipaaassurancesComponent },
 			{ path: 'ProviderFullContracts', component: ProviderFullContractsComponent },
 			{ path: 'dbbannerbackgroundcolour', component: DbBannerbackgroundcolourComponent },
-			{ path: 'bloghelp', component: BlogHelpComponent }
+			{ path: 'bloghelp', component: BlogHelpComponent },
+			{ path: 'socialmedia', component: SocialmediaComponent}
 		],
 	}
 ];

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { CreateNewSiteModel, editNewSiteModel, deleteSiteModel, ActiveDeActiveSiteModel, DomainRegisterModel } from '../Provider/dbmodule/MUS/viewModel/musmodel';
-import { ProviderInformation, AddBlogModel, ProviderLocation, ProviderImageModel, ContactUsModel, ProviderTag, MembershipPlanModel, ProviderBlogShareModel, deletePdf, UpdatePdfModel, ValidateUserNameEmailModel, StripeData, BannerColorModel } from "../Models/Provider/ProviderModel";
+import { ProviderInformation, AddBlogModel, ProviderLocation, ProviderImageModel, ContactUsModel, ProviderTag, MembershipPlanModel, ProviderBlogShareModel, deletePdf, UpdatePdfModel, ValidateUserNameEmailModel, StripeData, BannerColorModel, SocialMediaModel } from "../Models/Provider/ProviderModel";
 import { ChangeUsernameModel } from '../Models/Provider/LoginProvider';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { CardModel } from '../mus/ViewModel/viewPageModel';
@@ -343,6 +343,18 @@ export class ProviderService {
     }
 
     UpdateCardText(url: any, model: CardModel) {
+        return this.http.post(url, model).map(res => {
+            return res.json()
+        });
+    }
+
+    getSocialMediaDetails(url: any) {
+        return this.http.get(url).map(res => {
+            return res.json()
+        })
+    }
+
+    SaveSocialMediaDetails(url: any, model: SocialMediaModel) {
         return this.http.post(url, model).map(res => {
             return res.json()
         });

@@ -249,3 +249,10 @@ export interface BannerColorModel {
     UserId?: string;
     SelectedColor?: string;
 }
+
+export interface SocialMediaModel {
+    ProviderUserId?: string;
+    FacebookLink?: string;
+    TwitterLink?: string;
+    LinkedinLink?: string;
+}
