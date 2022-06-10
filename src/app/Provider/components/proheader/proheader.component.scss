@@ -1,0 +1,43 @@
+.forgot-popup-title{
+    font-size: 22px;
+    padding-left: 25px;
+    padding-right: 25px;
+    @media screen and (max-width: 767px){
+        font-size: 18px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+}
+.forgot-title + ::ng-deep .mat-dialog-actions{
+    margin-bottom: 0 !important;
+}
+
+.forgot-confirm-modal{
+    padding: 15px 0 0;
+    p{
+        font-size: 16px;
+        & + p{
+            margin-top: 20px;
+        }
+    }
+    .forgot-bottom-line{
+        margin-top: 25px;
+        i{
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+    }
+    a{
+        color: #2daae1;
+    }
+    .pro-btn1{
+        width: auto;
+        border-radius: 30px;
+        .mat-button-focus-overlay{
+            border-radius: 30px;
+        }
+    }
+}

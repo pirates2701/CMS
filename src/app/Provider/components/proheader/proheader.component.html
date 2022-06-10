@@ -29,7 +29,7 @@
 		<i class="popup-cls fa fa-close" (click)="Close()"></i>
 		<img src="assets/img/logo.png" alt="" />
 	</div>
-	<mat-dialog-actions>	
+	<mat-dialog-actions>
 		<div class="login-dailog-body">
 			<div class="border-hdd hdd-color-black">
 				<h2>Login</h2>
@@ -38,13 +38,16 @@
 			<form #f="ngForm" novalidate name="form" (ngSubmit)="f.form.valid && login(mod)">
 				<div class="lgn-input-bx">
 					<mat-form-field class="example-full-width">
-						<input matInput placeholder="User Name" name="username" [(ngModel)]="mod.username" #username="ngModel" required>
+						<input matInput placeholder="User Name" name="username" [(ngModel)]="mod.username"
+							#username="ngModel" required>
 					</mat-form-field>
 					<div *ngIf="f.submitted && !username.valid" class="error help-block">Username is required</div>
 				</div>
 				<div class="lgn-input-bx">
 					<mat-form-field class="example-full-width">
-						<input matInput caps-lock placeholder="Password" type="password" name="password" #password="ngModel" [(ngModel)]="mod.password" required [type]="hide ? 'password' : 'text'" (keypress)="capslockon($event)">
+						<input matInput caps-lock placeholder="Password" type="password" name="password"
+							#password="ngModel" [(ngModel)]="mod.password" required [type]="hide ? 'password' : 'text'"
+							(keypress)="capslockon($event)">
 						<mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
 					</mat-form-field>
 					<div *ngIf="f.submitted && !password.valid" class="error help-block">Password is required</div>
@@ -79,13 +82,13 @@
 			<form name="form">
 				<div class="lgn-input-bx">
 					<mat-form-field class="example-full-width">
-						<input matInput placeholder="Fill your email" type="email" name="Email" [(ngModel)]="mod.Email" [pattern]="emailPattern"
-						 #offEmail="ngModel" required>
+						<input matInput placeholder="Fill your email" type="email" name="Email" [(ngModel)]="mod.Email"
+							[pattern]="emailPattern" #offEmail="ngModel" required>
 					</mat-form-field>
 					<div *ngIf="offEmail.errors" class="error help-block">
-						<div *ngIf="offEmail.errors.required && offEmail.touched"> 
-								 Email required.
-							</div>			   
+						<div *ngIf="offEmail.errors.required && offEmail.touched">
+							Email required.
+						</div>
 						<div *ngIf="offEmail.errors.pattern">
 							Email is not valid
 						</div>
@@ -99,6 +102,32 @@
 			</form>
 			<!-- <small class="account-or text-center">Don't have an account?</small>
 			<button mat-button click="signup()" class="pro-btn1 btn-blank-bg">Sign Up</button> -->
+		</div>
+	</mat-dialog-actions>
+</dialog-content-example>
+
+<dialog-content-example #TemplateForgetPassConfirmation>
+	<div class="login-dailog-logo dlg-cls-ui forgot-title">
+		<h2 class="forgot-popup-title">Forgot Password Confirmation</h2>
+	</div>
+	<mat-dialog-actions>
+		<div class="login-dailog-body text-center">
+			<div class="forgot-confirm-modal">
+				<p>If an account is found for your emaill address, we will send a link to reset your password to:</p>
+				<p style="font-weight: 700;">{{userEmail}}</p>
+				<p>Please check your spam folder if you cannot find the email in your inbox.</p>
+				<p>Need Help? Contact our Member Support Team: <br /> <a
+						href="mailto:admin@privatepracticecloud.com">admin@privatepracticecloud.com</a></p>
+				<button _ngcontent-c3="" class="pro-btn1 mat-button" mat-button="" (click)="backToLogin()"><span
+						class="mat-button-wrapper">Back to Login</span>
+					<div class="mat-button-ripple mat-ripple" matripple="" ng-reflect-centered="false"
+						ng-reflect-disabled="false" ng-reflect-trigger="[object HTMLButtonElement]"></div>
+					<div class="mat-button-focus-overlay"></div>
+				</button>
+
+				<p class="forgot-bottom-line"><i class="material-icons">lock</i> Your Information is safe and secure.
+				</p>
+			</div>
 		</div>
 	</mat-dialog-actions>
 </dialog-content-example>

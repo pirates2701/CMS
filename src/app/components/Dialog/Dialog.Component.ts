@@ -20,6 +20,15 @@ export class DialogContentExample {
             // disableClose: true
         });
     }
+
+    openDialogBox(width, height) {
+        let dialogRef = this.dialog.open(this.modelTemplate, {
+            height: height,
+            width: width,
+            // disableClose: true
+        });
+    }
+
     onNoClick() {
         this.dialog.closeAll();
     }
