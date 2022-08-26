@@ -154,7 +154,7 @@
 
 			</div>
 
-			<div class="db-border-bx mt-3">
+			<!-- <div class="db-border-bx mt-3">
 				<div class="db-border-bx-hdr">
 					<h5>Membership Plans</h5>
 				</div>
@@ -163,7 +163,6 @@
 					<div class="db-mem-plan-list db-mem-plan-list2">
 						<div class="db-mem-pln-bx mt-2" [routerLink]="['/dbmodule/dbmembershipplan']" *ngFor="let item of MembershipPlanResult|slice:0:3"
 						 [ngClass]="(item.planavailable===true)?'active-mem-pln':''">
-							<!-- <span *ngIf="item.planavailable"><img src="assets/img/star-icon.png" alt="" />Current Plan</span> -->
 							<figure *ngIf="item.planavailable"><img src="assets/img/star-icon.png" alt="" /></figure>
 							<span>{{item.PlanType}}</span>
 							<strong>{{item.PlanPrize}}</strong>
@@ -174,8 +173,7 @@
 				<div class="text-center view-more-link mb-1">
 					<button mat-button [routerLink]="['/dbmodule/dbmembershipplan']">View More</button>
 				</div>
-				<!-- <p><a [routerLink]="['/dbmodule/dbmembershipplan']">View More</a></p> -->
-			</div>
+			</div> -->
 
 		</div>
 		<div class="col-sm-4">
