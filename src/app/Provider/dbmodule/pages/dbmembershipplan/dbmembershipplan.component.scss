@@ -38,6 +38,100 @@ margin: 0 auto;}
 :host ::ng-deep .dbmemberplan-bx{
     h2 .price-line-through{text-decoration: line-through;font-size: 30px;color: #949494;}
 }
+
+// .flex-row{
+//     display: flex;
+//     flex-wrap: wrap;
+// }
+// .flex-row > .col-sm-4{
+//     float: none;
+// }
+// .flex-row .dbmemberplan-bx{
+//     min-height: 0;
+// }
+
+
+.dbmemberplan-in{
+    ::ng-deep .mat-accordion{
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -15px;
+        .mat-expansion-panel{
+            width: 100%;
+            max-width: 33.33%;
+            padding: 0 15px;
+            box-sizing: border-box;
+            box-shadow: none;
+            background: none;
+            border: none;
+            margin-top: 30px;
+            margin-bottom: 0;
+            @media screen and (max-width: 1365px){
+                max-width: 50%;
+            }
+            @media screen and (max-width: 767px){
+                max-width: 100%;
+                margin-top: 15px;
+            }
+            .mat-expansion-panel-header{
+                background: #fff;
+                box-shadow: 0px 3px 8px #c0bfbf;
+                box-sizing: border-box;
+                .mat-expansion-panel-header-title{
+                    margin-right: 0;
+                    h3{
+                        font-size: 1.25rem;
+                        text-transform: uppercase;
+                        font-weight: 600;
+                    }
+                }
+                .mat-expansion-indicator{
+                    width: 20px;
+                    height: 20px;
+                    border: 1px solid #000;
+                    background-color: #fff;
+                    position: relative;
+                    transform: rotate(0) !important;
+                    &:after{
+                        content: '';
+                        border-width: 0 0 2px 2px;
+                        transform: rotate(-45deg);
+                        width: 12px;
+                        height: 6px;
+                        position: absolute;
+                        top: 3px;
+                        left: 3px;
+                        opacity: 0;
+                        border-color: #fff;
+                    }
+                }
+                &[aria-expanded="true"]{
+                    .mat-expansion-indicator{
+                        background-color: #2daae1;
+                        &:after{
+                            opacity: 1;
+                        }
+                    }
+                    
+                }
+            }
+            .mat-expansion-panel-body{
+                padding: 0;
+            }
+            .mat-expansion-panel-header-description{
+                margin-right: 0;
+                .dbmemberplan-bx{
+                    min-height: 0;
+                    border-radius: 0;
+                }
+            }
+        }
+    }
+}
+
+
+
+
 @media all and (max-width:768px){
     .dbmemberplan-in .col-sm-4{ margin-bottom: 15px;}
 }

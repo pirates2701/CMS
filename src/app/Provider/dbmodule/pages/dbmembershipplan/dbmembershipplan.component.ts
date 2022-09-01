@@ -45,6 +45,7 @@ export class DbmembershipplanComponent implements OnInit {
   CouponCode:string;
   DiscountedPlanPrize:any;
   ShowHideStripeCoupon:boolean=false;
+  panelOpenState = false;
   constructor(private ProviderService: ProviderService, private setting: AppSettingsService, private toasterService: ToastrService,
     private router: Router, private route: ActivatedRoute, private spinnerService: Ng4LoadingSpinnerService) {
     this.spinnerService.show();
@@ -72,7 +73,7 @@ export class DbmembershipplanComponent implements OnInit {
       debugger;
       console.log("--------------------DBMembership plan ------------------", response.data.MembershipPlans)
       this.length = response.data.MembershipPlans.length;
-      this.noOfRows = 3;
+      this.noOfRows = 50;
       let i, j, temparray, chunk = this.noOfRows;
       this.MembershipPlanResult = [];
       for (i = 0, j = response.data.MembershipPlans.length; i < j; i += chunk) {
