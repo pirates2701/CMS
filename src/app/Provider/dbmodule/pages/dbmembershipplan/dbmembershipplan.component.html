@@ -62,7 +62,8 @@
 				<thead>
 					<tr>
 						<th class="subs-code-td">Subscription Codes</th>
-						<th *ngFor="let MasterPlan of MasterPlanResult" id="{{MasterPlan.Id}}">{{MasterPlan.Content}}</th>
+						<th *ngFor="let MasterPlan of MasterPlanResult" id="{{MasterPlan.Id}}">{{MasterPlan.Content}}
+						</th>
 						<th>Monthly Subscription Cost</th>
 					</tr>
 
@@ -96,45 +97,52 @@
 						<h3>{{item.PlanType}}</h3>
 						<p class="pera-hei">{{item.PlanDescription}}</p>
 						<h2 *ngIf="!item.couponApplied">{{item.PlanPrize}}</h2>
-						<h2 *ngIf="item.couponApplied"><span class="price-line-through">{{item.PlanPrize}}</span><span class="price-line-normal">${{item.DisPlanPrize}}</span></h2>
-						
+						<h2 *ngIf="item.couponApplied"><span class="price-line-through">{{item.PlanPrize}}</span><span
+								class="price-line-normal">${{item.DisPlanPrize}}</span></h2>
+
 						<!-- <small>{{item.PlanSpanOfTime}} months</small> -->
-						<small>Monthly Subscription</small>
+						<small *ngIf="item.PlanSpanOfTime == 1">Monthly Subscription</small>
+						<small *ngIf="item.PlanSpanOfTime == 2">Yearly Subscription</small>
 						<div *ngIf="item.planavailable" class="curnt-plan">
 							<span><img src="assets/img/star-icon.png" alt="" />Current Plan</span>
 						</div>
-						<p class="strip-method-img" *ngIf="item.plannotavailable" (click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)"><img
-							 src="assets/img/strip-pay.png" alt="" /></p>
-						<span class="blinkingTxt" *ngIf="item.PaymentType=='paypal' && item.planavailable==true">Cancel PayPal and Subscribe using VISA, Mastercard
+						<p class="strip-method-img" *ngIf="item.plannotavailable"
+							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
+							<img src="assets/img/strip-pay.png" alt="" /></p>
+						<span class="blinkingTxt" *ngIf="item.PaymentType=='paypal' && item.planavailable==true">Cancel
+							PayPal and Subscribe using VISA, Mastercard
 							or Discover.</span>
-							<div *ngIf="item.ShowHideStripeCoupon">
-								<div class="apply-coupn-bx" *ngIf="!item.planavailable">
-									<div *ngIf="item.isflag">
-										<p class="have-coupon" (click)="HaveCoupon(item.Id)"><span *ngIf="!item.couponApplied">I have the Discount code</span></p>
-									</div>
-									<div *ngIf="item.couponApplied">
-										<p class="have-coupon" (click)="RemoveCoupon(item.Id)">Remove Discount code?</p>
-									</div>
-									<div class="apply-open" *ngIf="!item.isflag">
-										<input type="text" placeholder="Enter Discount Code" name="CouponCode" required [(ngModel)]="CouponCode" />
-										<button class="pro-btn1" mat-button (click)="ApplyCoupon(item.Id)">Apply</button>
-										<i _ngcontent-c15="" class="fa fa-times" (click)="CloseCoupon(item.Id)"></i>
-									</div>
-									<!-- <div class="apply-open" *ngIf="item.isflag && item.couponApplied">
+						<div *ngIf="item.ShowHideStripeCoupon">
+							<div class="apply-coupn-bx" *ngIf="!item.planavailable">
+								<div *ngIf="item.isflag">
+									<p class="have-coupon" (click)="HaveCoupon(item.Id)"><span
+											*ngIf="!item.couponApplied">I have the Discount code</span></p>
+								</div>
+								<div *ngIf="item.couponApplied">
+									<p class="have-coupon" (click)="RemoveCoupon(item.Id)">Remove Discount code?</p>
+								</div>
+								<div class="apply-open" *ngIf="!item.isflag">
+									<input type="text" placeholder="Enter Discount Code" name="CouponCode" required
+										[(ngModel)]="CouponCode" />
+									<button class="pro-btn1" mat-button (click)="ApplyCoupon(item.Id)">Apply</button>
+									<i _ngcontent-c15="" class="fa fa-times" (click)="CloseCoupon(item.Id)"></i>
+								</div>
+								<!-- <div class="apply-open" *ngIf="item.isflag && item.couponApplied">
 															<p class="have-coupon" (click)="HaveCoupon(item.Id)">Remove Discount code?</p>{{item.isflag}}{{item.couponApplied}}
 														</div> -->
-									<!-- <div class="apply-coupn-bx-inside" *ngIf="item.isflag === false">
+								<!-- <div class="apply-coupn-bx-inside" *ngIf="item.isflag === false">
 															<input type="text" placeholder="Enter Coupon Code" />
 															<button class="pro-btn1" mat-button>Apply</button>
 															<i _ngcontent-c15="" class="fa fa-times" (click)="CloseCoupon(item.Id)"></i>
 														</div> -->
-								</div>
 							</div>
+						</div>
 						<!-- <button mat-button class="pro-btn1 " >Stripe</button>
 			<button mat-button class="pro-btn1" >Start now</button> -->
 
-						<p class="strip-method-img" *ngIf="item.PaymentType=='paypal' && item.planavailable==true" (click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)"><img
-							 src="assets/img/strip-pay.png" alt="" /></p>
+						<p class="strip-method-img" *ngIf="item.PaymentType=='paypal' && item.planavailable==true"
+							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
+							<img src="assets/img/strip-pay.png" alt="" /></p>
 						<!-- <span class="or-devider" *ngIf="item.plannotavailable">OR</span>	
 			<p class="paypal-method-img" *ngIf="item.plannotavailable" (click)="!!PostUrl(item.Id)" ><img src="assets/img/paypal-button.png" alt="" /></p> -->
 
@@ -269,8 +277,10 @@
 	</div>
 	<div class="modal-footer">
 		<div class="popup-ftr-btns">
-			<button type="button" mat-button class="pro-btn1" (click)="Stripecheckout(planPrize,PlanId,PlanName,PlanDescription,StripePlanId)">Proceed</button>
-			<button type="button" mat-button class="pro-btn1 cancel-btn" (click)="CloseStripePlanPopUp()">Cancel</button>
+			<button type="button" mat-button class="pro-btn1"
+				(click)="Stripecheckout(planPrize,PlanId,PlanName,PlanDescription,StripePlanId)">Proceed</button>
+			<button type="button" mat-button class="pro-btn1 cancel-btn"
+				(click)="CloseStripePlanPopUp()">Cancel</button>
 		</div>
 	</div>
 	<!-- </div> -->
