@@ -37,7 +37,7 @@ export class HeaderComponent implements OnInit {
       //this.router.navigateByUrl("http://localhost:4200/providerinfo/Lisa-Aasheim-LPC-LMHC-WA");
     this.currentURL = window.location.origin;
     if (!this.currentURL.includes('providerinfo')) {
-      this.seoserviceService.setPageTitle('Oregon Therapy Options: We are offer counseling & therapy services');
+      this.seoserviceService.setPageTitle('Oregon Therapy Options: We offer counseling & therapy services');
       this.seoserviceService.updateDescription('How to Find a Therapist or Counselor· Finding a Therapist or Counselor · No-Cost Screening · Book Initial Appointment Now · Urgent Appointments');
     }
   }
