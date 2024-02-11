@@ -19,13 +19,12 @@ export class SignupPopupComponent implements OnInit {
     width: '500px',
   });
 }
-
-onNoClick() {
+closePopup() {
   this.dialog.closeAll();
 }
 
-ClosePopup(){
-  window.open("http://www.amha-or.com/", "_blank");
+openImpha(){
+  window.open("https://www.imhpa.org/join-now", "_blank");
  // window.location.href="http://www.amha-or.com/";
    this.dialog.closeAll();
 }
