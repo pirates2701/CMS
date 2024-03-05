@@ -291,7 +291,7 @@ export class AddnewuserComponent implements OnInit {
       imageProvider: [''],
       //password: ['', Validators.required],
       //confirmpassword: ['', Validators.required],
-      userName: ['', [Validators.required, Validators.pattern(this.unamePattern)]],
+      userName: ['', Validators.required], //['', [Validators.required, Validators.pattern(this.unamePattern)]],
       password: ['', Validators.compose([Validators.required, this.validationService.passwordPatternValidator()])],
       confirmpassword: ['', Validators.required]
     }, {
