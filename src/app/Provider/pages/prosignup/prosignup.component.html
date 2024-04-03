@@ -875,7 +875,7 @@
 													<mat-form-field>
 														<input matInput placeholder="Username * "
 															formControlName="Username" minlength="8" maxlength="50"
-															(blur)="validateOnChangeFirst()">
+															(blur)="validateOnChangeFirst()" autocomplete="false">
 														<mat-error>Username must be at least 8 characters</mat-error>
 													</mat-form-field>
 													<p style="color: #737373;font-size: 13px;">If this needs to be
@@ -891,7 +891,7 @@
 														<input matInput placeholder="Enter Password "
 															[type]="hide ? 'password' : 'text'" type="password"
 															maxlength="50" formControlName="password" name="password"
-															minlength="6" (change)="somethingChanged()">
+															minlength="6" (change)="somethingChanged()" autocomplete="new-password">
 														<mat-icon matSuffix (click)="hide = !hide"
 															style="cursor:pointer">{{hide ? 'visibility' :
 															'visibility_off'}}</mat-icon>
