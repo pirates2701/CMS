@@ -151,7 +151,6 @@ export class AdminannoucementsComponent implements OnInit {
   }
   Get() {
     this.adminService.GetAnnouncement(this.appSettingService.getBaseUrl() + 'AdminBlogs/GetAnnouncement').subscribe(response => {
-
       if (response.Boolean = true) {
         // this.announcementList = response.data.AnnouncementViewModel;
         response.data.AnnouncementViewModel.forEach(element => {
@@ -160,9 +159,8 @@ export class AdminannoucementsComponent implements OnInit {
             content: this._DomSanitizer.bypassSecurityTrustHtml(element.Content),
             id: element.Id
           });
-          this.spinnerService.hide();
         });
-
+        this.spinnerService.hide();
       }
       else {
         this.spinnerService.hide();
