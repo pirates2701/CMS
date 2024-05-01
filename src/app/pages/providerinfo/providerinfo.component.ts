@@ -98,6 +98,7 @@ export class ProviderinfoComponent implements OnInit {
   facebookLink: string;
   twitterLink: string;
   linkedinLink: string;
+  isProviderActive = true;
   constructor(private fb: FormBuilder, private providerService: ProviderService, private adminService: AdminService, private ConsumerService: ConsumerService, private setting: AppSettingsService, private route: ActivatedRoute, private commonservice: CommonService, private router: Router, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone, private _DomSanitizer: DomSanitizer,
     private seoserviceService: SeoserviceService) {
     debugger
@@ -118,13 +119,20 @@ export class ProviderinfoComponent implements OnInit {
     });
     // }
     this.ConsumerService.GetProviderInfo(this.setting.getBaseUrl() + 'ConsumerHome/GetPrvidersInfo', this.ProviderModelForGettingInfo).subscribe(response => {
-      this.ProviderInfo = response.data.ProviderFulInformation[0];
       debugger
+      if (response.data.ProviderFulInformation == null) {
+        this.isProviderActive = false;
+        this.spinnerService.hide();
+        this.router.navigate(['/home']);
+        return;
+      }
+      this.ProviderInfo = response.data.ProviderFulInformation[0];
+
       let pageTitle = this.ProviderInfo.FirstName + ' ' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', ' + this.ProviderInfo.City1 + ', ' + this.ProviderInfo.StateName + ', ' + this.ProviderInfo.Zip1 + ' | Oregon Therapy Options';
       let metaDescription = this.ProviderInfo.FirstName + '' + this.ProviderInfo.LastName + ', ' + this.ProviderInfo.Postnominalletters + ', ' + this.ProviderInfo.LicensedAs + ', offers counseling & therapy services with an online video system to some patients where it can be helpful. Call me to discuss' + ' ' + this.ProviderInfo.PhoneNumber1;
-      
+
       this.facebookLink = this.ProviderInfo.FacebookLink == null || this.ProviderInfo.FacebookLink == "" ? 'https://www.facebook.com/' : this.ProviderInfo.FacebookLink;
-      this.twitterLink =  this.ProviderInfo.TwitterLink == null || this.ProviderInfo.TwitterLink == "" ? 'https://www.twitter.com/' : this.ProviderInfo.TwitterLink;
+      this.twitterLink = this.ProviderInfo.TwitterLink == null || this.ProviderInfo.TwitterLink == "" ? 'https://www.twitter.com/' : this.ProviderInfo.TwitterLink;
       this.linkedinLink = this.ProviderInfo.LinkedinLink == null || this.ProviderInfo.LinkedinLink == "" ? 'https://www.linkedin.com/' : this.ProviderInfo.LinkedinLink;
       this.seoserviceService.setPageTitle(pageTitle);
       this.seoserviceService.updateDescription(metaDescription);
@@ -408,7 +416,7 @@ export class ProviderinfoComponent implements OnInit {
     var DashTitle = Title.replace(/\s/g, "-");
     localStorage.setItem("BlogId", id);
     this.router.navigate(['/blogdetail/' + id + '/' + DashTitle]);
-    
+
   }
   openSendToFriendDiag() {
     this.sendToFriendDialog.openSendToFriendDialog();
