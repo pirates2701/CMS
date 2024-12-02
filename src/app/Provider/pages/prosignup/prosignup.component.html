@@ -48,7 +48,8 @@
 												<div class="col-sm-3">
 													<mat-form-field>
 														<mat-select placeholder="Licensed as *" name="licencedAs"
-															formControlName="licencedAs">
+															formControlName="licencedAs"
+															(selectionChange)="addRemoveValidation($event)">
 															<mat-option *ngFor="let lic of LicensedAs" [value]="lic">
 																{{lic.MasterName}}
 															</mat-option>
@@ -60,9 +61,16 @@
 												<div class="col-sm-3">
 													<mat-form-field class="example-full-width">
 														<!-- [(ngModel)]="ProviderInformation.LicenceNumber" -->
-														<input matInput placeholder="License Number *"
+														<input matInput placeholder="{{licenseNumberPlacehloder}}"
 															name="licencedNumber" maxlength="20"
 															formControlName="licencedNumber">
+													</mat-form-field>
+												</div>
+												<div class="col-sm-3">
+													<mat-form-field class="example-full-width">
+														<input matInput placeholder="Supervisor (if any)"
+															name="supervisor" maxlength="60"
+															formControlName="supervisor">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
@@ -891,7 +899,8 @@
 														<input matInput placeholder="Enter Password "
 															[type]="hide ? 'password' : 'text'" type="password"
 															maxlength="50" formControlName="password" name="password"
-															minlength="6" (change)="somethingChanged()" autocomplete="new-password">
+															minlength="6" (change)="somethingChanged()"
+															autocomplete="new-password">
 														<mat-icon matSuffix (click)="hide = !hide"
 															style="cursor:pointer">{{hide ? 'visibility' :
 															'visibility_off'}}</mat-icon>
@@ -907,11 +916,13 @@
 												<div class="col-sm-3 ">
 													<mat-form-field class="example-full-width ">
 														<input matInput placeholder="Confirm Password "
-															[(ngModel)]="confirmpassword" [type]="hideP2 ? 'password' : 'text'"
+															[(ngModel)]="confirmpassword"
+															[type]="hideP2 ? 'password' : 'text'"
 															formControlName="confirmpassword" maxlength="20"
 															name="confirmpassword">
-															<mat-icon matSuffix (click)="hideP2 = !hideP2" style="cursor:pointer">{{hideP2 ? 'visibility' :
-																'visibility_off'}}</mat-icon>
+														<mat-icon matSuffix (click)="hideP2 = !hideP2"
+															style="cursor:pointer">{{hideP2 ? 'visibility' :
+															'visibility_off'}}</mat-icon>
 														<mat-error
 															*ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">
 															password not match
@@ -1255,7 +1266,7 @@
 			<h6>We recently learned that certain cyber attacks are interfering with emails sent to some email providers.
 				Please check your spam or junk folder if you do not hear from us. </h6>
 			<h6>
-				<p>Need Help?</p>Contact us at admin@AmericanMentalHealth.com
+				<p>Need Help?</p>Contact us at admin@IMHPA.org
 			</h6>
 			<button class="pro-btn1" mat-button (click)="redirectProvider()">Ok</button>
 		</div>

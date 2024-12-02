@@ -1,0 +1,65 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow">
+      <div class="pro-comn-hdr">
+        <h6>Upload the Membership agreements and information PDF</h6>
+      </div>
+      <div class="userProfileBlock">
+        <div class="row">
+          <div class="col-sm-12 mt-2">
+            <div class="pdf-uploader">
+              <div class="fileUploader">
+                <input #fileInput multiple type="file" (click)="fileInput.value = null" value=""
+                  (change)="fileChangeEventPdf($event)" />
+                <div class="wrapper">
+                  <span>Upload a pdf</span>
+                </div>
+              </div>
+              <ul class="pdf-listing">
+                <li *ngFor="let item of Pdflist; let i = index">
+                  <span class="pdf-number">{{i+1}}.</span>
+                  <span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.PdfName}}</span>
+                  <div class="right-pdf-icon">
+                    <a href="{{item.PdfPath}}" target="_blank"><i class="fa fa-download"></i></a>
+                    <a (click)="editPdfName(item)"><i class="fa fa-edit"></i></a>
+                    <a (click)="DeletePdf(item.PdfId)"><i class="fa fa-trash"></i></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pro-cont-body p-a-15">
+        <div class="row">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<smallDialogComponent #DeletePopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui popwith-cls-btn">
+    <h4>Delete Pdf</h4>
+    <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span>
+  </div>
+  <div class="pro-del-popup">
+    <h6>Are you sure you want to delete this Pdf ?</h6>
+    <div class="upload-form-top">
+      <button class="btn btn-danger" (click)="Yes()">Yes</button>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>
+<smallDialogComponent #EditPdfNamePopUp>
+  <div class="login-dailog-logo text-center dlg-cls-ui">
+    <h4>Edit PDF Name</h4>
+  </div>
+  <div class="pro-del-popup">
+    <div class="upload-form-top">
+      <mat-form-field>
+        <h5>PDF Name</h5><input matInput [(ngModel)]="PdfEditName" name="PdfEditName">
+      </mat-form-field>
+      <button class="btn btn-primary" (click)="No()">No</button>
+    </div>
+  </div>
+</smallDialogComponent>

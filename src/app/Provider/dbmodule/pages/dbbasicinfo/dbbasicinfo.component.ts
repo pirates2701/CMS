@@ -34,6 +34,7 @@ export class DbbasicinfoComponent implements OnInit {
   languagetest = [];
   GenderTypeCode: any = [];
   LanguageCode: any = [];
+  licenseNumberPlacehloder = 'License Number';
   options =
     {
       placeholder: "Edit Me",
@@ -44,7 +45,7 @@ export class DbbasicinfoComponent implements OnInit {
       paragraphMultipleStyles: false,
       pastePlain: true,
       requestWithCORS: false,
-      
+
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
@@ -159,31 +160,19 @@ export class DbbasicinfoComponent implements OnInit {
     });
 
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
+      this.Age = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Gender);
+      this.Insurance = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Insurance);
+      this.LicensedAs = response.data.MasterData.filter(x => x.TypeCode == MasterTags.LicensedAs).sort((a, b) => a.OrderOnUI - b.OrderOnUI);
+      this.Language = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Language);
       response.data.MasterData.forEach(element => {
-
         this.MasterTagResult.push({
           TypeCode: element.TypeCode,
           TypeName: element.TypeName,
           MasterName: element.MasterName,
           MasterCode: element.MasterCode
         })
-        if (element.TypeCode == MasterTags.Gender) {
-
-          this.Age.push(element);
-        }
-        if (element.TypeCode == MasterTags.Insurance) {
-          this.Insurance.push(element);
-        }
-        if (element.TypeCode == MasterTags.LicensedAs) {
-          this.LicensedAs.push(element);
-        }
-        if (element.TypeCode == MasterTags.Language) {
-
-          this.Language.push(element);
-        }
       });
     });
-
   }
 
 
@@ -196,6 +185,7 @@ export class DbbasicinfoComponent implements OnInit {
       Postnominalletters: [''],
       licencedAs: this.formBuilder.control(''),
       licencedNumber: [''],
+      supervisor: [''],
       npi: [''],
       ein: [''],
       taxId: [''],
@@ -215,6 +205,7 @@ export class DbbasicinfoComponent implements OnInit {
       Postnominalletters: null,
       LicensedAs: null,
       LicenseNumber: null,
+      Supervisor: null,
       Gender: null,
       Email: null,
       NPI: null,
@@ -247,6 +238,7 @@ export class DbbasicinfoComponent implements OnInit {
       Postnominalletters: [this.providerInformation.Postnominalletters, ''],
       licencedAs: this.formBuilder.control(this.providerInformation.LicensedAs, Validators.required),
       licencedNumber: [this.providerInformation.LicenseNumber, Validators.required],
+      supervisor: [this.providerInformation.Supervisor],
       npi: [this.providerInformation.NPI, ''],
       ein: [this.providerInformation.EIN, ''],
       taxId: [this.providerInformation.TaxId, ''],
@@ -259,7 +251,29 @@ export class DbbasicinfoComponent implements OnInit {
       language: this.formBuilder.control(this.languageArray, Validators.required)
       //gender: new formBuilder.value(this.providerInformation.Gender)// [this.providerInformation.Gender]
     });
+
+    this.addRemoveValidation(this.providerInformation.LicensedAs, true);
   }
+
+  addRemoveValidation(masterName, flag) {
+    let result: boolean = true;
+    if (flag) {
+      result = masterName.includes("Associate");
+    } else {
+      result = masterName.value.includes("Associate");
+    }
+    if (result) {
+      this.licenseNumberPlacehloder = 'Associate License Number';
+      this.basicInfo.controls["licencedNumber"].setErrors(null);
+      this.basicInfo.controls["licencedNumber"].clearValidators();
+      this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
+    } else {
+      this.licenseNumberPlacehloder = 'License Number';
+      this.basicInfo.controls["licencedNumber"].setValidators(Validators.required);
+      this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
+    }
+  }
+
   ngOnInit() {
   }
   OnToggleType(event) {
@@ -295,6 +309,7 @@ export class DbbasicinfoComponent implements OnInit {
         this.providerInfo.LicensedAs = this.basicInfo.value.licencedAs;
       }
       this.providerInfo.LicenseNumber = this.basicInfo.value.licencedNumber;
+      this.providerInfo.Supervisor = this.basicInfo.value.supervisor;
       this.providerInfo.TaxId = this.basicInfo.value.taxId;
       this.providerInfo.WebsiteLink = this.basicInfo.value.websiteLink;
       this.providerInfo.CreatedById = localStorage.getItem("LoginUserId");

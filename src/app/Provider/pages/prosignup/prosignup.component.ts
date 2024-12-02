@@ -127,6 +127,7 @@ export class ProsignupComponent implements OnInit {
   validateUserNameEmailModel: ValidateUserNameEmailModel = {};
   isvalidate = true;
   confirmpassword: string;
+  licenseNumberPlacehloder = 'License Number *';
   options =
     {
       placeholder: "Edit Me",
@@ -138,7 +139,7 @@ export class ProsignupComponent implements OnInit {
       paragraphMultipleStyles: false,
       pastePlain: true,
       requestWithCORS: false,
-      
+
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
@@ -245,58 +246,26 @@ export class ProsignupComponent implements OnInit {
   constructor(private _formBuilder: FormBuilder, private router: Router, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private providerService: ProviderService, private mapsAPILoader: MapsAPILoader,
     private ngZone: NgZone, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService, private validationService: CustomValidationService) {
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
+      this.Age = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Gender);
+      this.Insurance = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Insurance);
+      this.UProblems = response.data.MasterData.filter(x => x.TypeCode == MasterTags.UncommonProblems);
+      this.CProblems = response.data.MasterData.filter(x => x.TypeCode == MasterTags.CommonProblems);
+      this.SProblems = response.data.MasterData.filter(x => x.TypeCode == MasterTags.SocialProblems);
+      this.Speciality = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Speciality);
+      this.Skills = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Skills);
+      this.TypeOfAgeCatg = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Age);
+      this.LicensedAs = response.data.MasterData.filter(x => x.TypeCode == MasterTags.LicensedAs).sort((a, b) => a.OrderOnUI - b.OrderOnUI);
+      this.Language = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Language);
+      this.Urgency = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Urgency);
+      this.CashOnly = response.data.MasterData.filter(x => x.TypeCode == MasterTags.CashOnly);
+      this.Telehealth = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Telehealth);
+      this.TypeOfService = response.data.MasterData.filter(x => x.TypeCode == MasterTags.TypeOfService);
+
       response.data.MasterData.forEach(element => {
-        this.MasterTagResult.push({
-          TypeCode: element.TypeCode,
-          TypeName: element.TypeName,
-          MasterName: element.MasterName,
-          MasterCode: element.MasterCode
-        })
-        if (element.TypeCode == MasterTags.Gender) {
-          this.Age.push(element);
-        }
-        if (element.TypeCode == MasterTags.Insurance) {
-          this.Insurance.push(element);
-        }
-        // if (element.TypeCode == MasterTags.UncommonProblems || element.TypeCode == MasterTags.CommonProblems || element.TypeCode == MasterTags.SocialProblems) {
-        //   this.Problems.push(element); 
-        // }
-        if (element.TypeCode == MasterTags.UncommonProblems) {
-          this.UProblems.push(element);
-        }
-        if (element.TypeCode == MasterTags.CommonProblems) {
-          this.CProblems.push(element);
-        }
-        if (element.TypeCode == MasterTags.SocialProblems) {
-          this.SProblems.push(element);
-        }
-        if (element.TypeCode == MasterTags.Speciality) {
-          this.Speciality.push(element);
-        }
-        if (element.TypeCode == MasterTags.Skills) {
-          this.Skills.push(element);
-        }
-        if (element.TypeCode == MasterTags.Age) {
-          this.TypeOfAgeCatg.push(element);
-        }
-        if (element.TypeCode == MasterTags.LicensedAs) {
-          this.LicensedAs.push(element);
-        }
-        if (element.TypeCode == MasterTags.Language) {
-          this.Language.push(element);
-        }
-        if (element.TypeCode == MasterTags.Urgency) {
-          this.Urgency.push(element);
-        }
-        if (element.TypeCode == MasterTags.CashOnly) {
-          this.CashOnly.push(element);
-        }
         if (element.TypeCode == MasterTags.Scheduling) {
           if (element.MasterCode == 454 || element.MasterCode == 450 || element.MasterCode == 453) {
-
             this.flag = true;
-          }
-          else {
+          } else {
             this.flag = false;
           }
           this.Scheduling.push({
@@ -307,14 +276,9 @@ export class ProsignupComponent implements OnInit {
             flag: this.flag
           });
         }
-        if (element.TypeCode == MasterTags.Telehealth) {
-          this.Telehealth.push(element);
-        }
-        if (element.TypeCode == MasterTags.TypeOfService) {
-          this.TypeOfService.push(element);
-        }
       });
     });
+
     this.consumerService.StateList(this.appSettingService.getBaseUrl() + 'GetStateForProvSignUp').subscribe(response => {
       response.data.StateViewModel.forEach(element => {
         this.StateList.push(element);
@@ -421,6 +385,7 @@ export class ProsignupComponent implements OnInit {
       Postnominalletters: [''],
       licencedAs: this._formBuilder.control('', Validators.required),
       licencedNumber: ['', Validators.required],
+      supervisor: [''],
       npi: [''],
       ein: [''],
       taxId: [''],// Validators.required],
@@ -538,6 +503,21 @@ export class ProsignupComponent implements OnInit {
       });
     });
   }
+
+  addRemoveValidation(masterName) {
+    let result: boolean = masterName.value.includes("Associate");
+    if (result) {
+      this.licenseNumberPlacehloder = 'Associate License Number';
+      this.addUserForm.controls["licencedNumber"].setErrors(null);
+      this.addUserForm.controls["licencedNumber"].clearValidators();
+      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
+    } else {
+      this.licenseNumberPlacehloder = 'License Number *';
+      this.addUserForm.controls["licencedNumber"].setValidators(Validators.required);
+      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
+    }
+  }
+  
   OnToggleType(event) {
     if (event.checked == true) {
       this.TypeChangeCheckbox.push(event.source.value);
@@ -631,6 +611,7 @@ export class ProsignupComponent implements OnInit {
       Postnominalletters: null,
       LicensedAs: null,
       LicenseNumber: null,
+      Supervisor: null,
       Gender: null,
       Email: null,
       NPI: null,
@@ -936,6 +917,7 @@ export class ProsignupComponent implements OnInit {
       this.providerModel.Postnominalletters = this.firstFormGroup.value.Postnominalletters;
       this.providerModel.LicensedAs = this.firstFormGroup.value.licencedAs.MasterName;
       this.providerModel.LicenseNumber = this.firstFormGroup.value.licencedNumber;
+      this.providerModel.Supervisor = this.firstFormGroup.value.supervisor;
       this.providerModel.Gender = this.firstFormGroup.value.gender.MasterName;
       // var res = this.firstFormGroup.value.language.MasterName;
       // this.providerModel.Language = res.toString();

@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { CreateNewSiteModel, editNewSiteModel, deleteSiteModel, ActiveDeActiveSiteModel, DomainRegisterModel } from '../Provider/dbmodule/MUS/viewModel/musmodel';
-import { ProviderInformation, AddBlogModel, ProviderLocation, ProviderImageModel, ContactUsModel, ProviderTag, MembershipPlanModel, ProviderBlogShareModel, deletePdf, UpdatePdfModel, ValidateUserNameEmailModel, StripeData, BannerColorModel, SocialMediaModel } from "../Models/Provider/ProviderModel";
+import { ProviderInformation, AddBlogModel, ProviderLocation, ProviderImageModel, ContactUsModel, ProviderTag, MembershipPlanModel, ProviderBlogShareModel, deletePdf, UpdatePdfModel, ValidateUserNameEmailModel, StripeData, BannerColorModel, SocialMediaModel, UpdateMembershipAgreementsPdfName } from "../Models/Provider/ProviderModel";
 import { ChangeUsernameModel } from '../Models/Provider/LoginProvider';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { CardModel } from '../mus/ViewModel/viewPageModel';
+import { MembershipAgreementsModel } from '../Models/AdminModel';
 @Injectable()
 export class ProviderService {
 
@@ -210,6 +211,13 @@ export class ProviderService {
             return res.json()
         });
     }
+
+    UpdateMembershipAgreementsPdfName(url: any, model: UpdateMembershipAgreementsPdfName) {
+        return this.http.post(url, model).map(res => {
+            return res.json()
+        });
+    }
+
     //BOC MUS
     GetAllNewSite(url: any) {
         return this.http.get(url).map(res => {
@@ -356,6 +364,18 @@ export class ProviderService {
 
     SaveSocialMediaDetails(url: any, model: SocialMediaModel) {
         return this.http.post(url, model).map(res => {
+            return res.json()
+        });
+    }
+
+    SaveMembershipAgreementsPdf(url: any, model: MembershipAgreementsModel) {
+        return this.http.post(url, model).map(res => {
+            return res.json()
+        });
+    }
+
+    GetMembershipAgreementsPdf(url: any) {
+        return this.http.get(url).map(res => {
             return res.json()
         });
     }

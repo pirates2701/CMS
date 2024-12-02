@@ -49,6 +49,7 @@ import { AdminFullAnnouncementsComponent } from './pages/admin-full-announcement
 import { AddStripeCouponsComponent } from './pages/add-stripe-coupons/add-stripe-coupons.component';
 import { AdminGroupsandLinkComponent } from './pages/admin-groupsand-link/admin-groupsand-link.component';
 import {MatRadioModule} from '@angular/material/radio';
+import { MembershipagreementsComponent } from './pages/membershipagreements/membershipagreements.component';
 
 @NgModule({
   imports: [
@@ -75,6 +76,6 @@ import {MatRadioModule} from '@angular/material/radio';
      MatSlideToggleModule,
      MatRadioModule
   ],
-  declarations: [AdminComponent, AdminheaderComponent, AdminfooterComponent, AdminsidebarComponent, ManageuserComponent, ManagetagsComponent, PaymenttransactionsComponent, AdminmembershipplanComponent, AdminblogComponent, AdmindashboardComponent, UploadDocumentComponent, ProvidercarouselComponent, AddnewuserComponent, InActiveBlogsComponent, AddmembershipplanComponent, AdminannoucementsComponent, AdminfeaturedtherapistComponent, AdminFullBlogComponent, BulkUploadUsersComponent, InactiveusersComponent, ListservComponent, ChangeProviderPasswordComponent, AppointmentCodeInjectionComponent, AdminFullAnnouncementsComponent, AddStripeCouponsComponent, AdminGroupsandLinkComponent]
+  declarations: [AdminComponent, AdminheaderComponent, AdminfooterComponent, AdminsidebarComponent, ManageuserComponent, ManagetagsComponent, PaymenttransactionsComponent, AdminmembershipplanComponent, AdminblogComponent, AdmindashboardComponent, UploadDocumentComponent, ProvidercarouselComponent, AddnewuserComponent, InActiveBlogsComponent, AddmembershipplanComponent, AdminannoucementsComponent, AdminfeaturedtherapistComponent, AdminFullBlogComponent, BulkUploadUsersComponent, InactiveusersComponent, ListservComponent, ChangeProviderPasswordComponent, AppointmentCodeInjectionComponent, AdminFullAnnouncementsComponent, AddStripeCouponsComponent, AdminGroupsandLinkComponent, MembershipagreementsComponent]
 })
 export class AdminModule { }

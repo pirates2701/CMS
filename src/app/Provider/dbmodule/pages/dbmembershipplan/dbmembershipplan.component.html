@@ -56,7 +56,7 @@
 
 
 
-	<div class="pro-table-outer membership-tble-outer white-bx-shadow p-a-15 mt-3">
+	<!-- <div class="pro-table-outer membership-tble-outer white-bx-shadow p-a-15 mt-3">
 		<div class="table-responsive">
 			<table class="table">
 				<thead>
@@ -86,7 +86,8 @@
 				</tbody>
 			</table>
 		</div>
-	</div>
+	</div> -->
+	
 	<div class="dbmemberplan-in">
 		<div class="">
 
@@ -108,7 +109,8 @@
 						</div>
 						<p class="strip-method-img" *ngIf="item.plannotavailable"
 							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
-							<img src="assets/img/strip-pay.png" alt="" /></p>
+							<img src="assets/img/strip-pay.png" alt="" />
+						</p>
 						<span class="blinkingTxt" *ngIf="item.PaymentType=='paypal' && item.planavailable==true">Cancel
 							PayPal and Subscribe using VISA, Mastercard
 							or Discover.</span>
@@ -142,7 +144,8 @@
 
 						<p class="strip-method-img" *ngIf="item.PaymentType=='paypal' && item.planavailable==true"
 							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
-							<img src="assets/img/strip-pay.png" alt="" /></p>
+							<img src="assets/img/strip-pay.png" alt="" />
+						</p>
 						<!-- <span class="or-devider" *ngIf="item.plannotavailable">OR</span>	
 			<p class="paypal-method-img" *ngIf="item.plannotavailable" (click)="!!PostUrl(item.Id)" ><img src="assets/img/paypal-button.png" alt="" /></p> -->
 

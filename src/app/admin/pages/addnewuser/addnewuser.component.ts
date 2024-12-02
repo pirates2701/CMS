@@ -21,6 +21,7 @@ export class AddnewuserComponent implements OnInit {
   unamePattern = "^(?=.*[a-zA-Z])(?=.*[0-9]).{6,30}$"; //"^[a-z0-9_-]{6,20}$";
 
   LicensedAs = [];
+  licenseNumberPlacehloder = 'License Number';
   MasterTagResult = [];
   Age = [];
   Insurance = [];
@@ -64,7 +65,7 @@ export class AddnewuserComponent implements OnInit {
       paragraphMultipleStyles: false,
       pastePlain: true,
       requestWithCORS: false,
-      
+
       toolbarButtons: ['fullscreen',
         'bold',
         'italic',
@@ -191,6 +192,10 @@ export class AddnewuserComponent implements OnInit {
       });
     }
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
+      this.Age = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Gender);
+      this.Insurance = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Insurance);
+      this.LicensedAs = response.data.MasterData.filter(x => x.TypeCode == MasterTags.LicensedAs).sort((a, b) => a.OrderOnUI - b.OrderOnUI);
+      this.Language = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Language);
       response.data.MasterData.forEach(element => {
         this.MasterTagResult.push({
           TypeCode: element.TypeCode,
@@ -198,18 +203,6 @@ export class AddnewuserComponent implements OnInit {
           MasterName: element.MasterName,
           MasterCode: element.MasterCode
         })
-        if (element.TypeCode == MasterTags.Gender) {
-          this.Age.push(element);
-        }
-        if (element.TypeCode == MasterTags.Insurance) {
-          this.Insurance.push(element);
-        }
-        if (element.TypeCode == MasterTags.LicensedAs) {
-          this.LicensedAs.push(element);
-        }
-        if (element.TypeCode == MasterTags.Language) {
-          this.Language.push(element);
-        }
       });
     });
     //image cropper
@@ -254,6 +247,7 @@ export class AddnewuserComponent implements OnInit {
       Postnominalletters: [this.providerInfoObj.Postnominalletters],
       licencedAs: this.fb.control(this.providerInfoObj.LicensedAs, Validators.required),
       licencedNumber: [this.providerInfoObj.LicenseNumber, Validators.required],
+      supervisor: [this.providerInfoObj.Supervisor],
       gender: [this.providerInfoObj.Gender, Validators.required],
       npi: [this.providerInfoObj.NPI],
       ein: [this.providerInfoObj.EIN],
@@ -278,6 +272,7 @@ export class AddnewuserComponent implements OnInit {
       Postnominalletters: [''],
       licencedAs: this.fb.control('', Validators.required),
       licencedNumber: ['', Validators.required],
+      supervisor: [''],
       gender: ['', Validators.required],
       npi: [''],
       ein: [''],
@@ -306,6 +301,7 @@ export class AddnewuserComponent implements OnInit {
       Postnominalletters: null,
       LicensedAs: null,
       LicenseNumber: null,
+      Supervisor: null,
       Gender: null,
       Email: null,
       NPI: null,
@@ -327,6 +323,20 @@ export class AddnewuserComponent implements OnInit {
       DeleteProviderTag: null,
       BriefDescription: null
 
+    }
+  }
+
+  addRemoveValidation(masterName) {
+    let result: boolean = masterName.value.includes("Associate");
+    if (result) {
+      this.licenseNumberPlacehloder = 'Associate License Number';
+      this.addUserForm.controls["licencedNumber"].setErrors(null);
+      this.addUserForm.controls["licencedNumber"].clearValidators();
+      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
+    } else {
+      this.licenseNumberPlacehloder = 'License Number';
+      this.addUserForm.controls["licencedNumber"].setValidators(Validators.required);
+      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
     }
   }
 
@@ -394,6 +404,7 @@ export class AddnewuserComponent implements OnInit {
         //   this.providerInfo.LicencedAs = this.addUserForm.value.licencedAs;
         // }
         this.providerInfo.LicenseNumber = this.addUserForm.value.licencedNumber;
+        this.providerInfo.Supervisor = this.addUserForm.value.supervisor;
         this.providerInfo.TaxId = this.addUserForm.value.taxId;
         this.providerInfo.WebsiteLink = this.addUserForm.value.websiteLink;
         if (this.addUserForm.value.language.MasterName != null) {
@@ -467,6 +478,7 @@ export class AddnewuserComponent implements OnInit {
         this.providerInfo.LicensedAs = this.addUserForm.value.licencedAs;
         this.providerInfo.PhotoPath = this.croppedImage;
         this.providerInfo.LicenseNumber = this.addUserForm.value.licencedNumber;
+        this.providerInfo.Supervisor = this.addUserForm.value.supervisor;
         this.providerInfo.TaxId = this.addUserForm.value.taxId;
         this.providerInfo.WebsiteLink = this.addUserForm.value.websiteLink;
         this.providerInfo.Language = this.addUserForm.value.language;
@@ -536,6 +548,7 @@ export class AddnewuserComponent implements OnInit {
       this.providerInfo.LicensedAs = this.addUserForm.value.licencedAs;
       this.providerInfo.PhotoPath = this.croppedImage;
       this.providerInfo.LicenseNumber = this.addUserForm.value.licencedNumber;
+      this.providerInfo.Supervisor = this.addUserForm.value.supervisor;
       this.providerInfo.TaxId = this.addUserForm.value.taxId;
       this.providerInfo.WebsiteLink = this.addUserForm.value.websiteLink;
       this.providerInfo.Language = this.addUserForm.value.language;

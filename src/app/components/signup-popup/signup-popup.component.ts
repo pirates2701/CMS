@@ -24,7 +24,7 @@ closePopup() {
 }
 
 openImpha(){
-  window.open("https://www.imhpa.org/join-now", "_blank");
+  window.open("http://www.imhpa.org/join-now", "_blank");
  // window.location.href="http://www.amha-or.com/";
    this.dialog.closeAll();
 }

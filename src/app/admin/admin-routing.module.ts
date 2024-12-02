@@ -27,6 +27,7 @@ import{AppointmentCodeInjectionComponent} from './pages/appointment-code-injecti
 import { AdminFullAnnouncementsComponent } from './pages/admin-full-announcements/admin-full-announcements.component';
 import { AddStripeCouponsComponent } from './pages/add-stripe-coupons/add-stripe-coupons.component';
 import { AdminGroupsandLinkComponent } from './pages/admin-groupsand-link/admin-groupsand-link.component';
+import { MembershipagreementsComponent } from './pages/membershipagreements/membershipagreements.component';
 
 export const routes: Routes = [
  	{path: '', component: AdminComponent, 
@@ -56,7 +57,8 @@ export const routes: Routes = [
 		{path:'AppointmentCodeInjection',component:AppointmentCodeInjectionComponent},
 		{path:'AdminFullAnnouncements',component:AdminFullAnnouncementsComponent},
 		{path:'AddStripeCoupons',component:AddStripeCouponsComponent},
-		{path:'AdminGroupsandLink',component:AdminGroupsandLinkComponent}
+		{path:'AdminGroupsandLink',component:AdminGroupsandLinkComponent},
+		{path:'membershipagreements',component:MembershipagreementsComponent}
 		],
 	}
 ];

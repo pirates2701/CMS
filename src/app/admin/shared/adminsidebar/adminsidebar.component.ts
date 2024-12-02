@@ -10,43 +10,42 @@ import { MasterAdminPermission } from '../../../Enum/Enums';
 })
 export class AdminsidebarComponent implements OnInit {
   AdminUserId = localStorage.getItem("LoginUserId");
-  ManageUser=false;
-    ManageTags=false;
-    MembershipPlan=false;
-    Payments=false;
-    Blogs=false;
-    StaticPages=false;
-  constructor(private AdminService: AdminService,private appSettingService: AppSettingsService) {
-    this.AdminService.GetActiveTabs(this.appSettingService.getBaseUrl() + 'AdminDashboard/GetActiveTabs?Id='+this.AdminUserId).subscribe(response => {
-      
+  ManageUser = false;
+  ManageTags = false;
+  MembershipPlan = false;
+  Payments = false;
+  Blogs = false;
+  StaticPages = false;
+  constructor(private AdminService: AdminService, private appSettingService: AppSettingsService) {
+    this.AdminService.GetActiveTabs(this.appSettingService.getBaseUrl() + 'AdminDashboard/GetActiveTabs?Id=' + this.AdminUserId).subscribe(response => {
+
       response.data.PermissionsModel.forEach(element => {
-         
+
         if (element.TabName == MasterAdminPermission.ManageUser) {
-          this.ManageUser=true;
+          this.ManageUser = true;
         }
         if (element.TabName == MasterAdminPermission.ManageTags) {
-          this.ManageTags=true;
+          this.ManageTags = true;
         }
         if (element.TabName == MasterAdminPermission.MembershipPlan) {
-          this.MembershipPlan=true;
+          this.MembershipPlan = true;
         }
         if (element.TabName == MasterAdminPermission.Payments) {
-          this.Payments=true;
+          this.Payments = true;
         }
         if (element.TabName == MasterAdminPermission.Blogs) {
-          this.Blogs=true;
+          this.Blogs = true;
         }
         if (element.TabName == MasterAdminPermission.StaticPages) {
-          this.StaticPages=true;
+          this.StaticPages = true;
         }
       })
     });
-   }
+  }
 
   ngOnInit() {
   }
-  remainopen(e)
-{
-  e.stopPropagation();
-}
+  remainopen(e) {
+    e.stopPropagation();
+  }
 }

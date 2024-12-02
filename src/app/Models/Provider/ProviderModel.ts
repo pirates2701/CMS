@@ -7,6 +7,7 @@ export class ProviderInformation {
     Postnominalletters?: string;
     LicensedAs?: string;
     LicenseNumber?: string;
+    Supervisor?: string;
     Gender?: string;
     Email?: string;
     NPI?: string;
@@ -189,6 +190,7 @@ export class ProviderNewInformation {
     Postnominalletters?: string;
     LicensedAs?: string;
     LicenseNumber?: string;
+    Supervisor?: string;
     Gender?: string;
     Email?: string;
     NPI?: string;
@@ -224,12 +226,18 @@ export interface insuranceModel {
 
 export interface deletePdf
 {
-    Id?: string;
+    Id?: any;
 }
 export interface UpdatePdfModel {
     PdfId?: string;
     Name?: string;
     ProviderUserId?: string;
+}
+
+export interface UpdateMembershipAgreementsPdfName {
+    ID?: string;
+    Name?: string;
+    ModifiedById?: string;
 }
 
 export interface ValidateUserNameEmailModel {
