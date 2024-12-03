@@ -66,14 +66,14 @@
 															formControlName="licencedNumber">
 													</mat-form-field>
 												</div>
-												<div class="col-sm-3">
+												<div class="col-sm-2">
 													<mat-form-field class="example-full-width">
 														<input matInput placeholder="Supervisor (if any)"
 															name="supervisor" maxlength="60"
 															formControlName="supervisor">
 													</mat-form-field>
 												</div>
-												<div class="col-sm-3">
+												<div class="col-sm-2">
 													<mat-form-field>
 														<mat-select placeholder="Gender *" name="gender"
 															formControlName="gender">
@@ -86,7 +86,7 @@
 													<mat-hint>{{animalControl.value?.sound}}</mat-hint> -->
 													</mat-form-field>
 												</div>
-												<div class="col-sm-3">
+												<div class="col-sm-2">
 													<mat-form-field class="example-full-width">
 														<!-- [(ngModel)]="ProviderInformation.NPI" -->
 														<input matInput placeholder="NPI " name="npi" maxlength="10"
@@ -1281,7 +1281,7 @@
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.lastName==""' class="">Last Name is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedAs==""' class="">Licensed as is required
 			</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber==""' class="">Licence number is
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber=="" && isLicenseNumberRequired' class="">Licence number is
 				required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.phoneNumber1==""' class="">Phone Number is required
 			</h6>

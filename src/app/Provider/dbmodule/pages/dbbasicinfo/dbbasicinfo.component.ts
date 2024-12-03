@@ -289,6 +289,7 @@ export class DbbasicinfoComponent implements OnInit {
     }
   }
   SaveBasicInfo() {
+    debugger
     if (this.basicInfo.status == 'VALID') {
       //let id = localStorage.getItem("providerUserId");
       this.providerInfo.ProviderUserId = this.providerUserId;

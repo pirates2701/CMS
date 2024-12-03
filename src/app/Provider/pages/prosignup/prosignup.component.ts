@@ -128,6 +128,7 @@ export class ProsignupComponent implements OnInit {
   isvalidate = true;
   confirmpassword: string;
   licenseNumberPlacehloder = 'License Number *';
+  isLicenseNumberRequired = false;
   options =
     {
       placeholder: "Edit Me",
@@ -505,16 +506,19 @@ export class ProsignupComponent implements OnInit {
   }
 
   addRemoveValidation(masterName) {
-    let result: boolean = masterName.value.includes("Associate");
+    debugger
+    let result: boolean = masterName.value.MasterName.includes("Associate");
     if (result) {
+      this.isLicenseNumberRequired = false;
       this.licenseNumberPlacehloder = 'Associate License Number';
-      this.addUserForm.controls["licencedNumber"].setErrors(null);
-      this.addUserForm.controls["licencedNumber"].clearValidators();
-      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
+      this.firstFormGroup.controls["licencedNumber"].setErrors(null);
+      this.firstFormGroup.controls["licencedNumber"].clearValidators();
+      this.firstFormGroup.controls["licencedNumber"].updateValueAndValidity();
     } else {
+      this.isLicenseNumberRequired = true;
       this.licenseNumberPlacehloder = 'License Number *';
-      this.addUserForm.controls["licencedNumber"].setValidators(Validators.required);
-      this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
+      this.firstFormGroup.controls["licencedNumber"].setValidators(Validators.required);
+      this.firstFormGroup.controls["licencedNumber"].updateValueAndValidity();
     }
   }
   
