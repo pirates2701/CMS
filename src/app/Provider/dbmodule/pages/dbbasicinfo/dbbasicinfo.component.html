@@ -27,13 +27,13 @@
               </div>
               <div class="col-sm-2">
                 <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Letters, i.e. MA, LPC" maxlength="20"
+                  <input matInput placeholder="Letters, i.e. LPC" maxlength="20"
                     formControlName="Postnominalletters">
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
                 <mat-form-field>
-                  <mat-select placeholder="Licensed as *" name="licencedAs" formControlName="licencedAs"
+                  <mat-select placeholder="License/Status *" name="licencedAs" formControlName="licencedAs"
                     (selectionChange)="addRemoveValidation($event, false)">
                     <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
                       {{lic.MasterName}}
@@ -57,7 +57,7 @@
               </div>
               <div class="col-sm-2">
                 <mat-form-field>
-                  <mat-select placeholder="Gender *" name="gender" formControlName="gender">
+                  <mat-select placeholder="Gender" name="gender" formControlName="gender">
                     <mat-option *ngFor="let age of Age" [value]="age.MasterName">
                       {{age.MasterName}}
                     </mat-option>
@@ -118,7 +118,8 @@
                 <!-- <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...</div> -->
                 <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your
                   training, how you work with people, etc... If you are an intern or resident, please add required
-                  information pertaining to this below.</div>
+                  information pertaining to this below.
+                </div>
                 <mat-form-field>
                   <textarea matInput [froalaEditor]="options" name="about" formControlName="about"></textarea>
                 </mat-form-field>

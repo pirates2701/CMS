@@ -14,6 +14,9 @@ export class ProviderService {
     public componentMethodCallSource = new Subject<any>();
     // Observable string streams
     componentMethodCalled$ = this.componentMethodCallSource.asObservable();
+
+    public componentMethodCallSingupPayment = new Subject<any>();
+    componentMethodCalledSingupPayment$ = this.componentMethodCallSingupPayment.asObservable();
     constructor(private http: Http) {
 
     }

@@ -34,7 +34,7 @@ export class DbbasicinfoComponent implements OnInit {
   languagetest = [];
   GenderTypeCode: any = [];
   LanguageCode: any = [];
-  licenseNumberPlacehloder = 'License Number';
+  licenseNumberPlacehloder = 'License Number *';
   options =
     {
       placeholder: "Edit Me",
@@ -247,7 +247,7 @@ export class DbbasicinfoComponent implements OnInit {
       about: [this.providerInformation.About],
       BriefDescription: [this.providerInformation.BriefDescription],
       // gender: [''],
-      gender: this.formBuilder.control(this.providerInformation.Gender, Validators.required),
+      gender: this.formBuilder.control(this.providerInformation.Gender),
       language: this.formBuilder.control(this.languageArray, Validators.required)
       //gender: new formBuilder.value(this.providerInformation.Gender)// [this.providerInformation.Gender]
     });
@@ -268,7 +268,7 @@ export class DbbasicinfoComponent implements OnInit {
       this.basicInfo.controls["licencedNumber"].clearValidators();
       this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
     } else {
-      this.licenseNumberPlacehloder = 'License Number';
+      this.licenseNumberPlacehloder = 'License Number *';
       this.basicInfo.controls["licencedNumber"].setValidators(Validators.required);
       this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
     }

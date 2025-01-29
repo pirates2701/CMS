@@ -19,6 +19,7 @@ export class DbmembershipplanComponent implements OnInit {
   @ViewChild('PlanPopUpDiag') PlanPopUp: smallDialogComponent;
   @ViewChild('ApprovalUrlPopUpDiag') ApprovalUrlPopUp: smallDialogComponent;
   @ViewChild('StripePlanPopUpDiag') StripePlanPopUp: smallDialogComponent;
+  @ViewChild("registerProviderDiag") regProvDiag: smallDialogComponent;
   MembershipPlanData: MembershipPlanModel[];
   MembershipPlanResult = [];
   MembershipPlanResult1 = [];
@@ -42,18 +43,38 @@ export class DbmembershipplanComponent implements OnInit {
   PlanDescription: any;
   StripePlanId: any;
   PaymentType: string;
-  CouponCode:string;
-  DiscountedPlanPrize:any;
-  ShowHideStripeCoupon:boolean=false;
+  CouponCode: string;
+  DiscountedPlanPrize: any;
+  ShowHideStripeCoupon: boolean = false;
+  signupFlag = false;
+  newProviderUserId: any;
+  providerPassword:string;
+  phoneNo : string;
+
   constructor(private ProviderService: ProviderService, private setting: AppSettingsService, private toasterService: ToastrService,
     private router: Router, private route: ActivatedRoute, private spinnerService: Ng4LoadingSpinnerService) {
+    this.ProviderService.componentMethodCalledSingupPayment$.subscribe(result => {
+      debugger
+      if (result.signupFlag) {
+        debugger
+        this.planavailableCount = 0;
+        this.providerUserId = localStorage.getItem("providerUserId");
+        //this.newProviderUserId = result.providerUserId;
+        this.signupFlag = result.signupFlag;
+        this.providerPassword = result.password;
+        this.phoneNo = result.phoneNo;
+        this.getplanList();
+      }
+    });
     this.spinnerService.show();
     this.getplanList();
-
   }
+
   getplanList() {
     this.ProviderService.MembershipPlanList(this.setting.getBaseUrl() + 'ProviderMembershipPlan/GetMembershipPlans?providerUserId=' + this.providerUserId).subscribe(response => {
-      debugger;
+      // if (this.signupFlag) {
+      //   this.providerUserId = this.newProviderUserId;
+      // }
       if (!response.data.MembershipPlans) {
         this.PageLength = false;
       }
@@ -62,22 +83,19 @@ export class DbmembershipplanComponent implements OnInit {
         if (response.data.MembershipPlans[i].Id == "462fe911-399d-4283-3022-08d67c356d94" && response.data.MembershipPlans[i].planavailable == 0) {
           //if (response.data.MembershipPlans[i].planavailable == 0) {
           response.data.MembershipPlans.splice(i, 1);
-          i=i-1;
+          i = i - 1;
           //}
         }
         if (response.data.MembershipPlans[i].PaymentType != null) {
           this.PaymentType = response.data.MembershipPlans[i].PaymentType;
         }
       }
-      debugger;
-      console.log("--------------------DBMembership plan ------------------", response.data.MembershipPlans)
       this.length = response.data.MembershipPlans.length;
       this.noOfRows = 3;
       let i, j, temparray, chunk = this.noOfRows;
       this.MembershipPlanResult = [];
       for (i = 0, j = response.data.MembershipPlans.length; i < j; i += chunk) {
         let result = response.data.MembershipPlans.slice(i, i + chunk).map(x => {
-          debugger
           if (x.PlanIncludes != null) {
             x.PlanIncludes = x.PlanIncludes.split(";");
           }
@@ -90,26 +108,22 @@ export class DbmembershipplanComponent implements OnInit {
           // x.PlanIncludesId= x.PlanIncludesId.split(";"),
           x.planavailable = x.planavailable == 1 ? true : false,
             x.plannotavailable = x.planavailable == 0 ? true : false
-          // debugger;
           this.planavailableCount = x.planavailable == 1 ? this.planavailableCount + 1 : this.planavailableCount,
             // x.planavailable=x.planavailable[1];
             this.PaymentType = response.data.MembershipPlans[i].PaymentType
           x.isflag = true,
-          x.couponApplied=false,
-          x.DisPlanPrize=x.PlanPrize,
-          x.StripeCouponCode=''
+            x.couponApplied = false,
+            x.DisPlanPrize = x.PlanPrize,
+            x.StripeCouponCode = ''
           //x.ShowHideStripeCoupon=response.data.MembershipPlans[i].ShowHideStripeCoupon
         })
-        debugger
         //response.data.MembershipPlans.isflag = true;
-        debugger;
         this.MembershipPlanResult.push(response.data.MembershipPlans.slice(i, i + chunk));
         // do whatever
       }
 
       response.data.MembershipPlans.forEach(element => {
         this.MembershipPlanData = response.data.MembershipPlans;
-        debugger;
         if (element.PlanIncludes != null) {
           this.MembershipPlanResult1.push(
 
@@ -131,7 +145,6 @@ export class DbmembershipplanComponent implements OnInit {
         }
 
       });
-      debugger;
       response.data.masterplanincluded.forEach(element => {
         this.MasterPlanData = response.data.masterplanincluded;
 
@@ -158,7 +171,6 @@ export class DbmembershipplanComponent implements OnInit {
   }
 
   openPlanPopUp(Id) {
-    debugger;
     this.PlanId = Id;
     this.PlanPopUp.openDialog();
   }
@@ -166,7 +178,6 @@ export class DbmembershipplanComponent implements OnInit {
     this.PlanPopUp.onNoClick();
   }
   openStripePlanPopUp(prize, Id, PlanName, PlanDescription, StripePlanId) {
-    debugger;
     this.planPrize = prize;
     this.PlanId = Id;
     this.PlanName = PlanName;
@@ -180,7 +191,6 @@ export class DbmembershipplanComponent implements OnInit {
     this.StripePlanPopUp.onNoClick();
   }
   openApprovalUrlPopUp(appurl) {
-    debugger;
     this.approveurl = appurl;
     this.ApprovalUrlPopUp.openDialog();
   }
@@ -188,7 +198,6 @@ export class DbmembershipplanComponent implements OnInit {
     this.ApprovalUrlPopUp.onNoClick();
   }
   GetDateTime() {
-    // debugger;
     // var date = new Date();
     // var hours = date.getHours();
     // this.minutes = date.getMinutes();
@@ -212,7 +221,6 @@ export class DbmembershipplanComponent implements OnInit {
     return dateString + "T" + strTime;
   }
   PostUrl(Id) {
-    debugger;
     if (this.planavailableCount >= 1) {
       //this.openPopUp=true;
       this.openPlanPopUp(Id);
@@ -225,7 +233,6 @@ export class DbmembershipplanComponent implements OnInit {
         // DateTime:this.GetDateTime()
       };
 
-      debugger;
       this.spinnerService.show();
       //this.ProviderService.postCreateUrl(this.setting.getBaseUrl() + 'Payment/PaymentWithPaypal?Id=' + Id+'&ProviderId=' + this.providerUserId).subscribe(response => {
       this.ProviderService.GetAgreement(this.setting.getBaseUrl() + 'Payment/PaypalRecurringPayment', modeldata).subscribe(response => {
@@ -239,7 +246,6 @@ export class DbmembershipplanComponent implements OnInit {
         localStorage.setItem("ApprovalUrl", response.ResponseData);
         window.location.href = response.ResponseData;
       }, (err: any) => {
-        debugger;
       });
     }
   }
@@ -264,7 +270,6 @@ export class DbmembershipplanComponent implements OnInit {
       localStorage.setItem("ApprovalUrl", response.ResponseData);
       window.location.href = response.ResponseData;
     }, (err: any) => {
-      debugger;
     });
   }
 
@@ -275,7 +280,6 @@ export class DbmembershipplanComponent implements OnInit {
   }
 
   openCheckout(prize, PlanId, PlanName, PlanDescription, StripePlanId) {
-    debugger;
     if (this.planavailableCount >= 1) {
       //this.openPopUp=true;
       this.openStripePlanPopUp(prize, PlanId, PlanName, PlanDescription, StripePlanId);
@@ -286,7 +290,6 @@ export class DbmembershipplanComponent implements OnInit {
     }
   }
   Stripecheckout(prize, PlanId, PlanName, PlanDescription, StripePlanId) {
-    debugger
     this.CloseStripePlanPopUp();
     this.spinnerService.show();
     setTimeout(() => {
@@ -314,15 +317,15 @@ export class DbmembershipplanComponent implements OnInit {
       // }
 
     });
-    
+
     this.MembershipPlanResult.forEach(items => {
       let count = items.filter(x => x.Id === PlanId).length;
       if (count > 0) {
-      this.DiscountedPlanPrize=items.filter(x => x.Id === PlanId)[0].DisPlanPrize.toString().replace('$','');
+        this.DiscountedPlanPrize = items.filter(x => x.Id === PlanId)[0].DisPlanPrize.toString().replace('$', '');
       }
     })
     let price = (parseInt(prize.replace("$", "")) * 100);
-    let price1 = this.DiscountedPlanPrize* 100;
+    let price1 = this.DiscountedPlanPrize * 100;
     console.log(prize)
     console.log(price)
     handler.open({
@@ -332,22 +335,22 @@ export class DbmembershipplanComponent implements OnInit {
     });
   }
   StripePayment() {
-    debugger;
     if (this.stripeCardSourceId != null) {
+      this.spinnerService.show();
       this.StripeData.stripeCardSourceId = this.stripeCardSourceId;
       this.StripeData.PlanId = this.PlanId;
       this.StripeData.UserId = this.providerUserId;
       this.StripeData.StripePlanId = this.StripePlanId;
+      this.StripeData.TempPassword = this.providerPassword;
+      this.StripeData.PhoneNo = this.phoneNo;
       this.MembershipPlanResult.forEach(items => {
         let count = items.filter(x => x.Id === this.PlanId).length;
         if (count > 0) {
-          if(items.filter(x => x.Id === this.PlanId)[0].couponApplied==false)
-          {
-            this.StripeData.CouponCode="";
+          if (items.filter(x => x.Id === this.PlanId)[0].couponApplied == false) {
+            this.StripeData.CouponCode = "";
           }
-          else
-          {
-          this.StripeData.CouponCode=items.filter(x => x.Id === this.PlanId)[0].StripeCouponCode.toString();
+          else {
+            this.StripeData.CouponCode = items.filter(x => x.Id === this.PlanId)[0].StripeCouponCode.toString();
           }
         }
       })
@@ -356,8 +359,12 @@ export class DbmembershipplanComponent implements OnInit {
         if (response.StatusCode == 200) {
           this.spinnerService.hide();
           this.toasterService.success('Payment Successfull');
-          this.MembershipPlanResult1 = [];
-          this.getplanList();
+          if (!this.signupFlag) {
+            this.MembershipPlanResult1 = [];
+            this.getplanList();
+          } else {
+            this.regProvDiag.openDialog('330px', '500px', true);
+          }
         }
         else {
           this.spinnerService.hide();
@@ -372,14 +379,12 @@ export class DbmembershipplanComponent implements OnInit {
     }
   }
   HaveCoupon(index) {
-    debugger;
     this.MembershipPlanResult.forEach(items => {
       let count1 = items.filter(x => x.isflag === false).length;
       if (count1 > 0) {
-        if(items.filter(x => x.isflag === false))
-        {
+        if (items.filter(x => x.isflag === false)) {
           items.filter(x => x.isflag === false)[0].isflag = true;
-          this.CouponCode="";
+          this.CouponCode = "";
         }
       }
     });
@@ -395,16 +400,15 @@ export class DbmembershipplanComponent implements OnInit {
     // }
 
   }
-  RemoveCoupon(index)
-  {
+  RemoveCoupon(index) {
     this.MembershipPlanResult.forEach(items => {
       let count = items.filter(x => x.Id === index).length;
       if (count > 0) {
         items.filter(x => x.Id === index)[0].couponApplied = false;
         items.filter(x => x.Id === index)[0].isflag = true;
-        this.CouponCode="";
+        this.CouponCode = "";
         //items.filter(x => x.Id === index)[0].DisPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize.replace('$','')-response.data.StripeCouponData.AmountOff;
-      //this.DiscountedPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize;
+        //this.DiscountedPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize;
       }
     });
   }
@@ -414,20 +418,18 @@ export class DbmembershipplanComponent implements OnInit {
     // }
     //$(".apply-coupn-bx").removeClass("apply-open");
     //$("#box"+index).removeClass("show").addClass("hide");
-      this.MembershipPlanResult.forEach(items => {
+    this.MembershipPlanResult.forEach(items => {
       let count = items.filter(x => x.Id === index).length;
       if (count > 0) {
         items.filter(x => x.Id === index)[0].isflag = true;
-        this.CouponCode="";
+        this.CouponCode = "";
       }
     });
   }
-  ApplyCoupon(index)
-  {
+  ApplyCoupon(index) {
     //this.CouponCode;
-    if(this.CouponCode!=null && this.CouponCode!="" && this.CouponCode!=undefined)
-    {
-      this.ProviderService.ApplyCouponCode(this.setting.getBaseUrl() + 'Payment/ApplyCouponCode?CouponCode=' +this.CouponCode).subscribe(response => {
+    if (this.CouponCode != null && this.CouponCode != "" && this.CouponCode != undefined) {
+      this.ProviderService.ApplyCouponCode(this.setting.getBaseUrl() + 'Payment/ApplyCouponCode?CouponCode=' + this.CouponCode).subscribe(response => {
         if (response.StatusCode == 200) {
           this.spinnerService.hide();
           this.toasterService.success('Discount Code Applied Successfully');
@@ -440,10 +442,10 @@ export class DbmembershipplanComponent implements OnInit {
               // }
               items.filter(x => x.Id === index)[0].couponApplied = true;
               items.filter(x => x.Id === index)[0].isflag = true;
-              items.filter(x => x.Id === index)[0].StripeCouponCode=this.CouponCode.toString();
-              this.CouponCode="";
-              items.filter(x => x.Id === index)[0].DisPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize.replace('$','')-response.data.StripeCouponData.AmountOff;
-            //this.DiscountedPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize;
+              items.filter(x => x.Id === index)[0].StripeCouponCode = this.CouponCode.toString();
+              this.CouponCode = "";
+              items.filter(x => x.Id === index)[0].DisPlanPrize = items.filter(x => x.Id === index)[0].DisPlanPrize.replace('$', '') - response.data.StripeCouponData.AmountOff;
+              //this.DiscountedPlanPrize=items.filter(x => x.Id === index)[0].DisPlanPrize;
             }
           });
         }
@@ -451,15 +453,19 @@ export class DbmembershipplanComponent implements OnInit {
           this.spinnerService.hide();
           this.toasterService.error(response.Message);
         }
-        else{
+        else {
           this.spinnerService.hide();
           this.toasterService.error("Something went wrong");
         }
       })
     }
-    else
-    {
+    else {
       this.toasterService.error('Discount Code cannot be empty');
     }
+  }
+
+  redirectProvider() {
+    this.regProvDiag.onNoClick();
+    this.router.navigate(['/providerhome']);
   }
 } 

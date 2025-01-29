@@ -42,8 +42,11 @@
 	<div class="admin-top-hdd mt-2">
 		<h4>Help Selecting, Joining and Changing Credit Cards or Membership Plans</h4>
 	</div>
+	<div *ngIf="signupFlag">
+		<br />
+	</div>
 
-	<div class="mt-1">
+	<div class="mt-1 mb-3" *ngIf="!signupFlag">
 		<button class="pro-btn1" mat-button (click)='OpenDynamicContent(101)'>Read More</button>
 	</div>
 
@@ -87,11 +90,11 @@
 			</table>
 		</div>
 	</div> -->
-	
+
 	<div class="dbmemberplan-in">
 		<div class="">
 
-			<div class="row mt-3" *ngFor="let item1 of MembershipPlanResult">
+			<div class="row" *ngFor="let item1 of MembershipPlanResult">
 
 				<div class="col-sm-4  " *ngFor="let item of item1;  index as RowIndex">
 					<div class="dbmemberplan-bx white-bx-shadow">
@@ -287,4 +290,16 @@
 		</div>
 	</div>
 	<!-- </div> -->
+</smallDialogComponent>
+
+<smallDialogComponent #registerProviderDiag id="signup-success">
+	<div class="thanks-msg-popup text-center">
+		<h5>You successfully submitted your professional information. We will be sending you an email. </h5>
+		<h6>We recently learned that certain cyber attacks are interfering with emails sent to some email providers.
+			Please check your spam or junk folder if you do not hear from us. </h6>
+		<h6>
+			<p>Need Help?</p>Contact us at admin@IMHPA.org
+		</h6>
+		<button class="pro-btn1" mat-button (click)="redirectProvider()">Ok</button>
+	</div>
 </smallDialogComponent>

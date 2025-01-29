@@ -1,0 +1,31 @@
+.disabled-link {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.mat-horizontal-stepper-header {
+    pointer-events: none !important;
+}
+.required-field label:after{
+    content: '*';
+    color: #ff0000;
+    margin-left: 4px;
+}
+.heading-with-text{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.required-statement{
+    color: #ff0000;
+    font-size: 14px;
+}
+
+@media screen and (max-width: 767px){
+    .heading-with-text{
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        justify-content: flex-start;
+        row-gap: 7px;
+    }
+}

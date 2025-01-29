@@ -14,15 +14,16 @@
 							<div class="row">
 								<div class="col-sm-12">
 									<div class="pro-signup-bx white-bx-shadow mt-3">
-										<div class="pro-comn-hdr">
+										<div class="pro-comn-hdr heading-with-text">
 											<h6>Basic Info</h6>
+											<span class="required-statement">Fields marked with * are mandatory.</span>
 										</div>
 										<div class="pro-cont-body p-a-15">
 											<div class="row">
 												<div class="col-sm-3">
-													<mat-form-field>
+													<mat-form-field class="required-field">
 														<!-- [(ngModel)]="ProviderInformation.FirstName" -->
-														<input matInput placeholder="First name *" name="firstName"
+														<input matInput placeholder="First name" name="firstName"
 															maxlength="20" formControlName="firstName">
 													</mat-form-field>
 												</div>
@@ -34,20 +35,20 @@
 												</div>
 												<div class="col-sm-2">
 													<!-- [(ngModel)]="ProviderInformation.LastName" -->
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Last Name *" name="lastName"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="Last Name" name="lastName"
 															maxlength="20" formControlName="lastName">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-2">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Letters, i.e. MA, LPC"
+														<input matInput placeholder="Letters, i.e. LPC"
 															maxlength="20" formControlName="Postnominalletters">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field>
-														<mat-select placeholder="Licensed as *" name="licencedAs"
+													<mat-form-field class="required-field">
+														<mat-select placeholder="License/Status" name="licencedAs"
 															formControlName="licencedAs"
 															(selectionChange)="addRemoveValidation($event)">
 															<mat-option *ngFor="let lic of LicensedAs" [value]="lic">
@@ -59,7 +60,8 @@
 											</div>
 											<div class="row">
 												<div class="col-sm-3">
-													<mat-form-field class="example-full-width">
+													<mat-form-field class="example-full-width"
+														[ngClass]="{'required-field' : isLicenseNumberRequired}">
 														<!-- [(ngModel)]="ProviderInformation.LicenceNumber" -->
 														<input matInput placeholder="{{licenseNumberPlacehloder}}"
 															name="licencedNumber" maxlength="20"
@@ -75,7 +77,7 @@
 												</div>
 												<div class="col-sm-2">
 													<mat-form-field>
-														<mat-select placeholder="Gender *" name="gender"
+														<mat-select placeholder="Gender" name="gender"
 															formControlName="gender">
 															<!-- <mat-option>-[(ngModel)]="ProviderInformation.Gender"-</mat-option> -->
 															<mat-option *ngFor="let age of Age" [value]="age">
@@ -110,8 +112,8 @@
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Your Private Email *"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="Your Private Email"
 															formControlName="email" (blur)="validateOnChangeFirst()"
 															autocomplete="off">
 														<mat-error
@@ -127,8 +129,8 @@
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field>
-														<mat-select placeholder="Language *" name="language"
+													<mat-form-field class="required-field">
+														<mat-select placeholder="Language" name="language"
 															formControlName="language" multiple>
 															<mat-option *ngFor="let lang of Language" [value]="lang">
 																{{lang.MasterName}}
@@ -168,27 +170,30 @@
 												</div> -->
 
 												<div class="col-sm-4">
-													<mat-form-field>
+													<mat-form-field class="example-full-width required-field">
 														<input matInput placeholder="Public Email" name="PublicEmail"
-															formControlName="PublicEmail">
-														<!-- <mat-error *ngIf="SignUpFormGroup.get('PublicEmail').hasError('email')">
-															Please enter a valid email address
-														</mat-error> -->
+															formControlName="PublicEmail" autocomplete="off">
+														<mat-error
+															*ngIf="firstFormGroup.get('PublicEmail').hasError('email') && !firstFormGroup.get('PublicEmail').hasError('required')">
+															Please enter a valid public email address
+														</mat-error>
 													</mat-form-field>
 													<p style="color: #737373;font-size: 13px;">Will be visible on your
 														Marketing Page</p>
 												</div>
 
 												<div class="col-sm-4">
-													<mat-form-field>
+													<mat-form-field class="example-full-width required-field">
 														<input matInput placeholder="Email for Listserv"
-															name="ListservEmail" formControlName="ListservEmail">
-														<!-- <mat-error *ngIf="SignUpFormGroup.get('ListservEmail').hasError('email')">
-															Please enter a valid email address
-														</mat-error> -->
+															name="ListservEmail" formControlName="ListservEmail"
+															autocomplete="off">
+														<mat-error
+															*ngIf="firstFormGroup.get('ListservEmail').hasError('email') && !firstFormGroup.get('ListservEmail').hasError('required')">
+															Please enter a valid Listserv email address
+														</mat-error>
 													</mat-form-field>
-													<p style="color: #737373;font-size: 13px;">Will be used for members
-														list-serve</p>
+													<p style="color: #737373;font-size: 13px;">Will be used for members’
+														listserv</p>
 												</div>
 
 											</div>
@@ -211,8 +216,9 @@
 													<!-- <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your training, how you work with people, etc...</div> -->
 													<div class="abt-lbl">In the text box below tell the reader about
 														you, your experience, history, your training, how you work with
-														people, etc... If you are an intern or resident, please add
-														required information pertaining to this below.</div>
+														people, etc... If you are pre-licensed in a discipline, please
+														add your Supervision information and Supervisor/s information in
+														the bottom of the text box.</div>
 													<div class="height-fix-about">
 														<mat-form-field>
 															<textarea matInput [froalaEditor]="options" name="about"
@@ -254,14 +260,14 @@
 													</div>
 												</div>
 												<div class="col-sm-6">
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Office address *"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="Office address"
 															formControlName="address1" maxlength="50" name="address1">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field>
-														<mat-select placeholder="State *" name="state1"
+													<mat-form-field class="required-field">
+														<mat-select placeholder="State" name="state1"
 															formControlName="state1">
 															<mat-option *ngFor="let state of StateList" [value]="state">
 																{{state.StateName}}
@@ -272,22 +278,22 @@
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="City *" formControlName="city1"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="City" formControlName="city1"
 															maxlength="20" name="city1">
 													</mat-form-field>
 												</div>
 											</div>
 											<div class="row">
 												<div class="col-sm-3">
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Zip *" formControlName="zip1"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="Zip" formControlName="zip1"
 															maxlength="7" name="zip1">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
-													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Phone Number *"
+													<mat-form-field class="example-full-width required-field">
+														<input matInput placeholder="Phone Number"
 															[textMask]="{mask: mask}" formControlName="phoneNumber1"
 															name="phoneNumber1">
 													</mat-form-field>
@@ -880,8 +886,8 @@
 										<div class="pro-cont-body p-a-15 ">
 											<div class="row ">
 												<div class="col-sm-4">
-													<mat-form-field>
-														<input matInput placeholder="Username * "
+													<mat-form-field class="required-field">
+														<input matInput placeholder="Username"
 															formControlName="Username" minlength="8" maxlength="50"
 															(blur)="validateOnChangeFirst()" autocomplete="false">
 														<mat-error>Username must be at least 8 characters</mat-error>
@@ -1236,18 +1242,45 @@
 							<div class="container ">
 								<div class="row ">
 									<div class="col-sm-4 signup-ftr-left ">
-										<p>You are done.</p>
+										<!-- <p>You are done.</p> -->
 									</div>
 									<div class="col-sm-8 signup-ftr-right ">
 										<button class="pro-btn1 " mat-button matStepperPrevious>Back</button>
-										<button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button>
-										<button class="pro-btn1 " mat-button
-											(click)="SaveProviderInfo() ">Submit</button>
+										<!-- <button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button> -->
+										<button class="pro-btn1 " mat-button matStepperNext
+											(click)="SaveProviderInfo() ">Next</button>
 									</div>
 								</div>
 							</div>
 						</div>
 					</form>
+				</mat-step>
+
+				<mat-step [stepControl]="fourthFormGroup"
+					*ngIf="this.firstFormGroup.value.password===this.firstFormGroup.value.confirmpassword && isvalidate">
+					<!-- <form [formGroup]="fourthFormGroup"> -->
+					<ng-template matStepLabel>
+						<h6>Payment Screen</h6>
+					</ng-template>
+					<div class="container ">
+						<app-dbmembershipplan></app-dbmembershipplan>
+					</div>
+
+					<div class="signup-footer mt-4 ">
+						<div class="container ">
+							<div class="row ">
+								<div class="col-sm-4 signup-ftr-left ">
+									<p>You are done.</p>
+								</div>
+								<div class="col-sm-8 signup-ftr-right ">
+									<!-- <button class="pro-btn1 " mat-button matStepperPrevious>Back</button> -->
+									<button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- </form> -->
 				</mat-step>
 			</mat-horizontal-stepper>
 		</section>
@@ -1256,21 +1289,7 @@
 	<app-profooter></app-profooter>
 	<ng4-loading-spinner> </ng4-loading-spinner>
 
-	<RegDialogComponent #registerProviderDiag>
-		<div class="thanks-msg-popup text-center">
-			<!-- <h5 class="">Thanks for Registering.</h5>
-			<h6 class="">You will be hearing from us after we review and approve your application.</h6>
 
-			<h6 class="">Please use Contact Us if you have any questions or feedback</h6> -->
-			<h5>You successfully submitted your professional information. We will be sending you an email. </h5>
-			<h6>We recently learned that certain cyber attacks are interfering with emails sent to some email providers.
-				Please check your spam or junk folder if you do not hear from us. </h6>
-			<h6>
-				<p>Need Help?</p>Contact us at admin@IMHPA.org
-			</h6>
-			<button class="pro-btn1" mat-button (click)="redirectProvider()">Ok</button>
-		</div>
-	</RegDialogComponent>
 	<app-validate-form #validateFirstForm>
 		<div class="login-dailog-logo text-center dlg-cls-ui">
 			<i class="popup-cls fa fa-close" (click)="CloseValidateForm()"></i>
@@ -1279,19 +1298,27 @@
 		<div class="vali-listing thanks-msg-popup text-center">
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.firstName==""' class="">First Name is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.lastName==""' class="">Last Name is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedAs==""' class="">Licensed as is required
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedAs==""' class="">License/Status is required
 			</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber=="" && isLicenseNumberRequired' class="">Licence number is
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.licencedNumber=="" && isLicenseNumberRequired'
+				class="">Licence number is
 				required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.phoneNumber1==""' class="">Phone Number is required
 			</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.ein==""' class="">EIN is required</h6> -->
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.email==""' class="">Email is required</h6>
-			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.controls.email.touched==true' class="">Enter a valid Email</h6> -->
 			<h6 style="color:red;" *ngIf="firstFormGroup.get('email').hasError('email')" class="">Enter a valid Email
 			</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.language==""' class="">Language is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.gender==""' class="">Gender is required</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.PublicEmail==""' class="">Public Email is required</h6>
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('PublicEmail').hasError('email')" class="">Enter a
+				valid Public Email
+			</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.ListservEmail==""' class="">Listserv Email is required</h6>
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('ListservEmail').hasError('email')" class="">Enter a
+				valid Listserv Email
+			</h6>
+			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.gender==""' class="">Gender is required</h6> -->
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.about==""' class="">About is required</h6> -->
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.address1==""' class="">Address is required</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.location==""' class="">location is required</h6> -->
@@ -1320,9 +1347,6 @@
 			<button class="pro-btn1" mat-button (click)="CloseValidateForm()">Close</button>
 		</div>
 	</app-validate-form>
-
-
-
 	<app-validate-form #validateSecondForm>
 		<div class="login-dailog-logo text-center dlg-cls-ui">
 			<i class="popup-cls fa fa-close" (click)="CloseValidateSecondForm()"></i>

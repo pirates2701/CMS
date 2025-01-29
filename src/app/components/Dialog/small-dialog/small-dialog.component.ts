@@ -13,11 +13,11 @@ export class smallDialogComponent {
     // @ViewChild('template2') modelTemplate2: TemplateRef<{}>;
     constructor(public dialog: MatDialog) { }
     // , public clDialog: MatDialogRef<MatDialog>
-    openDialog() {
+    openDialog(height = '230px', width = '400px', disablePopup = false) {
         let dialogRef = this.dialog.open(this.modelTemplate, {
-            height: '230px',
-            width: '400px',
-            // disableClose: true
+            height: height,
+            width: width,
+            disableClose: disablePopup
         });
     }
     onNoClick() {

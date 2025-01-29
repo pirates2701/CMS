@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, NgZone, ElementRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl, FormsModule, ReactiveFormsModule, AbstractControl } from '@angular/forms';
 import { ConsumerService } from '../../../Services/ConsumerService';
 import { AppSettingsService } from '../../../Services/App-settings.Service';
@@ -20,10 +20,12 @@ import { ValidateFormComponent } from '../../../components/Dialog/validate-form/
 import { ToastrService } from 'ngx-toastr';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { CustomValidationService } from '../../../Services/custom-validation.service';
+import { Console } from 'console';
 @Component({
   selector: 'app-prosignup',
   templateUrl: './prosignup.component.html',
   styleUrls: ['./prosignup.component.scss'],
+  encapsulation: ViewEncapsulation.None,
   // template: `
   //   <div class="container">
   //     <div class="form-group">
@@ -71,6 +73,7 @@ export class ProsignupComponent implements OnInit {
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
   thirdFormGroup: FormGroup;
+  fourthtFormGroup: FormGroup;
   Age = [];
   Insurance = [];
   Problems = [];
@@ -127,7 +130,7 @@ export class ProsignupComponent implements OnInit {
   validateUserNameEmailModel: ValidateUserNameEmailModel = {};
   isvalidate = true;
   confirmpassword: string;
-  licenseNumberPlacehloder = 'License Number *';
+  licenseNumberPlacehloder = 'License Number';
   isLicenseNumberRequired = false;
   options =
     {
@@ -397,7 +400,8 @@ export class ProsignupComponent implements OnInit {
       language: this._formBuilder.control('', Validators.required),
       about: [''],
       BriefDescription: [''],
-      gender: this._formBuilder.control('', Validators.required),
+      // gender: this._formBuilder.control('', Validators.required),
+      gender: this._formBuilder.control(''),
       location: [''],
       address1: ['', Validators.required],
       state1: this._formBuilder.control('', Validators.required),
@@ -454,8 +458,8 @@ export class ProsignupComponent implements OnInit {
       endYearExp4: this._formBuilder.control(''),
       description4: [''],
       Username: ['', Validators.required],
-      PublicEmail: [''],
-      ListservEmail: ['']
+      PublicEmail: ['', [Validators.required, Validators.email]],
+      ListservEmail: ['', [Validators.required, Validators.email]]
     }
     );
     this.secondFormGroup = this._formBuilder.group({
@@ -516,12 +520,12 @@ export class ProsignupComponent implements OnInit {
       this.firstFormGroup.controls["licencedNumber"].updateValueAndValidity();
     } else {
       this.isLicenseNumberRequired = true;
-      this.licenseNumberPlacehloder = 'License Number *';
+      this.licenseNumberPlacehloder = 'License Number';
       this.firstFormGroup.controls["licencedNumber"].setValidators(Validators.required);
       this.firstFormGroup.controls["licencedNumber"].updateValueAndValidity();
     }
   }
-  
+
   OnToggleType(event) {
     if (event.checked == true) {
       this.TypeChangeCheckbox.push(event.source.value);
@@ -644,6 +648,8 @@ export class ProsignupComponent implements OnInit {
   }
 
   SaveProviderInfo() {
+    debugger
+
     if (this.thirdFormGroup.status == 'INVALID') {
       this.validateProvThirdFormDiag.openDialog();
     }
@@ -855,7 +861,7 @@ export class ProsignupComponent implements OnInit {
         })
       }
       this.TypeChangeCheckbox.forEach(element => {
-        this.__PushAllTagsInObject.push({
+        this.__PushAllTagsInObject3.push({
           // TypeCode=element.TypeCode,
           TypeCode: element.TypeCode,
           MasterCode: element.MasterCode
@@ -981,12 +987,16 @@ export class ProsignupComponent implements OnInit {
       // this.providerModel.ProviderExperience.PastMedicalOrganisation = this.firstFormGroup.value.middleName;
       // this.providerModel.ProviderExperience.StartYear = this.firstFormGroup.value.middleName;
       // this.providerModel.ProviderExperience.EndYear = this.firstFormGroup.value.middleName;
+
       this.spinnerService.show();
       this.providerService.PostProviderInfo(this.appSettingService.getBaseUrl() + 'Account/RegisterProvider', this.providerModel).subscribe(response => {
         if (response.StatusCode == 200) //Success
         {
+          debugger;
           this.spinnerService.hide();
-          this.regProvDiag.openDialog();
+          localStorage.setItem("providerUserId", response.data.ProviderUserId)
+          this.providerService.componentMethodCallSingupPayment.next({ signupFlag: true, password: this.providerModel.Password, providerUserId: response.data.ProviderUserId, phoneNo: this.firstFormGroup.value.phoneNumber1 });
+          //this.regProvDiag.openDialog();
         }
         else if (response.StatusCode == 201) {
           this.spinnerService.hide();
@@ -998,7 +1008,9 @@ export class ProsignupComponent implements OnInit {
         }
 
       })
+      //this.providerService.componentMethodCallSingupPayment.next({ signupFlag: true, providerUserId: '702fe0de-53af-4f5c-b4b4-a90101146e57' });
     }
+    //this.providerService.componentMethodCallSingupPayment.next({ signupFlag: true, providerUserId: '702fe0de-53af-4f5c-b4b4-a90101146e57' });
   }
   appendNewEducation() {
     if (this.AddEducation == false) {
@@ -1151,6 +1163,7 @@ export class ProsignupComponent implements OnInit {
   open() {
     this.regProvDiag.openDialog();
   }
+
   validateFirst() {
     if (this.firstFormGroup.status == "INVALID" || (this.firstFormGroup.value.password !== this.firstFormGroup.value.confirmpassword)) {
       this.validateProvDiag.openDialog();
@@ -1201,25 +1214,35 @@ export class ProsignupComponent implements OnInit {
       })
     }
   }
+
   CloseValidateForm() {
     this.validateProvDiag.closeDialog();
   }
+
   validateBackSecond() {
     this.isvalidate = false;
   }
-  validateSecond() {
 
+  validateSecond() {
     if (this.secondFormGroup.status == "INVALID") {
       this.validateProvSecondFormDiag.openDialog();
     }
   }
+
   CloseValidateSecondForm() {
     this.validateProvSecondFormDiag.closeDialog();
+  }
+
+  validateThird() {
+    if (this.thirdFormGroup.status == "INVALID") {
+      this.validateProvThirdFormDiag.openDialog();
+    }
   }
 
   CloseValidateThirdForm() {
     this.validateProvThirdFormDiag.closeDialog();
   }
+
   validateOnChangeFirst() {
     debugger
 

@@ -34,6 +34,7 @@ import { ProviderFullContractsComponent } from './pages/provider-full-contracts/
 import { DbBannerbackgroundcolourComponent } from './pages/db-bannerbackgroundcolour/db-bannerbackgroundcolour.component';
 import { BlogHelpComponent } from './pages/blog-help/blog-help.component';
 import { SocialmediaComponent } from './pages/socialmedia/socialmedia.component';
+import { MembershipagreementsviewComponent } from './pages/membershipagreementsview/membershipagreementsview.component';
 export const routes: Routes = [
 	{
 		path: '', component: DbmoduleComponent,
@@ -70,7 +71,8 @@ export const routes: Routes = [
 			{ path: 'ProviderFullContracts', component: ProviderFullContractsComponent },
 			{ path: 'dbbannerbackgroundcolour', component: DbBannerbackgroundcolourComponent },
 			{ path: 'bloghelp', component: BlogHelpComponent },
-			{ path: 'socialmedia', component: SocialmediaComponent}
+			{ path: 'socialmedia', component: SocialmediaComponent},
+			{path: 'membershipagreementslist', component:MembershipagreementsviewComponent}
 		],
 	}
 ];

@@ -12,9 +12,7 @@ export class DbsidebarComponent implements OnInit {
 
   isMusLink = false;
   PdfPath: string;
-  isPdfPathDis = false;
   constructor(private router: Router, private providerService: ProviderService, private setting: AppSettingsService) {
-    this.GetMembershipAgreementsPdf();
   }
 
   ngOnInit() {
@@ -40,17 +38,6 @@ export class DbsidebarComponent implements OnInit {
 
   openEHRLink() {
     window.open('https://lightq.co/Login/Login', '_blank');
-  }
-
-  GetMembershipAgreementsPdf() {
-    this.providerService.GetMembershipAgreementsPdf(this.setting.getBaseUrl() + 'StaticPages/GetMembershipAgreementsPdf').subscribe(response => {
-      if (response.data.MembershipAgreementsPdflist.length > 0) {
-        this.isPdfPathDis = true;
-        this.PdfPath = response.data.MembershipAgreementsPdflist[0].PdfPath;
-      } else {
-        this.isPdfPathDis = false;
-      }
-    });
   }
 
 }

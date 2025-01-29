@@ -38,7 +38,7 @@
 			<form #f="ngForm" novalidate name="form" (ngSubmit)="f.form.valid && login(mod)">
 				<div class="lgn-input-bx">
 					<mat-form-field class="example-full-width">
-						<input matInput placeholder="User Name" name="username" [(ngModel)]="mod.username"
+						<input matInput placeholder="Username" name="username" [(ngModel)]="mod.username"
 							#username="ngModel" required>
 					</mat-form-field>
 					<div *ngIf="f.submitted && !username.valid" class="error help-block">Username is required</div>

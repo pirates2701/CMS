@@ -252,6 +252,8 @@ export class StripeData
     StripePlanId?:string;
     UserName?:string;
     CouponCode?:string;
+    TempPassword?: string;
+    PhoneNo?: string;
 }
 export interface BannerColorModel {
     UserId?: string;

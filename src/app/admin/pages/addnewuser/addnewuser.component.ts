@@ -248,7 +248,7 @@ export class AddnewuserComponent implements OnInit {
       licencedAs: this.fb.control(this.providerInfoObj.LicensedAs, Validators.required),
       licencedNumber: [this.providerInfoObj.LicenseNumber, Validators.required],
       supervisor: [this.providerInfoObj.Supervisor],
-      gender: [this.providerInfoObj.Gender, Validators.required],
+      gender: [this.providerInfoObj.Gender],
       npi: [this.providerInfoObj.NPI],
       ein: [this.providerInfoObj.EIN],
       taxId: [this.providerInfoObj.TaxId],

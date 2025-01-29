@@ -1,5 +1,6 @@
 import { Component, OnInit,ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { environment } from '../../../environments/environment.prod';
 @Component({
   selector: 'app-signup-popup',
   templateUrl: './signup-popup.component.html',
@@ -24,7 +25,7 @@ closePopup() {
 }
 
 openImpha(){
-  window.open("http://www.imhpa.org/join-now", "_blank");
+  window.open(environment.webUrl + "prosignup", "_blank");
  // window.location.href="http://www.amha-or.com/";
    this.dialog.closeAll();
 }

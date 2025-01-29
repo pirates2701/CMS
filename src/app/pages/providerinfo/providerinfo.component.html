@@ -17,12 +17,12 @@
 
 				<div class="profile-dp-in">
 					<figure class="old-img" *ngIf="!IsLargeImage">
-						<img src="{{ProviderInfo.PhotoPath}}" alt="{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
-						{{ProviderInfo.Postnominalletters}}" />
+						<!-- <img src="{{ProviderInfo.PhotoPath}}" alt="{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
+						{{ProviderInfo.Postnominalletters}}" /> -->
+						<img src="{{ProviderInfo.PhotoPath}}" />
 					</figure>
 					<figure class="new-img" *ngIf="IsLargeImage">
-						<img src="{{ProviderInfo.PhotoPath}}" alt="{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
-						{{ProviderInfo.Postnominalletters}}" />
+						<img src="{{ProviderInfo.PhotoPath}}" />
 					</figure>
 					<h1>{{ProviderInfo.FirstName}} {{ProviderInfo.MiddleName}} {{ProviderInfo.LastName}}
 						{{ProviderInfo.Postnominalletters}}</h1>
@@ -114,7 +114,9 @@
 									<h6>Telehealth</h6>
 								</div>
 								<div class="pro-cont-body p-a-15">
-									<div class="" *ngFor="let item of Telehealth"><h3>{{item.MasterName}}</h3></div>
+									<div class="" *ngFor="let item of Telehealth">
+										<h3>{{item.MasterName}}</h3>
+									</div>
 								</div>
 							</div>
 							<div class="pro-cont-bx white-bx-shadow mt-3">
@@ -187,7 +189,8 @@
 										<agm-map [latitude]="lat" [longitude]="lng">
 											<agm-marker [latitude]="lat" [longitude]="lng">
 												<agm-info-window>
-													<strong>{{ProviderInfo.FirstName}} {{ProviderInfo.LastName}} - {{label}}</strong>
+													<strong>{{ProviderInfo.FirstName}} {{ProviderInfo.LastName}} -
+														{{label}}</strong>
 												</agm-info-window>
 
 											</agm-marker>
@@ -343,7 +346,8 @@
 											</ul> -->
 									<ul class="pdf-listing" *ngFor="let item of Pdfs">
 										<li>
-											<span><img src="/assets/img/pdf-icon.png" alt="PDF" /> {{item.Pdfname}}</span>
+											<span><img src="/assets/img/pdf-icon.png" alt="PDF" />
+												{{item.Pdfname}}</span>
 											<div class="right-pdf-icon" *ngIf="item.Pdf!=null">
 												<a href="{{item.Pdf}}" target="_blank"><i
 														class="fa fa-download"></i></a>

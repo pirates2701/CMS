@@ -115,7 +115,6 @@ export interface EditGroupPractices {
 }
 
 export interface MembershipAgreementsModel {
-    PdfName?: string;
-    PdfPath?: string;
+    PdfList?: any;
     CreatedById?: string;
 }

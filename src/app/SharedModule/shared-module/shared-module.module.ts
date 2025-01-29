@@ -9,12 +9,13 @@ import{ ShareblogformComponent } from '../../components/shareblogform/shareblogf
 import {MatDialogModule} from "@angular/material";
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatCheckboxModule} from '@angular/material/checkbox';
-import { ReactiveFormsModule  }   from '@angular/forms';
+import { FormsModule, ReactiveFormsModule  }   from '@angular/forms';
 import { MatInputModule} from '@angular/material';
 import { MatButtonModule} from '@angular/material';
 import { ExtralargeDialogComponent } from '../../components/Dialog/extralarge-dialog/extralarge-dialog.component';
 import { PipeTransformComponent } from '../.././components/pipe-transform/pipe-transform.component';
 import { SafeHtmlPipe } from '../../PIpe/safe-html.pipe';
+import { DbmembershipplanComponent } from '../../Provider/dbmodule/pages/dbmembershipplan/dbmembershipplan.component';
 
 @NgModule({
   imports: [
@@ -24,7 +25,8 @@ import { SafeHtmlPipe } from '../../PIpe/safe-html.pipe';
     MatCheckboxModule,
     ReactiveFormsModule,
     MatInputModule,
-    MatButtonModule       
+    MatButtonModule,
+    FormsModule       
   ],
   declarations: [
     smallDialogComponent,
@@ -35,7 +37,9 @@ import { SafeHtmlPipe } from '../../PIpe/safe-html.pipe';
     ShareblogformComponent,
     ExtralargeDialogComponent,
     PipeTransformComponent,
-    SafeHtmlPipe
+    SafeHtmlPipe,
+    DbmembershipplanComponent,
+    
   
   ],
   exports: [
@@ -46,7 +50,9 @@ import { SafeHtmlPipe } from '../../PIpe/safe-html.pipe';
     ShareblogformComponent,
     ExtralargeDialogComponent,
     PipeTransformComponent,
-    SafeHtmlPipe],
+    SafeHtmlPipe,
+    DbmembershipplanComponent
+  ],
     
 })
 export class SharedModuleModule { }

@@ -10,7 +10,6 @@ import { DbfooterComponent } from './shared/dbfooter/dbfooter.component';
 import { DbsidebarComponent } from './shared/dbsidebar/dbsidebar.component';
 import { DbbasicinfoComponent } from './pages/dbbasicinfo/dbbasicinfo.component';
 import { MatSelectModule } from '@angular/material/select';
-import { DbmembershipplanComponent } from './pages/dbmembershipplan/dbmembershipplan.component';
 import { DbblogarticleComponent } from './pages/dbblogarticle/dbblogarticle.component';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { DbAppointmentComponent } from './pages/db-appointment/db-appointment.component';
@@ -57,6 +56,7 @@ import { DbBannerbackgroundcolourComponent } from './pages/db-bannerbackgroundco
 import { MccColorPickerModule } from 'material-community-components';
 import { BlogHelpComponent } from './pages/blog-help/blog-help.component';
 import { SocialmediaComponent } from './pages/socialmedia/socialmedia.component';
+import { MembershipagreementsviewComponent } from './pages/membershipagreementsview/membershipagreementsview.component';
 @NgModule({
   imports: [
     CommonModule,
@@ -96,7 +96,7 @@ import { SocialmediaComponent } from './pages/socialmedia/socialmedia.component'
   ],
   exports: [DbDialogComponent],
 
- declarations: [DbheaderComponent, DbfooterComponent, DbsidebarComponent, DbbasicinfoComponent, DbmoduleComponent, DbmembershipplanComponent, DbblogarticleComponent, DbAppointmentComponent, DbAddressComponent, DbPhotoVideoComponent, DbEducationComponent, DbProblemSkillInsuranceComponent, DbAvailUrgencyComponent, DbResetPasswordComponent, DbmainComponent, DbhelpComponent, DbcontactformComponent, DbBlogfulldetailComponent, DbEhrComponent, DbViewMyPageComponent, DbDialogComponent, DbAnnouncementsComponent, DbInsuranceComponent, DbstaticpageComponent, DbFinancesComponent, DbuploadpdfComponent, DbusernamepasswordComponent, MusdashboardComponent, CreatenewsiteComponent, ProviderFullAnnouncementsComponent, DbContractsAndHipaaassurancesComponent, ProviderFullContractsComponent, ImportantNoteComponent, DbBannerbackgroundcolourComponent, BlogHelpComponent, SocialmediaComponent],
+ declarations: [DbheaderComponent, DbfooterComponent, DbsidebarComponent, DbbasicinfoComponent, DbmoduleComponent, DbblogarticleComponent, DbAppointmentComponent, DbAddressComponent, DbPhotoVideoComponent, DbEducationComponent, DbProblemSkillInsuranceComponent, DbAvailUrgencyComponent, DbResetPasswordComponent, DbmainComponent, DbhelpComponent, DbcontactformComponent, DbBlogfulldetailComponent, DbEhrComponent, DbViewMyPageComponent, DbDialogComponent, DbAnnouncementsComponent, DbInsuranceComponent, DbstaticpageComponent, DbFinancesComponent, DbuploadpdfComponent, DbusernamepasswordComponent, MusdashboardComponent, CreatenewsiteComponent, ProviderFullAnnouncementsComponent, DbContractsAndHipaaassurancesComponent, ProviderFullContractsComponent, ImportantNoteComponent, DbBannerbackgroundcolourComponent, BlogHelpComponent, SocialmediaComponent, MembershipagreementsviewComponent],
   providers: [
     { provide: MatDialogRef, useValue: { close: (dialogResult: any) => { } } },
     { provide: MAT_DIALOG_DATA, useValue: [] },

@@ -11,7 +11,7 @@ import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ProviderService } from '../../../../Services/Provider.Service';
-import { ShareblogformComponent} from '../../../../components/shareblogform/shareblogform.component';
+import { ShareblogformComponent } from '../../../../components/shareblogform/shareblogform.component';
 import { ProviderModelForGettingInfo } from '../../../../Models/ConsumerModel';
 import { AdminService } from '../../../../Services/AdminService';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -22,8 +22,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class DbViewMyPageComponent implements OnInit {
   providerUserId = localStorage.getItem("providerUserId");
- @ViewChild('verfiedInfoDialog') verifyDia: DbDialogComponent;
-//  @ViewChild('sendToFriend') sendToFriendDialog: SendToFriendDialogComponent;
+  @ViewChild('verfiedInfoDialog') verifyDia: DbDialogComponent;
+  //  @ViewChild('sendToFriend') sendToFriendDialog: SendToFriendDialogComponent;
   lat: number = 51.678418;
   lng: number = 7.809007;
   ProviderInfo: any = {};
@@ -40,55 +40,53 @@ export class DbViewMyPageComponent implements OnInit {
   p: number;
   // declare var 
   $: any;
-  sendtofriendId:any;
-  Id:any;
+  sendtofriendId: any;
+  Id: any;
   sendToForm: FormGroup;
   hideProviderInfoForPrint: boolean;
   CurrentLoginAvailiabilityDays: any[];
   CurrentLoginAvailiabilityHours = [];
-  LicensedAs=[];
-  Problems=[];
-  currentProviderVideo:any;
-  Telehealth=[];
-  telehealthvalue=false;
-  EduInfo=[];
-  ExpInfo=[];
-  currentProviderPdf:string;
-  Pdfname:any;
-  TypeOfAgeCatg=[];
-  Scheduling=[];
-  CurrentLoginSchedulling=[];
-  CurrentCards=[];
+  LicensedAs = [];
+  Problems = [];
+  currentProviderVideo: any;
+  Telehealth = [];
+  telehealthvalue = false;
+  EduInfo = [];
+  ExpInfo = [];
+  currentProviderPdf: string;
+  Pdfname: any;
+  TypeOfAgeCatg = [];
+  Scheduling = [];
+  CurrentLoginSchedulling = [];
+  CurrentCards = [];
   checkedSchedule: any[];
-  flag:boolean;
-  NoOfWeeks:any;
-  ProviderModelForGettingInfo:ProviderModelForGettingInfo;
-  url:any;
-  MinAvgFee:any=0;
-  MaxAvgFee:any=0;
+  flag: boolean;
+  NoOfWeeks: any;
+  ProviderModelForGettingInfo: ProviderModelForGettingInfo;
+  url: any;
+  MinAvgFee: any = 0;
+  MaxAvgFee: any = 0;
   SlidingScale: boolean;
   OutOfNetworkFA: boolean;
-  Pdfs=[];
+  Pdfs = [];
   @ViewChild('sendToFriend') sendToFriendDialog: ShareblogformComponent;
-  PID=localStorage.getItem("providerUserId");
-  appointment:string;
-  PublicEmail:string;
+  PID = localStorage.getItem("providerUserId");
+  appointment: string;
+  PublicEmail: string;
   IsLargeImage: boolean;
   bannerColour: string;
-  constructor(private ConsumerService: ConsumerService,private adminService: AdminService, private setting: AppSettingsService, private route: ActivatedRoute, private commonservice: CommonService, private router: Router,
-    private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService,private fb: FormBuilder, private providerService: ProviderService,private _DomSanitizer: DomSanitizer) {
+  constructor(private ConsumerService: ConsumerService, private adminService: AdminService, private setting: AppSettingsService, private route: ActivatedRoute, private commonservice: CommonService, private router: Router,
+    private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private fb: FormBuilder, private providerService: ProviderService, private _DomSanitizer: DomSanitizer) {
     // this.commonservice.getProviderId().subscribe(
     //   data => {
-      this.spinnerService.show();
+    this.spinnerService.show();
+    this.ProviderModelForGettingInfo = {
+      Id: null,
+      URL: null
+    }
+    this.ProviderModelForGettingInfo.Id = localStorage.getItem("providerUserId");
 
-      this.ProviderModelForGettingInfo = {
-        Id : null,
-        URL : null
-      }
-      this.ProviderModelForGettingInfo.Id = localStorage.getItem("providerUserId");
 
-
-   
     // });
 
     this.providerService.GetCurrentloginProviderHoursDays(this.setting.getBaseUrl() + 'GetAvailableDaysHoursForInfo?providerUserId=' + localStorage.getItem("providerUserId")).subscribe(response => {
@@ -121,163 +119,152 @@ export class DbViewMyPageComponent implements OnInit {
           DaysId: element.AvailabilityDaysId
         });
       });
-      
+
     });
     this.Get();
     this.initialize();
   }
-  GetProviderInfo()
-  {
+  GetProviderInfo() {
+    debugger
     this.ConsumerService.GetProviderInfo(this.setting.getBaseUrl() + 'ConsumerHome/GetPrvidersInfo', this.ProviderModelForGettingInfo).subscribe(response => {
       debugger;
-       this.ProviderInfo = response.data.ProviderFulInformation[0];
-       this.EduInfo=response.data.GetProviderEducationModel;
-       this.ExpInfo=response.data.ProviderExperienceModel;
-       this.url=response.data.ProviderFulInformation[0].URL;
-       localStorage.setItem("URL",this.url);
-       this.Pdfs=response.data.Pdflist;
-       if(response.data.ProviderFulInformation[0]!=null)
-       {
-       this.MinAvgFee=response.data.ProviderFulInformation[0].MinAvgFee;
-       this.MaxAvgFee=response.data.ProviderFulInformation[0].MaxAvgFee;
-       this.SlidingScale=response.data.ProviderFulInformation[0].SlidingScale;
-       this.OutOfNetworkFA=response.data.ProviderFulInformation[0].OutOfNetworkFA;
-       this.PublicEmail=response.data.ProviderFulInformation[0].PublicEmail;
-       this.IsLargeImage=response.data.ProviderFulInformation[0].IsLargeImage;
-       this.bannerColour=response.data.ProviderFulInformation[0].BannerColour;
-       }
- 
-       this.ProviderInfo.PhotoPath = this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].PhotoPath;
-       if(response.data.ProviderFulInformation[0].VideoPath!=null &&response.data.ProviderFulInformation[0].VideoPath!="" ){
-         // this.currentProviderVideo= this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].VideoPath;
-         this.currentProviderVideo=this._DomSanitizer.bypassSecurityTrustHtml(response.data.ProviderFulInformation[0].VideoPath);
-    
-       }else{
-         this.currentProviderVideo=null;
-       }
-       this.currentProviderPdf=this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].PdfPath;
-       if(response.data.ProviderFulInformation[0].PdfPath!=null)
-       {
-       this.Pdfname=response.data.ProviderFulInformation[0].Pdfname;
-       }
-       else
-       {
-         this.Pdfname="Pdf";
-       }
-       if(response.data.ProviderFulInformation[0].NoOfWeeks==11)
-       {
-       this.NoOfWeeks="more than 10";
-       }
-       else
-       {
-       this.NoOfWeeks=response.data.ProviderFulInformation[0].NoOfWeeks;
-       }
-       if (response.data.ProviderFulInformation) {
-         response.data.ProviderFulInformation.forEach(element => {
-           
-           this.ReccData = response.data.ProviderFulInformation;
-           this.SearchTagResult.push({
-             TypeCode: element.TypeCode,
-             TypeName: element.TypeName,
-             MasterName: element.MasterName,
-             MasterCode: element.MasterCode,
-             //Degree:element.Degree
-           });
-           if (element.TypeCode == MasterTags.Speciality) {
-             this.Speciality.push(element);
- 
-           }
-           if (element.TypeCode == MasterTags.Insurance) {
-             this.Insurance.push(element);
-           }
-           if (element.TypeCode == MasterTags.Skills) {
-             this.Skills.push(element);
-           }
-           if(element.TypeCode==MasterTags.LicensedAs)
-           {  
-             this.LicensedAs.push(element);
-           }
-           // if(element.TypeCode==MasterTags.Problems)
-           // {
-           //   this.Problems.push(element);
-           // }
-           if(element.TypeCode==MasterTags.CommonProblems || element.TypeCode==MasterTags.UncommonProblems|| element.TypeCode==MasterTags.SocialProblems)
-           {
-             this.Problems.push(element);
-           }
-           if(element.TypeCode==MasterTags.Telehealth)
-           {
-             this.Telehealth.push(element);
-             this.telehealthvalue=true;
-           }
-           if(element.TypeCode==MasterTags.Age)
-           {
-             this.TypeOfAgeCatg.push(element);
-           }
-           if(element.TypeCode==MasterTags.Scheduling)
-           {
-             this.CurrentLoginSchedulling.push(element);
-           }
-           if(element.TypeCode==MasterTags.Cards)
-           {
-             this.CurrentCards.push(element);
-           }
-           this.InstituteName.push(element);
-           response.data.BlogData.forEach(element => {
-             this.BlogseData = response.data.BlogData;
-             this.BlogsResult.push(element);
- 
-           })
-           //  this.ProvDegree.push(Degree);
-         });
-         
-       }
-       this.checkedSchedule = [];
-       this.flag=false;
-       this.Scheduling.forEach(item => {
-         var checked = this.CurrentLoginSchedulling.findIndex(x => x.MasterCode == item.MasterCode);
-         this.checkedSchedule.push({
-           MasterCode: item.MasterCode,
-           MasterName: item.MasterName,
-           TypeCode: item.TypeCode,
-           TypeName: item.TypeName,
-           Status: checked != -1 ? "Checked" : "Unchecked"
-         })
-       });
-       // this.checkedSchedule.forEach(item => {
-       //   debugger;
-       //   if(item.MasterCode!=631){
- 
-       //     if(item.Status=="Checked"){
-       //       this.flag=true;
-       //     }
-       //   }
-       // });
-       this.CurrentLoginSchedulling.forEach(item => {
-         if(item.MasterCode==450||item.MasterCode==453||item.MasterCode==454||item.MasterCode==586){
-           this.flag=true;
-         }
-       });
-       // var obj = {
-       //   a : element.Id        
-       // };
-       // response.data.MasterData.forEach(element => {
-       //   this.MasterTagseData = response.data.MasterData;
-       //   this.MasterTagResult.push({
-       //     TypeCode: element.TypeCode,
-       //     TypeName: element.TypeName,
-       //     MasterName: element.MasterName,
-       //     MasterCode: element.MasterCode
-       //   })
-       //   if (element.TypeCode == 1) {
-       //     this.ProblemList.push(element);
-       //   }
-       //   if (element.TypeCode == 8) {
-       //     this.Insurance.push(element);
-       //   }
-       // })
-       this.spinnerService.hide();
-     });
+      this.ProviderInfo = response.data.ProviderFulInformation[0];
+      this.EduInfo = response.data.GetProviderEducationModel;
+      this.ExpInfo = response.data.ProviderExperienceModel;
+      this.url = response.data.ProviderFulInformation[0].URL;
+      localStorage.setItem("URL", this.url);
+      this.Pdfs = response.data.Pdflist;
+      if (response.data.ProviderFulInformation[0] != null) {
+        this.MinAvgFee = response.data.ProviderFulInformation[0].MinAvgFee;
+        this.MaxAvgFee = response.data.ProviderFulInformation[0].MaxAvgFee;
+        this.SlidingScale = response.data.ProviderFulInformation[0].SlidingScale;
+        this.OutOfNetworkFA = response.data.ProviderFulInformation[0].OutOfNetworkFA;
+        this.PublicEmail = response.data.ProviderFulInformation[0].PublicEmail;
+        this.IsLargeImage = response.data.ProviderFulInformation[0].IsLargeImage;
+        this.bannerColour = response.data.ProviderFulInformation[0].BannerColour;
+      }
+
+      this.ProviderInfo.PhotoPath = this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].PhotoPath;
+      if (response.data.ProviderFulInformation[0].VideoPath != null && response.data.ProviderFulInformation[0].VideoPath != "") {
+        // this.currentProviderVideo= this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].VideoPath;
+        this.currentProviderVideo = this._DomSanitizer.bypassSecurityTrustHtml(response.data.ProviderFulInformation[0].VideoPath);
+
+      } else {
+        this.currentProviderVideo = null;
+      }
+      this.currentProviderPdf = this.setting.getImageUrl() + "/" + response.data.ProviderFulInformation[0].PdfPath;
+      if (response.data.ProviderFulInformation[0].PdfPath != null) {
+        this.Pdfname = response.data.ProviderFulInformation[0].Pdfname;
+      }
+      else {
+        this.Pdfname = "Pdf";
+      }
+      if (response.data.ProviderFulInformation[0].NoOfWeeks == 11) {
+        this.NoOfWeeks = "more than 10";
+      }
+      else {
+        this.NoOfWeeks = response.data.ProviderFulInformation[0].NoOfWeeks;
+      }
+      if (response.data.ProviderFulInformation) {
+        response.data.ProviderFulInformation.forEach(element => {
+
+          this.ReccData = response.data.ProviderFulInformation;
+          this.SearchTagResult.push({
+            TypeCode: element.TypeCode,
+            TypeName: element.TypeName,
+            MasterName: element.MasterName,
+            MasterCode: element.MasterCode,
+            //Degree:element.Degree
+          });
+          if (element.TypeCode == MasterTags.Speciality) {
+            this.Speciality.push(element);
+
+          }
+          if (element.TypeCode == MasterTags.Insurance) {
+            this.Insurance.push(element);
+          }
+          if (element.TypeCode == MasterTags.Skills) {
+            this.Skills.push(element);
+          }
+          if (element.TypeCode == MasterTags.LicensedAs) {
+            this.LicensedAs.push(element);
+          }
+          // if(element.TypeCode==MasterTags.Problems)
+          // {
+          //   this.Problems.push(element);
+          // }
+          if (element.TypeCode == MasterTags.CommonProblems || element.TypeCode == MasterTags.UncommonProblems || element.TypeCode == MasterTags.SocialProblems) {
+            this.Problems.push(element);
+          }
+          if (element.TypeCode == MasterTags.Telehealth) {
+            this.Telehealth.push(element);
+            this.telehealthvalue = true;
+          }
+          if (element.TypeCode == MasterTags.Age) {
+            this.TypeOfAgeCatg.push(element);
+          }
+          if (element.TypeCode == MasterTags.Scheduling) {
+            this.CurrentLoginSchedulling.push(element);
+          }
+          if (element.TypeCode == MasterTags.Cards) {
+            this.CurrentCards.push(element);
+          }
+          this.InstituteName.push(element);
+          response.data.BlogData.forEach(element => {
+            this.BlogseData = response.data.BlogData;
+            this.BlogsResult.push(element);
+
+          })
+          //  this.ProvDegree.push(Degree);
+        });
+
+      }
+      this.checkedSchedule = [];
+      this.flag = false;
+      this.Scheduling.forEach(item => {
+        var checked = this.CurrentLoginSchedulling.findIndex(x => x.MasterCode == item.MasterCode);
+        this.checkedSchedule.push({
+          MasterCode: item.MasterCode,
+          MasterName: item.MasterName,
+          TypeCode: item.TypeCode,
+          TypeName: item.TypeName,
+          Status: checked != -1 ? "Checked" : "Unchecked"
+        })
+      });
+      // this.checkedSchedule.forEach(item => {
+      //   debugger;
+      //   if(item.MasterCode!=631){
+
+      //     if(item.Status=="Checked"){
+      //       this.flag=true;
+      //     }
+      //   }
+      // });
+      this.CurrentLoginSchedulling.forEach(item => {
+        if (item.MasterCode == 450 || item.MasterCode == 453 || item.MasterCode == 454 || item.MasterCode == 586) {
+          this.flag = true;
+        }
+      });
+      // var obj = {
+      //   a : element.Id        
+      // };
+      // response.data.MasterData.forEach(element => {
+      //   this.MasterTagseData = response.data.MasterData;
+      //   this.MasterTagResult.push({
+      //     TypeCode: element.TypeCode,
+      //     TypeName: element.TypeName,
+      //     MasterName: element.MasterName,
+      //     MasterCode: element.MasterCode
+      //   })
+      //   if (element.TypeCode == 1) {
+      //     this.ProblemList.push(element);
+      //   }
+      //   if (element.TypeCode == 8) {
+      //     this.Insurance.push(element);
+      //   }
+      // })
+      this.spinnerService.hide();
+    });
   }
   ngOnInit() {
   }
@@ -340,21 +327,20 @@ export class DbViewMyPageComponent implements OnInit {
   //    var AppointmentUrl=window.location.origin+'/#/SimplyBookAppointment';
   //    window.open(AppointmentUrl, "_blank");
   // }
-  SimplyBookAppointment()
-  {
+  SimplyBookAppointment() {
     //this.router.navigate(['/SimplyBookAppointment']);
     // window.location.reload();
-    localStorage.setItem("CodeInj",this.appointment);
-     var AppointmentUrl=window.location.origin+'/#/SimplyBookAppointment';
-     window.open(AppointmentUrl, "_blank");
+    localStorage.setItem("CodeInj", this.appointment);
+    var AppointmentUrl = window.location.origin + '/#/SimplyBookAppointment';
+    window.open(AppointmentUrl, "_blank");
   }
   Get() {
     this.adminService.GetAppointment(this.setting.getBaseUrl() + 'AdminUser/GetAppointment?ProviderUserID=' + this.PID).subscribe(response => {
-       
+
       if (response.Boolean = true) {
-        this.appointment=response.data.AppointmentCode;
-        var iframeSrc="https://app.acuityscheduling.com/schedule.php?owner=14075985&calendarID=" +this.appointment;
-        localStorage.setItem("CalenderID",this.appointment);
+        this.appointment = response.data.AppointmentCode;
+        var iframeSrc = "https://app.acuityscheduling.com/schedule.php?owner=14075985&calendarID=" + this.appointment;
+        localStorage.setItem("CalenderID", this.appointment);
         //localStorage.setItem("CalenderID",iframeSrc);
         //this.spinnerService.hide();
       }

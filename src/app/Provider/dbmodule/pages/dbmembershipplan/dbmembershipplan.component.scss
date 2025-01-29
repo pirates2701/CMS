@@ -1,3 +1,4 @@
+@import "../../../../../assets/sass/custom-variables.scss";
 
 .strip-method-img{cursor: pointer;
 border: 2px solid #2daae1;
@@ -38,6 +39,40 @@ margin: 0 auto;}
 :host ::ng-deep .dbmemberplan-bx{
     h2 .price-line-through{text-decoration: line-through;font-size: 30px;color: #949494;}
 }
+.dbmemberplan-in .col-sm-4{ margin-bottom: 30px;}
 @media all and (max-width:768px){
     .dbmemberplan-in .col-sm-4{ margin-bottom: 15px;}
+}
+
+
+
+
+:host ::ng-deep .dbmemberplan-bx{position: relative; padding: 25px 25px 48px 25px; min-height: 725px; text-align: center; 
+	h3{font-size: $font-size-level1 + 2px;border-bottom: 1px solid $border-color2;padding-bottom: 25px; margin-bottom: 15px;}
+	h2{color: $primary-color;font-size:$font-size-level6 + 8px;margin-top:0px;}
+	.pro-btn1{width: 100%;padding: 10px 5px;}
+	small{font-size: $font-size-body;position: relative;top: -5px;display: inline-block; margin-bottom: 5px;}
+	.dbmember-ftr{ margin-top: 20px;padding-top: 15px; border-top:1px solid $border-color2;
+		h6{font-size: $font-size-body;}
+		ul{margin-top: 0px;text-align: left;}
+		li{margin-top: 6px;position: relative; padding-left: 25px;
+		&::before{position:absolute; content: "\f00C";color:$green-color;font-size:$font-size-level1; position: absolute;left: 0;font-family:fontawesome;}
+		&.nt-avail{color: $light-pera-color;
+			&::before{display:none;}
+		}
+		}
+	}
+	.blog-bx-bot-btn{position: absolute;left: 0;bottom: 0; border-top: 1px solid #ccc; font-size: 0;display: inline-block; width: 100%;
+		ul{display: inline-block; width: 100%;}
+		li {font-size:$font-size-body + 4px;float: left;vertical-align: middle;width: 33.31%;padding: 6px;text-align: center;cursor: pointer;
+			&:hover{background: $light-bg-color;}
+			&.active{color: $green-color;}
+		}
+		@include breakpoint(mobile){float: left;}
+		&.blog-bx-bot-btn2{
+			li{width: 50%;}
+		}
+	}
+	
+	@include breakpoint(mobile){min-height: inherit;}
 }

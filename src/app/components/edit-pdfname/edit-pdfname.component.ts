@@ -19,6 +19,7 @@ export class EditPdfnameComponent implements OnInit {
   pdfRowId: string;
   Pdfname: string;
   isMemberShipAgreements = false;
+  placeholderName = 'Edit PDF Name';
   constructor(private providerService: ProviderService, private fb: FormBuilder, public dialogRef: MatDialogRef<EditPdfnameComponent>, @Inject(MAT_DIALOG_DATA) public data: any, private setting: AppSettingsService, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService) {
     this.pdfRowId = data.pdfdetails.PdfId;
     this.Pdfname = data.pdfdetails.PdfName.replace(/\.[^/.]+$/, "");

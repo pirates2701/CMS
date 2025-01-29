@@ -9,7 +9,7 @@
           <div class="pro-cont-body p-a-15">
             <div class="row">
               <div class="col-sm-2">
-                <mat-form-field>
+                <mat-form-field class="required-field">
                   <input matInput placeholder="First name" formControlName="firstName" maxlength="20" name="firstName">
                 </mat-form-field>
               </div>
@@ -26,13 +26,13 @@
               </div>
               <div class="col-sm-3">
                 <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Letters, i.e. MA, LPC" maxlength="20"
-                    formControlName="Postnominalletters">
+                  <input matInput placeholder="Letters, i.e. LPC" maxlength="20" formControlName="Postnominalletters">
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
                 <mat-form-field>
-                  <mat-select placeholder="Licensed as" name="licencedAs" formControlName="licencedAs" (selectionChange)="addRemoveValidation($event)">
+                  <mat-select placeholder="License/Status" name="licencedAs" formControlName="licencedAs"
+                    (selectionChange)="addRemoveValidation($event)">
                     <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
                       {{lic.MasterName}}
                     </mat-option>
@@ -118,7 +118,8 @@
                 <textarea matInput placeholder="About" name="about" maxlength="2500" formControlName="about"></textarea>
                 </mat-form-field> -->
                 <div class="abt-lbl">In the text box below tell the reader about you, your experience, history, your
-                  training, how you work with people, etc...</div>
+                  training, how you work with people, etc... If you are pre-licensed in a discipline, please add your
+                  Supervision information and Supervisor/s information in the bottom of the text box.</div>
                 <mat-form-field>
                   <textarea matInput [froalaEditor]="options" name="about" formControlName="about"></textarea>
                 </mat-form-field>
@@ -184,12 +185,12 @@
             <div class="row">
               <div class="col-sm-3">
                 <mat-form-field class="example-full-width ">
-                  <input matInput placeholder="Enter UserName" name="username" type="text" maxlength="30"
+                  <input matInput placeholder="Enter Username" name="username" type="text" maxlength="30"
                     formControlName="userName">
-                    <mat-error>
-                      Username is required
-                      <!-- Username must be at least 6 alphanumeric characters -->
-                    </mat-error>
+                  <mat-error>
+                    Username is required
+                    <!-- Username must be at least 6 alphanumeric characters -->
+                  </mat-error>
                 </mat-form-field>
               </div>
             </div>
@@ -197,7 +198,8 @@
               <div class="col-sm-3">
                 <mat-form-field class="example-full-width ">
                   <input matInput placeholder="Enter Password " (change)="somethingChanged()"
-                    [type]="hideP1 ? 'password' : 'text'" maxlength="20" minlength="8" formControlName="password">
+                    autocomplete="new-password" [type]="hideP1 ? 'password' : 'text'" maxlength="20" minlength="8"
+                    formControlName="password">
                   <mat-icon matSuffix (click)="hideP1 = !hideP1" style="cursor:pointer">{{hideP1 ? 'visibility' :
                     'visibility_off'}}</mat-icon>
                   <mat-error *ngIf="addUserForm.get('password').hasError('required')">

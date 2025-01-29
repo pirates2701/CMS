@@ -31,6 +31,8 @@ export class MembershipagreementsComponent implements OnInit {
   PdfEditName: any;
   EditPdfId: any;
   AdminUserId = localStorage.getItem("LoginUserId");
+  fileExtension: string;
+  pdfFileList: any = [];
 
   constructor(private dialog: MatDialog, private setting: AppSettingsService, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService, private providerService: ProviderService, private router: Router, private route: ActivatedRoute) {
     this.spinnerService.show();
@@ -43,26 +45,42 @@ export class MembershipagreementsComponent implements OnInit {
   fileChangeEventPdf(event: any): void {
     this.index = 0;
     //event.target.files.length
+    debugger
     let count = this.Pdflist.length + event.target.files.length;
-
-    if (count <= 1) {
-      if (event.target.value.indexOf("pdf") > 0) {
-        this.files = event.target.files;
-        this.renderFiles(this.index);
-      }
-      else {
-        this.toasterService.error('Please Select a Pdf File !');
-      }
+    if (count <= 100) {
+      this.files = event.target.files;
+      this.renderFiles(this.index);
+      // for (var i = 0; i < event.target.files.length; i++) {
+      //   if (event.target.files[i].name.indexOf("pdf") > 0) {
+      //     this.files = event.target.files;
+      //     this.fileExtension = 'pdf';
+      //     this.renderFiles(this.index);
+      //   }
+      //   else if (event.target.files[i].name.indexOf("docx") > 0) {
+      //     this.files = event.target.files;
+      //     this.fileExtension = 'docx';
+      //     this.renderFiles(this.index);
+      //   }
+      //   else {
+      //     this.toasterService.error('Please Select a Pdf or Word File !');
+      //   }
+      // }
     }
     else {
-      this.toasterService.error('Maximum 1 Pdfs can be uploaded!!!');
+      this.toasterService.error('Maximum 100 documents can be uploaded!!!');
     }
   }
 
   renderFiles(index) {
+    debugger
     if (this.files[index] != null) {
       this.file = this.files[index];
       this.Pdfname = this.files[index].name;
+      if (this.file.name.indexOf("pdf") > 0) {
+        this.fileExtension = 'pdf';
+      } else if (this.file.name.indexOf("docx") > 0) {
+        this.fileExtension = 'docx';
+      }
       var reader = new FileReader();
       reader.onload = this._handleReaderPdfLoaded.bind(this);
       reader.readAsBinaryString(this.file);
@@ -76,7 +94,7 @@ export class MembershipagreementsComponent implements OnInit {
     var binaryString = readerEvt.target.result;
     let pdf = btoa(binaryString);
     this.PdfPath = pdf;
-    //this.Pdflist.push({ PdfName: this.Pdfname, PdfPath: pdf, isNew: true });
+    this.pdfFileList.push({ PdfName: this.Pdfname, PdfPath: pdf, FileExtension: this.fileExtension });
     this.index++;
     this.renderFiles(this.index);
   }
@@ -92,15 +110,15 @@ export class MembershipagreementsComponent implements OnInit {
   }
 
   SaveMembershipAgreementsPdf() {
+    debugger
     this.membershipAgreementsModel = {};
     this.membershipAgreementsModel.CreatedById = this.AdminUserId;
-    this.membershipAgreementsModel.PdfName = this.Pdfname;
-    this.membershipAgreementsModel.PdfPath = this.PdfPath;
+    this.membershipAgreementsModel.PdfList = this.pdfFileList;
     this.spinnerService.show();
     this.providerService.SaveMembershipAgreementsPdf(this.setting.getBaseUrl() + 'StaticPages/SaveMembershipAgreementsPdf', this.membershipAgreementsModel).subscribe(response => {
       if (response.StatusCode == 200) {
         this.GetMembershipAgreementsPdf();
-        this.toasterService.success('Pdf Uploaded Successfully');
+        this.toasterService.success('Document Uploaded Successfully');
       }
       else {
         this.spinnerService.hide();
@@ -112,6 +130,15 @@ export class MembershipagreementsComponent implements OnInit {
   DeletePdf(id) {
     this.DeletePdfId = id;
     this.diagLoginDelete.openDialog();
+  }
+
+  downloadPDF(filePath: string, fileName: string) {
+    //const linkSource = 'data:application/pdf;base64,' + base64String;
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = filePath;
+    downloadLink.download = fileName;
+    downloadLink.click();
   }
 
   EditPdfName(id, pdfeditname) {

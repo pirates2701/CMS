@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="pro-signup-bx white-bx-shadow">
+      <div class="pro-comn-hdr">
+        <h6>Membership agreements and information</h6>
+      </div>
+      <div class="userProfileBlock">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="pdf-uploader">
+              <ul class="pdf-listing">
+                <li *ngFor="let item of Pdflist; let i = index">
+                  <span class="pdf-number">{{i+1}}.</span>
+                  <!-- <span><img src="/assets/img/pdf-icon.png" alt="" /> {{item.PdfName}}</span> -->
+                  <span> {{item.PdfName}}</span>
+                  <div class="right-pdf-icon">
+                    <a href="{{item.PdfPath}}" target="_blank"><i class="fa fa-download"></i></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pro-cont-body p-a-15">
+        <div class="row">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
