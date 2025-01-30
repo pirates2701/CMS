@@ -20,7 +20,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-2">
-                <mat-form-field class="example-full-width">
+                <mat-form-field class="example-full-width required-field">
                   <input matInput placeholder="Last Name" name="lastName" maxlength="20" formControlName="lastName">
                 </mat-form-field>
               </div>
@@ -30,7 +30,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field>
+                <mat-form-field class="required-field">
                   <mat-select placeholder="License/Status" name="licencedAs" formControlName="licencedAs"
                     (selectionChange)="addRemoveValidation($event)">
                     <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
@@ -41,8 +41,8 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-sm-2">
-                <mat-form-field class="example-full-width">
+              <div class="col-sm-3">
+                <mat-form-field class="example-full-width" [ngClass]="{'required-field' : isLicenseNumberRequired}">
                   <input matInput placeholder="{{licenseNumberPlacehloder}}" name="licencedNumber" maxlength="20"
                     formControlName="licencedNumber">
                 </mat-form-field>
@@ -62,7 +62,7 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-              <div class="col-sm-3">
+              <div class="col-sm-2">
                 <mat-form-field class="example-full-width">
                   <input matInput placeholder="npi" name="npi" maxlength="20" formControlName="npi">
                 </mat-form-field>
@@ -80,7 +80,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field class="example-full-width">
+                <mat-form-field class="example-full-width required-field">
                   <input matInput placeholder="Your Private Email" name="email" formControlName="email">
                   <mat-error
                     *ngIf="addUserForm.get('email').hasError('email') && !addUserForm.get('email').hasError('required')">
@@ -95,7 +95,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field>
+                <mat-form-field class="required-field">
                   <mat-select placeholder="Language" name="language" formControlName="language">
                     <mat-option *ngFor="let lang of Language" [value]="lang.MasterName">
                       {{lang.MasterName}}

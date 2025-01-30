@@ -44,6 +44,6 @@ agm-map {
     margin-top: 0;
   }
 }
-@media all and (max-width:360px){
-  .home-page-options-bx{left: 0;}
+@media all and (max-width:576px){
+  .home-page-options-bx{left: 0; max-width: 330px; margin: 10px auto;}
 }

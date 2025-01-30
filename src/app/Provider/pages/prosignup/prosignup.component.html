@@ -42,8 +42,8 @@
 												</div>
 												<div class="col-sm-2">
 													<mat-form-field class="example-full-width">
-														<input matInput placeholder="Letters, i.e. LPC"
-															maxlength="20" formControlName="Postnominalletters">
+														<input matInput placeholder="Letters, i.e. LPC" maxlength="20"
+															formControlName="Postnominalletters">
 													</mat-form-field>
 												</div>
 												<div class="col-sm-3">
@@ -931,7 +931,7 @@
 															'visibility_off'}}</mat-icon>
 														<mat-error
 															*ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">
-															password not match
+															Password not match
 														</mat-error>
 													</mat-form-field>
 												</div>
@@ -1306,17 +1306,22 @@
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.phoneNumber1==""' class="">Phone Number is required
 			</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.ein==""' class="">EIN is required</h6> -->
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.email==""' class="">Email is required</h6>
-			<h6 style="color:red;" *ngIf="firstFormGroup.get('email').hasError('email')" class="">Enter a valid Email
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.email==""' class="">Email address is required</h6>
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('email').hasError('email')" class="">Enter valid email
+				address
 			</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.language==""' class="">Language is required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.PublicEmail==""' class="">Public Email is required</h6>
-			<h6 style="color:red;" *ngIf="firstFormGroup.get('PublicEmail').hasError('email')" class="">Enter a
-				valid Public Email
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.PublicEmail==""' class="">Public email address is
+				required
 			</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.ListservEmail==""' class="">Listserv Email is required</h6>
-			<h6 style="color:red;" *ngIf="firstFormGroup.get('ListservEmail').hasError('email')" class="">Enter a
-				valid Listserv Email
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('PublicEmail').hasError('email')" class="">Enter
+				valid public email address
+			</h6>
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.ListservEmail==""' class="">Listserv email address
+				is
+				required</h6>
+			<h6 style="color:red;" *ngIf="firstFormGroup.get('ListservEmail').hasError('email')" class="">Enter
+				valid listserv email address
 			</h6>
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.gender==""' class="">Gender is required</h6> -->
 			<!-- <h6 style="color:red;" *ngIf='this.firstFormGroup.value.about==""' class="">About is required</h6> -->
@@ -1327,7 +1332,7 @@
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.zip1==""' class="">Zip is required</h6>
 			<h6 style="color:red;" *ngIf='this.firstFormGroup.controls.password.invalid==true' class="">Password is
 				required</h6>
-			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.confirmpassword==""' class="">confirm password is
+			<h6 style="color:red;" *ngIf='this.firstFormGroup.value.confirmpassword==""' class="">Confirm Password is
 				required</h6>
 			<h6 style="color:red;" class=""
 				*ngIf="this.firstFormGroup.value.password!=this.firstFormGroup.value.confirmpassword">Password not match

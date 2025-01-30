@@ -34,7 +34,8 @@ export class DbbasicinfoComponent implements OnInit {
   languagetest = [];
   GenderTypeCode: any = [];
   LanguageCode: any = [];
-  licenseNumberPlacehloder = 'License Number *';
+  licenseNumberPlacehloder = 'License Number';
+  isLicenseNumberRequired = false;
   options =
     {
       placeholder: "Edit Me",
@@ -263,12 +264,14 @@ export class DbbasicinfoComponent implements OnInit {
       result = masterName.value.includes("Associate");
     }
     if (result) {
+      this.isLicenseNumberRequired = false;
       this.licenseNumberPlacehloder = 'Associate License Number';
       this.basicInfo.controls["licencedNumber"].setErrors(null);
       this.basicInfo.controls["licencedNumber"].clearValidators();
       this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
     } else {
-      this.licenseNumberPlacehloder = 'License Number *';
+      this.isLicenseNumberRequired = true;
+      this.licenseNumberPlacehloder = 'License Number';
       this.basicInfo.controls["licencedNumber"].setValidators(Validators.required);
       this.basicInfo.controls["licencedNumber"].updateValueAndValidity();
     }

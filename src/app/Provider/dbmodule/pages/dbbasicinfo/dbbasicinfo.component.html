@@ -9,8 +9,8 @@
           <div class="pro-cont-body p-a-15">
             <div class="row">
               <div class="col-sm-3">
-                <mat-form-field>
-                  <input matInput placeholder="First name *" formControlName="firstName" maxlength="20"
+                <mat-form-field class="required-field">
+                  <input matInput placeholder="First name" formControlName="firstName" maxlength="20"
                     name="firstName">
                 </mat-form-field>
               </div>
@@ -21,8 +21,8 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-2">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Last Name *" name="lastName" maxlength="20" formControlName="lastName">
+                <mat-form-field class="example-full-width required-field">
+                  <input matInput placeholder="Last Name" name="lastName" maxlength="20" formControlName="lastName">
                 </mat-form-field>
               </div>
               <div class="col-sm-2">
@@ -32,8 +32,8 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field>
-                  <mat-select placeholder="License/Status *" name="licencedAs" formControlName="licencedAs"
+                <mat-form-field class="required-field">
+                  <mat-select placeholder="License/Status" name="licencedAs" formControlName="licencedAs"
                     (selectionChange)="addRemoveValidation($event, false)">
                     <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
                       {{lic.MasterName}}
@@ -44,7 +44,7 @@
             </div>
             <div class="row">
               <div class="col-sm-3">
-                <mat-form-field class="example-full-width">
+                <mat-form-field class="example-full-width" [ngClass]="{'required-field' : isLicenseNumberRequired}">
                   <input matInput placeholder="{{licenseNumberPlacehloder}}" name="licencedNumber" maxlength="20"
                     formControlName="licencedNumber">
                 </mat-form-field>
@@ -82,8 +82,8 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Your Private Email *" name="email" formControlName="email" readonly>
+                <mat-form-field class="example-full-width required-field">
+                  <input matInput placeholder="Your Private Email" name="email" formControlName="email" readonly>
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
@@ -93,8 +93,8 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-3">
-                <mat-form-field>
-                  <mat-select placeholder="Language *" name="language" formControlName="language" multiple>
+                <mat-form-field class="required-field">
+                  <mat-select placeholder="Language" name="language" formControlName="language" multiple>
                     <mat-option *ngFor="let lang of Language" [value]="lang.MasterCode" (change)="OnToggleType($event)">
                       {{lang.MasterName}}
                     </mat-option>

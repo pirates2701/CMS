@@ -45,6 +45,7 @@ export class AddnewuserComponent implements OnInit {
   confirmpassword: string;
   hideP1 = true;
   hideP2 = true;
+  isLicenseNumberRequired = false;
   __PushAllTagsInObject: ProviderTag[];
   __AllMasterCode: any = [];
   __AllTypeCode: any = [];
@@ -273,7 +274,7 @@ export class AddnewuserComponent implements OnInit {
       licencedAs: this.fb.control('', Validators.required),
       licencedNumber: ['', Validators.required],
       supervisor: [''],
-      gender: ['', Validators.required],
+      gender: [''],
       npi: [''],
       ein: [''],
       taxId: [''],
@@ -329,11 +330,13 @@ export class AddnewuserComponent implements OnInit {
   addRemoveValidation(masterName) {
     let result: boolean = masterName.value.includes("Associate");
     if (result) {
+      this.isLicenseNumberRequired = false;
       this.licenseNumberPlacehloder = 'Associate License Number';
       this.addUserForm.controls["licencedNumber"].setErrors(null);
       this.addUserForm.controls["licencedNumber"].clearValidators();
       this.addUserForm.controls["licencedNumber"].updateValueAndValidity();
     } else {
+      this.isLicenseNumberRequired = true;
       this.licenseNumberPlacehloder = 'License Number';
       this.addUserForm.controls["licencedNumber"].setValidators(Validators.required);
       this.addUserForm.controls["licencedNumber"].updateValueAndValidity();

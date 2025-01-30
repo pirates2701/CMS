@@ -275,7 +275,7 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
     top: 80px;font-weight: 400;@include box-shadow(0px, 0px, 8px, lighten($secondary-color, 40%));
     &:hover{background:$primary-color;color:$white-color;}
     i{position: absolute; width: 30px; height: 100%; background: $primary-color; vertical-align: middle; padding: 10px 1px; right: 0; text-align: center; color: $white-color;} 
-    @include breakpoint(mobilemini){top: 58px;}
+    @include breakpoint(mobilemini){top: 75px;}
 }
 .provider-home-page{
 	 @include breakpoint(mobilemini){
@@ -285,8 +285,12 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 
 .home-banner-sec{ background: url('../img/home-hero.jpg'); background-size: cover; padding-top: 130px; min-height: 580px; padding-top: 150px;background-position: center center;
 	h1{font-weight: 700;}
-	@include breakpoint(mobile) {padding:45px 0 20px; min-height:420px;
+	@include breakpoint(mobile) {padding:65px 0 20px; min-height:420px;
 		h1{font-size: $font-size-level3;}
+	}
+	h2{
+		font-size: 24px !important;
+		text-align: center;
 	}
 }
 .home-banner-slider-in{
@@ -311,11 +315,14 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 	button{background: $white-color; color: $primary-color; border:none; text-align: center; padding: 15px; font-weight: 700; max-width: 115px; width: 100%; @include border-radius(4px);@include box-shadow(0px, 0px, 8px, lighten($secondary-color, 40%));}
 }
 .home-serv-list{margin-top: 20px;
+	@include breakpoint(mobile){
+		margin-top: 10px;
+	}
 	li{display: inline-block;cursor: pointer; text-align: center;max-width: 122px; width: 100%;vertical-align: top;
 		&+li{margin-left: 15px;
 			@include breakpoint(mobile){margin-left: 10px;}
 		}
-		@include breakpoint(mobile){margin-left: 10px;margin-right: 10px;}
+		@include breakpoint(mobile){margin-left: 5px;margin-right: 5px; max-width: 144px; margin-top: 10px;}
 		&:hover .home-slider-img{border:1px solid $primary-color;}
 	}
 	@include breakpoint(mobile) {text-align: center;}
@@ -542,6 +549,10 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 .read-more-link.mat-button, .read-more-link{color: $primary-color;}
 
 .home-our-providers{padding: 90px 0 0 0; overflow: hidden;width:55%; margin:0 auto;
+	@include breakpoint(mobile){
+		width: 100%;
+		padding: 50px 15px 0;
+	}
 	iframe{border-bottom: 1px solid $border-color2; height: 400px;}
 }
 .home-our-providers-pic-blk{position: relative;width: 1400px; margin: 0 auto;
