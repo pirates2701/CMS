@@ -56,10 +56,10 @@ export class DbusernamepasswordComponent implements OnInit {
   createForm() {
     this.SignUpFormGroup = this.formBuilder.group({
       Username: [this.providerInformation.Username, Validators.required],
-      PrivateEmail: [this.providerInformation.Email, Validators.required],
-      PublicEmail: [this.providerInformation.PublicEmail, ''],
-      ListservEmail: [this.providerInformation.ListservEmail, ''],
-      email: [this.providerInformation.Email, Validators.required],
+      PrivateEmail: [this.providerInformation.Email, [Validators.required, Validators.email]],
+      PublicEmail: [this.providerInformation.PublicEmail, [Validators.required, Validators.email]],
+      ListservEmail: [this.providerInformation.ListservEmail, [Validators.required, Validators.email]],
+      //email: [this.providerInformation.Email, Validators.required],
     });
   }
   ngOnInit() {
@@ -72,8 +72,8 @@ export class DbusernamepasswordComponent implements OnInit {
       // password: ['', Validators.compose([Validators.required,Validators.minLength(6), Validators.maxLength(20)])],
       // confirmpassword: ['', Validators.compose([this.validationService.ConfirmPassword,Validators.required,Validators.minLength(6), Validators.maxLength(20)])],
       PrivateEmail: ['', [Validators.required, Validators.email]],
-      PublicEmail: ['', ''],
-      ListservEmail: ['', ''],
+      PublicEmail: ['', [Validators.required, Validators.email]],
+      ListservEmail: ['', [Validators.required, Validators.email]],
       // PrivateEmail:['', [Validators.required, Validators.email]],
       // PublicEmail:['',['', Validators.email]],
       // ListservEmail:['',['', Validators.email]],

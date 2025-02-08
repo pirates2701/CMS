@@ -252,7 +252,7 @@ export class DbbasicinfoComponent implements OnInit {
       language: this.formBuilder.control(this.languageArray, Validators.required)
       //gender: new formBuilder.value(this.providerInformation.Gender)// [this.providerInformation.Gender]
     });
-
+debugger
     this.addRemoveValidation(this.providerInformation.LicensedAs, true);
   }
 

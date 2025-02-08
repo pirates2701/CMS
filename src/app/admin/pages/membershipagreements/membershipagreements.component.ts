@@ -46,25 +46,23 @@ export class MembershipagreementsComponent implements OnInit {
     this.index = 0;
     //event.target.files.length
     debugger
+    this.pdfFileList = [];
     let count = this.Pdflist.length + event.target.files.length;
     if (count <= 100) {
       this.files = event.target.files;
+      //this.renderFiles(this.index);
+      for (var i = 0; i < event.target.files.length; i++) {
+        if (event.target.files[i].name.indexOf(".pdf") > 0) {
+        }
+        else if (event.target.files[i].name.indexOf(".docx") > 0) {
+          //this.renderFiles(this.index);
+        } else if (event.target.files[i].name.indexOf(".doc") > 0) { }
+        else {
+          this.toasterService.error('Please Select a PDF or Word File!');
+          return;
+        }
+      }
       this.renderFiles(this.index);
-      // for (var i = 0; i < event.target.files.length; i++) {
-      //   if (event.target.files[i].name.indexOf("pdf") > 0) {
-      //     this.files = event.target.files;
-      //     this.fileExtension = 'pdf';
-      //     this.renderFiles(this.index);
-      //   }
-      //   else if (event.target.files[i].name.indexOf("docx") > 0) {
-      //     this.files = event.target.files;
-      //     this.fileExtension = 'docx';
-      //     this.renderFiles(this.index);
-      //   }
-      //   else {
-      //     this.toasterService.error('Please Select a Pdf or Word File !');
-      //   }
-      // }
     }
     else {
       this.toasterService.error('Maximum 100 documents can be uploaded!!!');
@@ -80,6 +78,8 @@ export class MembershipagreementsComponent implements OnInit {
         this.fileExtension = 'pdf';
       } else if (this.file.name.indexOf("docx") > 0) {
         this.fileExtension = 'docx';
+      } else if (this.file.name.indexOf("doc") > 0) {
+        this.fileExtension = 'doc';
       }
       var reader = new FileReader();
       reader.onload = this._handleReaderPdfLoaded.bind(this);
@@ -117,10 +117,12 @@ export class MembershipagreementsComponent implements OnInit {
     this.spinnerService.show();
     this.providerService.SaveMembershipAgreementsPdf(this.setting.getBaseUrl() + 'StaticPages/SaveMembershipAgreementsPdf', this.membershipAgreementsModel).subscribe(response => {
       if (response.StatusCode == 200) {
+        this.pdfFileList = [];
         this.GetMembershipAgreementsPdf();
         this.toasterService.success('Document Uploaded Successfully');
       }
       else {
+        this.pdfFileList = [];
         this.spinnerService.hide();
         this.toasterService.error('Something went wrong');
       }

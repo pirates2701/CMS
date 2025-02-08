@@ -32,7 +32,7 @@
               <div class="col-sm-3">
                 <mat-form-field class="required-field">
                   <mat-select placeholder="License/Status" name="licencedAs" formControlName="licencedAs"
-                    (selectionChange)="addRemoveValidation($event)">
+                    (selectionChange)="addRemoveValidation($event, false)">
                     <mat-option *ngFor="let lic of LicensedAs" [value]="lic.MasterName">
                       {{lic.MasterName}}
                     </mat-option>

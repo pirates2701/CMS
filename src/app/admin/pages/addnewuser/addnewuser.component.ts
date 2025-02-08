@@ -264,6 +264,7 @@ export class AddnewuserComponent implements OnInit {
       confirmpassword: ['']
       //imageProvider: [this.providerInfoObj.imageProvider],
     });
+    this.addRemoveValidation(this.providerInfoObj.LicensedAs, true);
   }
   Initialize() {
     this.addUserForm = this.fb.group({
@@ -327,8 +328,13 @@ export class AddnewuserComponent implements OnInit {
     }
   }
 
-  addRemoveValidation(masterName) {
-    let result: boolean = masterName.value.includes("Associate");
+  addRemoveValidation(masterName, flag) {
+    let result: boolean = true;
+    if (flag) {
+      result = masterName.includes("Associate");
+    } else {
+      result = masterName.value.includes("Associate");
+    }
     if (result) {
       this.isLicenseNumberRequired = false;
       this.licenseNumberPlacehloder = 'Associate License Number';

@@ -180,9 +180,13 @@ export class ProviderhomeComponent implements OnInit {
     this.diagForgetPass.openDialog(id);
 
   }
-  OpenSignupPopup() {
+  OpenSignupURL() {
     //this.diagSignup.openDialog();
     window.open(environment.webUrl + "prosignup", "_blank");
+  }
+
+  OpenSignupPopup() {
+    this.diagSignup.openDialog();
   }
 
   SendEmail() {
