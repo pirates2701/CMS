@@ -1,0 +1,77 @@
+<app-header></app-header>
+<div class="health-termination-form">
+  <div class="container">  
+    <div>
+    <mat-form-field>
+      <input matInput placeholder="Enter your name" name="name" maxlength="20">
+    </mat-form-field>
+  </div>
+  <div>
+    <mat-form-field>
+      <input matInput placeholder="Enter your phone number" name="phonenumber" maxlength="20">
+    </mat-form-field>
+  </div>
+  <div>
+    <mat-form-field>
+      <input matInput placeholder="Enter your email address" name="emailaddress" maxlength="20">
+    </mat-form-field>
+  </div>
+  <div>
+    <mat-form-field>
+      <textarea matInput placeholder="Enter your message here" name="message" maxlength="500"></textarea>
+    </mat-form-field>
+  </div>
+  <div>
+    <mat-form-field>
+      <mat-select placeholder="Legislators" name="legislators">
+        <mat-option *ngFor="let item of legislators" [value]="item.value">
+          {{item.viewValue}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div>
+    <p><strong>Select the article you want to send you legislator with a message.</strong></p>
+  </div>
+  <div class="checkbox-with-text">
+    <mat-checkbox>Moda Health Discussion Papers</mat-checkbox>
+    <ol>
+      <li><strong>Moda Heakh's Termination of Contract Negotiations When Asked to Ensure Ethical and Lawful Contracts and policies.</strong>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+
+      </li>
+      <li><strong>Moda Heakh's Termination of Contract Negotiations When Asked to Ensure Ethical and Lawful Contracts and policies.</strong>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        
+      </li>
+    </ol>
+  </div>
+  <div class="checkbox-with-text">
+    <mat-checkbox>Moda Health Discussion Papers</mat-checkbox>
+    <ol>
+      <li><strong>Moda Heakh's Termination of Contract Negotiations When Asked to Ensure Ethical and Lawful Contracts and policies.</strong>
+<p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+<p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+<p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+
+      </li>
+      <li><strong>Moda Heakh's Termination of Contract Negotiations When Asked to Ensure Ethical and Lawful Contracts and policies.</strong>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        <p>Screening for symptom severity for depression, anxiety, mood disorder and physical symptom burden that you can give to your physician or a mental health professional.</p>
+        
+              </li>
+    </ol>
+  </div>
+  <div>
+    <button mat-button class="pro-btn1">Send</button>
+  </div>
+</div>
+
+
+</div>
+<app-footer></app-footer>

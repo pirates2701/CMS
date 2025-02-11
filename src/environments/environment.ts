@@ -7,7 +7,7 @@ export const environment = {
   production: false,
   baseUrl: 'http://localhost:55302/',
   imagesUrl: 'http://localhost:55302/Docs',
-  webUrl:'http://www.oregontherapyoptions.com/#/',
+  webUrl:'http://localhost:4200/',
   // baseUrl: 'https://localhost:44367/',
   // imagesUrl: 'https://localhost:44367/Docs'
   // baseUrl : 'https://cms-api-testing.azurewebsites.net/',//CMS-Testing

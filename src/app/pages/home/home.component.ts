@@ -26,6 +26,7 @@ import { ShareblogformComponent } from '../../components/shareblogform/shareblog
 import { SignupPopupComponent } from '../../components/signup-popup/signup-popup.component';
 import { DOCUMENT } from '@angular/platform-browser';
 import { Meta, Title } from '@angular/platform-browser';
+import { environment } from '../../../environments/environment';
 //import { scrollTo } from 'ng2-utils';
 @Component({
   selector: 'app-home',
@@ -98,8 +99,8 @@ export class HomeComponent implements OnInit {
 
   constructor(@Inject(DOCUMENT) private document: Document, private ConsumerService: ConsumerService, private setting: AppSettingsService, private router: Router, private mapsAPILoader: MapsAPILoader,
     private ngZone: NgZone, private fb: FormBuilder, private AdminService: AdminService, private spinnerService: Ng4LoadingSpinnerService, private toastr: ToastrService, private meta: Meta, private title: Title) {
-    
-      localStorage.setItem("ProblemMasterCode", "")
+
+    localStorage.setItem("ProblemMasterCode", "")
     localStorage.setItem("InsuranceMasterCode", "")
     localStorage.setItem("latitude", "")
     localStorage.setItem("longitude", "")
@@ -185,7 +186,7 @@ export class HomeComponent implements OnInit {
     });
     this.GetAllActiveFeatureTherapist();
     let url = this.document.location.href;
-    
+
     // this.meta.addTags([
     //   {name: 'description', content: 'Home page of SEO friendly app'},
     //   {name: 'author', content: 'buttercms'},
@@ -555,6 +556,11 @@ export class HomeComponent implements OnInit {
     localStorage.setItem("ProviderInfoId", id)
     let url = "providerinfo/" + URL;
     this.router.navigateByUrl(url);
+  }
+
+  OpenArticleHistory() {
+    debugger
+    window.open(environment.webUrl + "articlehistory", "_blank");
   }
 
 

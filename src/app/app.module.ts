@@ -91,6 +91,7 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
 import { SeoserviceService } from './Services/seoservice.service';
 import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
 import { ShareblogformComponent } from './components/shareblogform/shareblogform.component';
+import { ArticleshistoryComponent } from './pages/articleshistory/articleshistory.component';
 //import { EmbedVideo } from 'ngx-embed-video';
 @NgModule({
   declarations: [
@@ -141,6 +142,7 @@ import { ShareblogformComponent } from './components/shareblogform/shareblogform
     ContractsAndHipaaAssurancesLinkComponent,
     GroupListingComponent,
     PagenotfoundComponent,
+    ArticleshistoryComponent,
  
     //PipeTransformComponent
 
