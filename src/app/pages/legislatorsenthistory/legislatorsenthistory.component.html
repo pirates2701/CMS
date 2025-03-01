@@ -1,0 +1,128 @@
+<app-header></app-header>
+<form [formGroup]="legislatorFormGroup">
+  <div class="health-termination-form">
+    <div class="container">
+      <div class="row">
+        <h4>Send an Article and Message to a Key Legislator</h4>
+        <hr />
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <mat-form-field class="required-field">
+            <input matInput placeholder="Enter your first name" name="firstName" maxlength="100"
+              formControlName="firstName">
+          </mat-form-field>
+        </div>
+        <div class="col-sm-6">
+          <mat-form-field class="required-field">
+            <input matInput placeholder="Enter your last name" name="lastName" maxlength="100"
+              formControlName="lastName">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <mat-form-field class="required-field">
+            <mat-select placeholder="License/Status" name="licencedAs" formControlName="licencedAs"
+              (selectionChange)="addRemoveValidation($event)">
+              <mat-option *ngFor="let lic of LicensedAs" [value]="lic">
+                {{lic.MasterName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-6">
+          <mat-form-field class="example-full-width" [ngClass]="{'required-field' : isLicenseNumberRequired}">
+            <input matInput placeholder="{{licenseNumberPlacehloder}}" name="licencedNumber" maxlength="20"
+              formControlName="licencedNumber">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <mat-form-field class="required-field">
+            <input matInput placeholder="Enter your phone number" [textMask]="{mask: mask}" name="phonenumber"
+              maxlength="20" formControlName="phonenumber">
+          </mat-form-field>
+        </div>
+        <div class="col-sm-6">
+          <mat-form-field class="required-field">
+            <input matInput placeholder="Enter your email address" name="emailaddress" maxlength="100"
+              formControlName="emailaddress">
+          </mat-form-field>
+        </div>
+      </div>
+      <div>
+        <mat-form-field class="required-field">
+          <textarea matInput placeholder="Enter message for a Legislator" name="message" maxlength="500"
+            formControlName="message"></textarea>
+        </mat-form-field>
+      </div>
+      <div>
+        <p style="font-size: 20px;"><strong>Select the articles you want to send to your legislator, with a message.
+            (Please select maximum 3
+            articles)</strong></p>
+      </div>
+      <div class="checkbox-with-text" *ngFor="let article of articleList let i = index">
+        <mat-checkbox id="selectedArticle{{i+1}}" formControlName="selectedArticle" [(ngModel)]="article.IsChecked">
+          <div [innerHTML]="article.ArticleTitle | safeHtml"></div>
+        </mat-checkbox>
+        <!-- <mat-checkbox id="selectedArticle{{i+1}}" formControlName="selectedArticle" [(ngModel)]="article.IsChecked"
+          (change)="validateArticleLength(article.ArticleID)">{{article.ArticleTitle}}</mat-checkbox> -->
+        <div [innerHTML]="article.ArticleDescription | safeHtml"></div><br />
+        <p><a href="{{article.ArticleLink}}" target="_blank">{{article.ArticleLink}}</a></p>
+      </div>
+
+      <div>
+        <mat-form-field class="required-field">
+          <input matInput placeholder="Enter Subject for your email" name="subject" maxlength="225"
+            formControlName="subject">
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field class="required-field">
+          <mat-select multiple placeholder="Select the email address for a Legislator" name="legislators"
+            formControlName="selectedLegislatorID">
+            <mat-option *ngFor="let item of legislators" [value]="item">
+              {{item.EmailAddress}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field>
+          <input matInput placeholder="Additional Email" name="additionalEmail" maxlength="50"
+            formControlName="additionalEmail">
+        </mat-form-field>
+      </div>
+      <div>
+        <button mat-button class="pro-btn1" (click)="saveData()">Send Email</button>
+      </div>
+      <div class="section-column">
+        <h3>Additional Ways to Contact a Legislator</h3>
+        <div class="row">
+          <div class="block" *ngFor="let item of legislators">
+            <h4>{{item.Name}}</h4>
+            <p>{{item.Description}}</p>
+            <p><strong>Democrat:</strong> {{item.Democrat}}</p>
+            <p><strong>Capitol Phone:</strong> {{item.CapitolPhone}}</p>
+            <p><strong>Capitol Address:</strong> {{item.CapitolAddress}}</p>
+            <p><strong>Email:</strong> <a href="mailto:{{item.Email}}">{{item.Email}}</a> </p>
+            <p><strong>Website:</strong> <a href="{{item.Website}}" target="_blank">{{item.Website}}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<app-footer></app-footer>
+
+<smallDialogComponent #SuccessPopUp>
+  <div class="pro-del-popup">
+    <h6>Selected articles have been sent to your legislator.</h6>
+    <div class="upload-form-top">
+      <button mat-button class="pro-btn1" (click)="Ok()">Ok</button>
+    </div>
+  </div>
+</smallDialogComponent>

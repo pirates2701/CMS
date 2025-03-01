@@ -110,6 +110,7 @@
 						<div *ngIf="item.planavailable" class="curnt-plan">
 							<span><img src="assets/img/star-icon.png" alt="" />Current Plan</span>
 						</div>
+						<p *ngIf="item.plannotavailable">Click here to pay membership dues</p>
 						<p class="strip-method-img" *ngIf="item.plannotavailable"
 							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
 							<img src="assets/img/strip-pay.png" alt="" />
@@ -144,7 +145,7 @@
 						</div>
 						<!-- <button mat-button class="pro-btn1 " >Stripe</button>
 			<button mat-button class="pro-btn1" >Start now</button> -->
-
+						
 						<p class="strip-method-img" *ngIf="item.PaymentType=='paypal' && item.planavailable==true"
 							(click)="!!openCheckout(item.PlanPrize,item.Id,item.PlanType,item.PlanDescription,item.StripePlanId)">
 							<img src="assets/img/strip-pay.png" alt="" />

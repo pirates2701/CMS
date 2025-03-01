@@ -50,6 +50,7 @@ export class DbmembershipplanComponent implements OnInit {
   newProviderUserId: any;
   providerPassword:string;
   phoneNo : string;
+  isAvailableforProSignup: boolean = false;
 
   constructor(private ProviderService: ProviderService, private setting: AppSettingsService, private toasterService: ToastrService,
     private router: Router, private route: ActivatedRoute, private spinnerService: Ng4LoadingSpinnerService) {
@@ -57,6 +58,7 @@ export class DbmembershipplanComponent implements OnInit {
       debugger
       if (result.signupFlag) {
         debugger
+        this.isAvailableforProSignup = true;
         this.planavailableCount = 0;
         this.providerUserId = localStorage.getItem("providerUserId");
         //this.newProviderUserId = result.providerUserId;
@@ -71,7 +73,7 @@ export class DbmembershipplanComponent implements OnInit {
   }
 
   getplanList() {
-    this.ProviderService.MembershipPlanList(this.setting.getBaseUrl() + 'ProviderMembershipPlan/GetMembershipPlans?providerUserId=' + this.providerUserId).subscribe(response => {
+    this.ProviderService.MembershipPlanList(this.setting.getBaseUrl() + 'ProviderMembershipPlan/GetMembershipPlans?providerUserId=' + this.providerUserId+ '&isAvailableforProSignup=' + this.isAvailableforProSignup).subscribe(response => {
       // if (this.signupFlag) {
       //   this.providerUserId = this.newProviderUserId;
       // }

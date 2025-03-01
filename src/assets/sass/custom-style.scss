@@ -287,11 +287,12 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 	h1{font-weight: 700;}
 	@include breakpoint(mobile) {padding:65px 0 20px; min-height:420px;
 		h1{font-size: $font-size-level3;}
+		h2{
+			font-size: 24px !important;
+			text-align: center;
+		}
 	}
-	h2{
-		font-size: 24px !important;
-		text-align: center;
-	}
+	
 }
 .home-banner-slider-in{
 	.home-slider-img{height: 122px;padding: 22px 0; width: 100%; display: table; vertical-align: middle; @include border-radius(4px);border:1px solid $white-color;background-position: center !important; background-repeat: no-repeat !important;background-color: rgba(255, 255, 255, 0.5) !important; 
@@ -1746,7 +1747,7 @@ app-mus {
 .basic-content-bx.white-bx-shadow{ overflow: hidden;}
 /* width */
 ::-webkit-scrollbar {
-	width: 5px;
+	width: 12px;
   }
   
   /* Track */
