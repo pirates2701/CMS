@@ -91,7 +91,8 @@ import { GroupListingComponent } from './pages/group-listing/group-listing.compo
 import { SeoserviceService } from './Services/seoservice.service';
 import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
 import { ShareblogformComponent } from './components/shareblogform/shareblogform.component';
-import { ArticleshistoryComponent } from './pages/articleshistory/articleshistory.component';
+import { LegislatorsenthistoryComponent } from './pages/legislatorsenthistory/legislatorsenthistory.component';
+import { APIService } from './Services/APIService';
 //import { EmbedVideo } from 'ngx-embed-video';
 @NgModule({
   declarations: [
@@ -142,7 +143,7 @@ import { ArticleshistoryComponent } from './pages/articleshistory/articleshistor
     ContractsAndHipaaAssurancesLinkComponent,
     GroupListingComponent,
     PagenotfoundComponent,
-    ArticleshistoryComponent,
+    LegislatorsenthistoryComponent,
  
     //PipeTransformComponent
 
@@ -200,7 +201,8 @@ import { ArticleshistoryComponent } from './pages/articleshistory/articleshistor
     AdminService,
     CustomValidationService,
     MusServiceService,
-    SeoserviceService
+    SeoserviceService,
+    APIService
   ], 
   entryComponents: [
     EditPdfnameComponent

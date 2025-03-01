@@ -21,6 +21,8 @@ import { ToastrService } from 'ngx-toastr';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { CustomValidationService } from '../../../Services/custom-validation.service';
 import { Console } from 'console';
+import * as Bowser from 'bowser';
+import { smallDialogComponent } from '../../../components/Dialog/small-dialog/small-dialog.component';
 @Component({
   selector: 'app-prosignup',
   templateUrl: './prosignup.component.html',
@@ -61,6 +63,7 @@ export class ProsignupComponent implements OnInit {
   @ViewChild("validateFirstForm") validateProvDiag: ValidateFormComponent;
   @ViewChild("validateSecondForm") validateProvSecondFormDiag: ValidateFormComponent;
   @ViewChild("validateThirdForm") validateProvThirdFormDiag: ValidateFormComponent;
+   @ViewChild('InformationPopUp') dialogInformation: smallDialogComponent;
 
   public latitude: number;
   public longitude: number;
@@ -377,7 +380,57 @@ export class ProsignupComponent implements OnInit {
   //   }
   // }
 
+  getBrowserName() {
+    debugger
+    const browser = Bowser.getParser(window.navigator.userAgent);
+    const browserName = browser.getBrowser().name;
+    var isBrave = !!(<any>window).navigator.brave;
+    //const agent = window.navigator.userAgent.toLowerCase()
+    switch (true) {
+      case browserName == 'Microsoft Edge':
+        return true;
+      case browserName == 'Chrome' && !isBrave:
+        return true;
+      case browserName == 'Firefox':
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  getBrowserName1() {
+    const agent = window.navigator.userAgent.toLowerCase();
+    var isBrave = !!(<any>window).navigator.brave;
+    
+    switch (true) {
+      case agent.indexOf('edge') > -1:
+        return 'edge';
+      case agent.indexOf('opr') > -1 && !!(<any>window).opr:
+        return 'opera';
+      case agent.indexOf('chrome') > -1 && !!(<any>window).chrome && !isBrave:
+        return 'chrome';
+      case agent.indexOf('trident') > -1:
+        return 'ie';
+      case agent.indexOf('firefox') > -1:
+        return 'firefox';
+      case agent.indexOf('safari') > -1:
+        return 'safari';
+      default:
+        return 'other';
+    }
+  }
+
+  Ok() {
+    this.dialogInformation.onNoClick();
+    this.router.navigate(['/home']);
+  }
+
   ngOnInit() {
+
+    if (!this.getBrowserName()) {
+      this.dialogInformation.openDialog('230PX', '420PX', true);
+    }
+
     this.firstFormGroup = this._formBuilder.group({
       // firstName: this._formBuilder.control('', [
       //   Validators.required,

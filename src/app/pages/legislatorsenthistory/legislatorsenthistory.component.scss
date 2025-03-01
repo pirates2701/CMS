@@ -1,0 +1,84 @@
+.health-termination-form{
+    min-height: 520px;
+    padding: 90px 0 40px 0;
+    width: 100%;
+    -webkit-transition: 0.4s 0s ease-in-out;
+    transition: 0.4s 0s ease-in-out;
+}
+.checkbox-with-text{
+    margin: 20px 0;
+}
+::ng-deep .checkbox-with-text .mat-checkbox-layout{
+    white-space: normal;
+}
+::ng-deep .checkbox-with-text .mat-checkbox{
+    margin-bottom: 15px;
+    display: inline-block;
+    width: 100%;
+}
+::ng-deep .checkbox-with-text .mat-checkbox-label{
+    font-size: 20px;
+}
+::ng-deep .checkbox-with-text .mat-checkbox-label p{
+    font-size: 20px;
+}
+::ng-deep .checkbox-with-text ol{
+    list-style: decimal;
+    padding-left: 20px;
+}
+::ng-deep .checkbox-with-text ol li{
+    margin-bottom: 15px;
+}
+::ng-deep .checkbox-with-text p{
+    font-size: 16px;
+}
+::ng-deep .checkbox-with-text a{
+    text-decoration: underline;
+}
+
+.section-column{
+    margin-top: 30px;
+}
+.section-column h3{
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.section-column .row{
+    display: flex;
+    flex-wrap: wrap;
+}
+.section-column .block{
+    margin-bottom: 30px;
+    width: 33.33%;
+    padding: 0 15px;
+}
+.section-column .block h4{
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.section-column .block p{
+    margin-bottom: 6px;
+    margin-top: 6px;
+}
+
+@media screen and (max-width: 991px){
+    .section-column .block{
+        width: 50%;
+    }
+}
+@media screen and (max-width: 767px){
+    ::ng-deep .checkbox-with-text .mat-checkbox-label{
+        font-size: 16px;
+        font-weight: 500;
+    }
+    ::ng-deep .checkbox-with-text .mat-checkbox-label p{
+        font-size: 16px;
+    }
+    ::ng-deep .checkbox-with-text p{
+        font-size: 14px;
+    }
+    .section-column .block{
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}

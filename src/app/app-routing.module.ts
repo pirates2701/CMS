@@ -38,7 +38,7 @@ import { ProviderListingComponent } from './pages/provider-listing/provider-list
 import { ContractsAndHipaaAssurancesLinkComponent } from './Provider/pages/contracts-and-hipaa-assurances-link/contracts-and-hipaa-assurances-link.component';
 import { GroupListingComponent } from './pages/group-listing/group-listing.component';
 import { PagenotfoundComponent } from './pages/pagenotfound/pagenotfound.component';
-import { ArticleshistoryComponent } from './pages/articleshistory/articleshistory.component';
+import { LegislatorsenthistoryComponent } from './pages/legislatorsenthistory/legislatorsenthistory.component';
 const routes: Routes = [
 
     // {path: '', component: MushomeComponent},//Uncomment for MUS
@@ -83,7 +83,7 @@ const routes: Routes = [
     { path: 'mussiteunderconstruction', component: MussiteunderconstructionComponent },
     { path: 'newsignup', component: NewSignUpComponent },
     { path: 'providerlisting', component: ProviderListingComponent },
-    { path: 'articlehistory', component: ArticleshistoryComponent },
+    { path: 'SendArticlesToLegislator', component: LegislatorsenthistoryComponent },
     { path: 'featuredfulldetails/:Id/:Title', component: FeaturedfulldetailsComponent },
     {
         path: 'dbmodule',

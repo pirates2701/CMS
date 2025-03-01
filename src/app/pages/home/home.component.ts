@@ -558,10 +558,10 @@ export class HomeComponent implements OnInit {
     this.router.navigateByUrl(url);
   }
 
-  OpenArticleHistory() {
-    debugger
-    window.open(environment.webUrl + "articlehistory", "_blank");
-  }
+  // OpenArticleHistory() {
+  //   debugger
+  //   window.open(environment.webUrl + "SendArticlesToLegislator", "_blank");
+  // }
 
 
   // public findSelectedLocationMap(){

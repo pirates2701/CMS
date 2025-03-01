@@ -53,24 +53,20 @@
 					<a [routerLink]="['/dbmodule/dbmembershipplan']" ><i class=""><img src="assets/img/sidebar-icon-3.png" alt="" /></i> Membership Plans</a>
 				</li>
 				<li>
+					<a [routerLink]="['/dbmodule/membershipagreementslist']"><i class="fa fa-download"></i> Membership agreements and information</a>
+				</li>
+				<li>
+					<a (click)='OpenHelpPage(99)' ><i class="fa fa-question"></i> Help</a>
+				</li>
+				<li>
 					<a [routerLink]="['/dbmodule/dbannouncement']"><i class=""><img src="assets/img/sidebar-db-icon-annoucement.png" alt="" /></i> Notices</a>
 				</li>
 				<li>
 					<a [routerLink]="['/dbmodule/DbContractsAndHipaaassurances']"><i class="glyphicon glyphicon-list-alt"></i> Legal, Ethical and Payer Notices</a>
 				</li>
-				
-				<li>
-					<a (click)='OpenHelpPage(99)' ><i class="fa fa-question"></i> Help</a>
-				</li>
-				
 				<li>
 					<a (click)='musdashboard()' *ngIf="isMusLink"><i class="fa fa-question"></i> Multiple Use WebSites (MUS)</a>
 				</li>
-
-				<li>
-					<a [routerLink]="['/dbmodule/membershipagreementslist']"><i class="fa fa-download"></i> Membership agreements and information</a>
-				</li>
-				
 			</ul>
 		</div>
 	</nav>

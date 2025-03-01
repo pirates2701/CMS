@@ -1379,3 +1379,17 @@
 			<button class="pro-btn1" mat-button (click)="CloseValidateThirdForm()">Close</button>
 		</div>
 	</app-validate-form>
+
+	<smallDialogComponent #InformationPopUp>
+		<div class="login-dailog-logo text-center dlg-cls-ui popwith-cls-btn" style="background-color: #2daae1; color: #9b1212;">
+			<h4><strong style="font-size: 28px;">Important warning</strong></h4>
+			<!-- <span class="cls-btn-db" (click)="No()"><i class="fa fa-close"></i></span> -->
+		</div>
+		<div class="pro-del-popup">
+			<h6>The browser you are using is not compatible with our payment system. Kindly use Chrome, Edge or Firefox.
+			</h6>
+			<div class="upload-form-top">
+				<button mat-button class="pro-btn1" (click)="Ok()">Ok</button>
+			</div>
+		</div>
+	</smallDialogComponent>
