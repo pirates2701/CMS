@@ -65,7 +65,7 @@ export class AdminFullAnnouncementsComponent implements OnInit {
 
   onBackClick() {
     //if (localStorage.getItem('isViewPage') === 'true') {
-    localStorage.removeItem('AnnouncementsID');
+    //localStorage.removeItem('AnnouncementsID');
     this.router.navigate(['/admin/adminannoucements']);
     // }
     // else {

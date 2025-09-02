@@ -1085,7 +1085,7 @@
 										<p>**You need to fill all the required field in order to continue</p>
 									</div>
 									<div class="col-sm-6 signup-ftr-right ">
-										<button class="pro-btn1 " mat-button matStepperPrevious>Back</button>
+										<button class="pro-btn1 " (click)="scrollToTop()" mat-button matStepperPrevious>Back</button>
 										<button class="pro-btn1 " (click)="validateSecond()" mat-button
 											matStepperNext>Next</button>
 									</div>
@@ -1245,7 +1245,7 @@
 										<!-- <p>You are done.</p> -->
 									</div>
 									<div class="col-sm-8 signup-ftr-right ">
-										<button class="pro-btn1 " mat-button matStepperPrevious>Back</button>
+										<button class="pro-btn1 " (click)="scrollToTop()" mat-button matStepperPrevious>Back</button>
 										<!-- <button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button> -->
 										<button class="pro-btn1 " mat-button matStepperNext
 											(click)="SaveProviderInfo() ">Next</button>
@@ -1274,7 +1274,7 @@
 								</div>
 								<div class="col-sm-8 signup-ftr-right ">
 									<!-- <button class="pro-btn1 " mat-button matStepperPrevious>Back</button> -->
-									<button class="pro-btn1 " mat-button (click)="stepper.reset() ">Reset</button>
+									<button class="pro-btn1 " mat-button (click)="stepper.reset()">Reset</button>
 								</div>
 							</div>
 						</div>

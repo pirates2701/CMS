@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { APIService } from '../../Services/APIService';
 import { AppSettingsService } from '../../Services/App-settings.Service';
@@ -7,6 +7,7 @@ import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { LegislatorSentHistoryModel } from '../../Models/ConsumerModel';
 import { MasterTags } from '../../Enum/Enums';
 import { smallDialogComponent } from '../../components/Dialog/small-dialog/small-dialog.component';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-legislatorsenthistory',
@@ -30,17 +31,28 @@ export class LegislatorsenthistoryComponent implements OnInit {
   LicensedAs = [];
   licenseNumberPlacehloder = 'License Number';
   isLicenseNumberRequired = false;
+  emailRegex = /^(\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3}))$/;
 
   constructor(private _formBuilder: FormBuilder,
     private apiService: APIService,
     private setting: AppSettingsService,
     private toastr: ToastrService,
+    @Inject(DOCUMENT) private document: Document,
     private spinnerService: Ng4LoadingSpinnerService) {
     this.GetLegislatorsFormData();
   }
 
   ngOnInit() {
     this.initilizeForm();
+  }
+
+  scrollToTop(): void {
+    // scroll to the top of the body
+    return this.document.body.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+      inline: 'start'
+    });
   }
 
   initilizeForm() {
@@ -54,7 +66,7 @@ export class LegislatorsenthistoryComponent implements OnInit {
       message: ['', Validators.required],
       selectedLegislatorID: ['', Validators.required],
       subject: ['', Validators.required],
-      additionalEmail: [''],
+      additionalEmail: ['', Validators.compose([Validators.pattern(this.emailRegex)])],
       selectedArticle: ['']
     });
   }
@@ -140,6 +152,7 @@ export class LegislatorsenthistoryComponent implements OnInit {
       this.legislatorSentHistoryModel.SentCustomMessage = this.legislatorFormGroup.value.message;
       this.legislatorSentHistoryModel.Subject = this.legislatorFormGroup.value.subject;
       this.legislatorSentHistoryModel.AdditionalEmail = this.legislatorFormGroup.value.additionalEmail;
+      this.legislatorSentHistoryModel.IsLicenseNumberRequired = this.isLicenseNumberRequired;
       this.legislatorSentHistoryModel.AMHAArticles = this.articleList.filter(x => x.IsChecked);
       this.apiService.postData(this.setting.getBaseUrl() + 'Legislators/AddLegislatorSentHistory', this.legislatorSentHistoryModel, null).subscribe(response => {
         debugger
@@ -147,6 +160,7 @@ export class LegislatorsenthistoryComponent implements OnInit {
           //this.toastr.success(response.body.Message);
           this.dialogSuccess.openDialog('150PX', '350PX', true);
           this.spinnerService.hide();
+          this.scrollToTop();
           // this.initilizeForm();
           // this.GetLegislatorsFormData();
         }
@@ -156,6 +170,10 @@ export class LegislatorsenthistoryComponent implements OnInit {
         }
       });
     }
+    else {
+      this.toastr.error('Please fill in the required fields');
+    }
+    
   }
 
   Ok() {

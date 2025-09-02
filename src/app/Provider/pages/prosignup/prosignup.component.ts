@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, ElementRef, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, NgZone, ElementRef, ViewChild, ViewEncapsulation, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl, FormsModule, ReactiveFormsModule, AbstractControl } from '@angular/forms';
 import { ConsumerService } from '../../../Services/ConsumerService';
 import { AppSettingsService } from '../../../Services/App-settings.Service';
@@ -23,6 +23,7 @@ import { CustomValidationService } from '../../../Services/custom-validation.ser
 import { Console } from 'console';
 import * as Bowser from 'bowser';
 import { smallDialogComponent } from '../../../components/Dialog/small-dialog/small-dialog.component';
+import { DOCUMENT } from '@angular/common';
 @Component({
   selector: 'app-prosignup',
   templateUrl: './prosignup.component.html',
@@ -63,7 +64,7 @@ export class ProsignupComponent implements OnInit {
   @ViewChild("validateFirstForm") validateProvDiag: ValidateFormComponent;
   @ViewChild("validateSecondForm") validateProvSecondFormDiag: ValidateFormComponent;
   @ViewChild("validateThirdForm") validateProvThirdFormDiag: ValidateFormComponent;
-   @ViewChild('InformationPopUp') dialogInformation: smallDialogComponent;
+  @ViewChild('InformationPopUp') dialogInformation: smallDialogComponent;
 
   public latitude: number;
   public longitude: number;
@@ -250,8 +251,16 @@ export class ProsignupComponent implements OnInit {
   imageLoadFailed() {
     console.log('Load failed');
   }
-  constructor(private _formBuilder: FormBuilder, private router: Router, private consumerService: ConsumerService, private appSettingService: AppSettingsService, private providerService: ProviderService, private mapsAPILoader: MapsAPILoader,
-    private ngZone: NgZone, private spinnerService: Ng4LoadingSpinnerService, private toasterService: ToastrService, private validationService: CustomValidationService) {
+  constructor(private _formBuilder: FormBuilder, private router: Router,
+    private consumerService: ConsumerService,
+    private appSettingService: AppSettingsService,
+    private providerService: ProviderService,
+    private mapsAPILoader: MapsAPILoader,
+    private ngZone: NgZone,
+    private spinnerService: Ng4LoadingSpinnerService,
+    private toasterService: ToastrService,
+    private validationService: CustomValidationService,
+    @Inject(DOCUMENT) private document: Document,) {
     this.consumerService.MasterTagList(this.appSettingService.getBaseUrl() + 'GetMasterTagForProvSignup').subscribe(response => {
       this.Age = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Gender);
       this.Insurance = response.data.MasterData.filter(x => x.TypeCode == MasterTags.Insurance);
@@ -401,7 +410,7 @@ export class ProsignupComponent implements OnInit {
   getBrowserName1() {
     const agent = window.navigator.userAgent.toLowerCase();
     var isBrave = !!(<any>window).navigator.brave;
-    
+
     switch (true) {
       case agent.indexOf('edge') > -1:
         return 'edge';
@@ -423,6 +432,15 @@ export class ProsignupComponent implements OnInit {
   Ok() {
     this.dialogInformation.onNoClick();
     this.router.navigate(['/home']);
+  }
+
+  scrollToTop(): void {
+    // scroll to the top of the body
+    return this.document.body.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+      inline: 'start'
+    });
   }
 
   ngOnInit() {
@@ -1049,6 +1067,7 @@ export class ProsignupComponent implements OnInit {
           this.spinnerService.hide();
           localStorage.setItem("providerUserId", response.data.ProviderUserId)
           this.providerService.componentMethodCallSingupPayment.next({ signupFlag: true, password: this.providerModel.Password, providerUserId: response.data.ProviderUserId, phoneNo: this.firstFormGroup.value.phoneNumber1 });
+          this.scrollToTop();
           //this.regProvDiag.openDialog();
         }
         else if (response.StatusCode == 201) {
@@ -1233,6 +1252,7 @@ export class ProsignupComponent implements OnInit {
           debugger;
           this.isvalidate = true;
           this.spinnerService.hide();
+          this.scrollToTop();
           //this.toasterService.success('Updated successfully');
           //this.regProvDiag.openDialog();
         }
@@ -1272,13 +1292,12 @@ export class ProsignupComponent implements OnInit {
     this.validateProvDiag.closeDialog();
   }
 
-  validateBackSecond() {
-    this.isvalidate = false;
-  }
-
   validateSecond() {
     if (this.secondFormGroup.status == "INVALID") {
       this.validateProvSecondFormDiag.openDialog();
+    }
+    else {
+      this.scrollToTop();
     }
   }
 

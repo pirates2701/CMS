@@ -73,5 +73,6 @@ export interface LegislatorSentHistoryModel {
   SentCustomMessage?: string;
   Subject?: string;
   AdditionalEmail?: string;
+  IsLicenseNumberRequired?: boolean;
   AMHAArticles?: any;
 }

@@ -270,7 +270,17 @@ button, input, .form-control{outline: none;box-shadow: none;box-shadow: none;}
 .frontend-content-area{margin-top: 57px;
 	@include breakpoint(belowdesktop){margin-top: 54px;}
 	@include breakpoint(tablet){margin-top: 0;}
+	
 }
+.db-main-content-area .frontend-content-area{
+	.inner-page{
+		padding: 0 0 30px;
+		.container{
+			width: 100%;
+		}
+	}
+}
+
 button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-radius(2px); position: absolute;right: 0;background: $white-color;
     top: 80px;font-weight: 400;@include box-shadow(0px, 0px, 8px, lighten($secondary-color, 40%));
     &:hover{background:$primary-color;color:$white-color;}
@@ -407,7 +417,7 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 .home-book-app-sec{padding:90px 0;
 	.mat-button{margin-top: 40px;}
 	p{ color:$light-pera-color; font-size:$font-size-body + 2px;  }
-	@include breakpoint(mobile) {text-align: center;}
+	@include breakpoint(mobile) {text-align: center; padding:40px 0;}
 }
 
 .home-book-app-sec2{ background: $light-bg-color; display:none;}
@@ -418,11 +428,26 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 	p{font-size: $font-size-body + 2px; margin-top: 20px;}
 	.mat-button{margin-top: 40px;
 		&+.mat-button{margin-top: 20px;}
+		@include breakpoint(mobile){
+			margin-top: 15px;
+			width: 100%;
+		}
 	}
-	@include breakpoint(mobile){text-align: center;}
+	@include breakpoint(mobile){text-align: center; padding:40px 0;
+		.border-hdd h3{
+			font-size: 20px;
+			margin-bottom: 20px;
+		}
+	}
 }
 
 .home-featured-theapist{background:url('../img/featured-therapi-bg.jpg'); background-size: cover; padding: 100px 0;
+	@include breakpoint(mobile){ padding:40px 0;
+		.border-hdd-center h3{
+			margin-bottom: 10px;
+			font-size: 20px;
+		}
+	}
 	.tile{box-shadow:none !important;}
 	.leftRs, .rightRs{position: absolute;top: 50%;margin-top: -15px; @include border-radius(100px); width: 30px; height: 30px;background-color: rgba(255, 255, 255, 0.9) !important;border:1px solid $white-color; color:$primary-color; font-size: $font-size-level1; }
 	.leftRs{left: -30px;
@@ -463,6 +488,10 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 		}
 	}
 	@include breakpoint (tablet){max-width: 235px;}
+	@include breakpoint(mobile){
+		max-width: 100%;
+		margin: 15px 0;
+	}
 }
 
 .home-blog{background: $light-bg-color;padding: 90px 0;
@@ -473,6 +502,9 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 	.rightRs{right: -30px;
 		@include breakpoint(tablet) {right: -0px;}
 		
+	}
+	@include breakpoint(mobile){
+		padding: 40px 0;
 	}
 	ngx-carousel{
 		.ngxcarouselPoint{
@@ -552,7 +584,7 @@ button.goto-btn.mat-button {padding-right: 45px; z-index: 55; @include border-ra
 .home-our-providers{padding: 90px 0 0 0; overflow: hidden;width:55%; margin:0 auto;
 	@include breakpoint(mobile){
 		width: 100%;
-		padding: 50px 15px 0;
+		padding: 40px 15px 0;
 	}
 	iframe{border-bottom: 1px solid $border-color2; height: 400px;}
 }
@@ -637,8 +669,14 @@ textarea.form-control{height:120px;}
 
 /*== Footer ==*/
 .footer-one{padding:50px 0 50px; background:$footer-bg-color;
+	@include breakpoint(mobile){
+		padding: 25px 0;
+	}
 	h6{text-transform: uppercase;font-size: $font-size-body;}
 	.ftr-links{ margin-top: 25px;
+		@include breakpoint(mobile){
+			margin-top: 10px;
+		}
 		li{display: inline-block;margin: 2px 25px; 
 			a:hover{color:$primary-color;}
 			@include breakpoint(mobile){margin: 0 8px;}
@@ -657,8 +695,12 @@ textarea.form-control{height:120px;}
 		&+li{border-left:1px solid $light-pera-color;}	
 		@include breakpoint(mobile){padding: 0 5px;}
 	}
+	
 }
 .ftr-loc-icon{margin-top: 40px;
+	@include breakpoint(mobile){
+		margin-top: 15px;
+	}
 	i{color:$primary-color;font-size: $font-size-level6 + 14px;opacity: 0.4;}
 }
 }
@@ -671,7 +713,11 @@ textarea.form-control{height:120px;}
 
 /*== Result Page ==*/
 
-.inner-page{padding:50px 0 120px;}
+.inner-page{padding:50px 0 120px;
+	@include breakpoint(mobile){
+		padding: 40px 0 60px;
+	}
+}
 .srch-result-hdd{
 	h4{ color: $primary-color;margin-bottom: 15px; 
 		@include breakpoint(mobile){text-align: center;}
@@ -811,7 +857,7 @@ textarea.form-control{height:120px;}
 		li{width: 100%;}
 	}
 }
-.prov-dp-sec{position: relative; padding:50px 0 70px 0; background-repeat: no-repeat !important; background: url(../img/provider-info-bg.jpg); background-size: cover;
+.prov-dp-sec{position: relative; padding:50px 0 70px 0; background-repeat: no-repeat !important; background: url(../img/provider-info-bg.jpg); background-size: cover !important;
 	.profile-dp-in{max-width: 400px;width: 100%; margin: 0 auto;
 		figure{margin-bottom: 10px; @include box-shadow(0px, 3px, 8px, lighten($secondary-color, 30%));width:124px;height: 124px; display: inline-block; @include border-radius(4px);overflow: hidden;border:2px solid $white-color;
 			img{min-height: 100%; min-width: 100%;}
@@ -1599,10 +1645,17 @@ label{white-space: nowrap; display: flex;margin-right: 10px;}
 }
 }
 
-app-mus {
+app-mus, app-consumer-staticpage {
     height: 100vh;
 }
-
+app-consumer-staticpage{
+	background: #f5f5fa;
+	display: flex;
+    flex-direction: column;
+	app-footer{
+		margin-top: auto;
+	}
+}
 
 .blog-bx .blog-bx-body .pera-graph.height87{height: 87px;}
 

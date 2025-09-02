@@ -3,8 +3,10 @@
   <div class="health-termination-form">
     <div class="container">
       <div class="row">
-        <h4>Send an Article and Message to a Key Legislator</h4>
-        <hr />
+        <div class="col-sm-12">
+          <h4>Send an Article and Message to a Key Legislator</h4>
+          <hr />
+        </div>
       </div>
       <div class="row">
         <div class="col-sm-6">
@@ -94,6 +96,9 @@
           <input matInput placeholder="Additional Email" name="additionalEmail" maxlength="50"
             formControlName="additionalEmail">
         </mat-form-field>
+        <span class="text-danger"
+          *ngIf="legislatorFormGroup.controls['additionalEmail'].hasError('pattern') && (legislatorFormGroup.controls['additionalEmail'].dirty || legislatorFormGroup.controls['additionalEmail'].touched)">Please
+          enter valid email address</span>
       </div>
       <div>
         <button mat-button class="pro-btn1" (click)="saveData()">Send Email</button>
