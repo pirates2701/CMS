@@ -37,7 +37,7 @@ export class DbsidebarComponent implements OnInit {
   }
 
   openEHRLink() {
-    window.open('https://lightq.co/Login/Login', '_blank');
+    window.open('https://www.lightq2.com/login', '_blank');
   }
 
 }
